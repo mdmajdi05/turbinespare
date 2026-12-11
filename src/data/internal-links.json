@@ -1,0 +1,69 @@
+{
+  "CORE_INTERNAL_LINKS": [
+    {
+      "label": "All 53,778+ Spare Parts",
+      "href": "/products",
+      "note": "Filter by OEM & part number"
+    },
+    {
+      "label": "Part Number A–Z Index",
+      "href": "/part-numbers",
+      "note": "Prefix lookup directory"
+    },
+    {
+      "label": "33+ OEM Brands Directory",
+      "href": "/brands",
+      "note": "GE, Siemens, Bently Nevada, ABB"
+    },
+    {
+      "label": "Industrial Spare Parts Categories",
+      "href": "/categories",
+      "note": "Browse components by equipment type"
+    },
+    {
+      "label": "Turbine Platforms & Frames",
+      "href": "/platforms",
+      "note": "Frame 5–9, LM2500, SGT, 3500"
+    },
+    {
+      "label": "Engineering & AOG Services",
+      "href": "/services",
+      "note": "Cross-referencing & CoC export"
+    },
+    {
+      "label": "Technical Procurement Blog",
+      "href": "/blog",
+      "note": "Hot gas path & outage guides"
+    }
+  ],
+  "CATEGORY_CROSS_LINKS": [
+    {
+      "label": "Browse All Categories",
+      "href": "/categories"
+    },
+    {
+      "label": "Filter in Full Catalog",
+      "hrefTemplate": "/products?cat={{categorySlug}}"
+    },
+    {
+      "label": "A–Z Part Number Index",
+      "href": "/part-numbers"
+    },
+    {
+      "label": "OEM Manufacturer Directory",
+      "href": "/brands"
+    },
+    {
+      "label": "Turbine Platforms & Controls",
+      "href": "/platforms"
+    },
+    {
+      "label": "Technical Procurement Guides",
+      "href": "/blog"
+    },
+    {
+      "label": "Request BOM Quotation",
+      "href": "/contact"
+    }
+  ]
+}

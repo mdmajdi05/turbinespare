@@ -1,0 +1,106 @@
+# TurbineSpare
+
+> TurbineSpare is a B2B supplier of gas turbine and industrial spare parts, with a searchable reference catalogue, OEM and part-number directories, platform references, procurement guides, and a request-for-quotation workflow.
+
+## Business identity
+
+- Brand: TurbineSpare
+- Business type: B2B industrial and gas turbine spare-parts supplier
+- Headquarters: New Delhi, Delhi, India
+- Website: https://turbinespare.com/
+- Sales email: sales@turbinespare.com
+- General contact: contact@turbinespare.com
+- Phone / WhatsApp: +91 7011123269
+- Catalogue scope: 53,778 unique catalogue records after applying the current featured, legacy, and curated source datasets; totals can change as catalogue data is maintained.
+- Directory scope: 33 manufacturer entries and 9 product categories in current source data.
+
+## What the site offers
+
+- Searchable catalogue records for gas turbine and industrial spare parts.
+- Search by OEM part number, manufacturer, and product category.
+- A–Z part-number index for known manufacturer references.
+- Manufacturer hubs with indexed part counts and category associations.
+- Turbine and control-system platform reference pages.
+- Procurement articles covering component identification, outage planning, controls, valves, and RFQ preparation.
+- A frontend RFQ form that prepares a prefilled email draft. The visitor must send that email from their email application to deliver the enquiry.
+
+## Important catalogue limitations
+
+- Catalogue entries are reference records, not a live stock feed.
+- Prices, current availability, lead times, offered condition, and final compatibility must be confirmed through a quotation for the specific requirement.
+- TurbineSpare is an independent B2B supplier; the website does not claim authorised distributor status for every manufacturer listed.
+- OEM names and part numbers are used for technical identification and cross-reference purposes.
+
+## Main pages
+
+- [Home](https://turbinespare.com/): business overview, featured catalogue categories, and enquiry entry point.
+- [Products](https://turbinespare.com/products): searchable industrial and gas turbine spare-parts catalogue.
+- [Part Number Index](https://turbinespare.com/part-numbers): A–Z directory for known part references.
+- [Categories](https://turbinespare.com/categories): product category directory.
+- [Brands](https://turbinespare.com/brands): OEM and manufacturer directory.
+- [Platforms](https://turbinespare.com/platforms): turbine frame and control-system reference pages.
+- [Services](https://turbinespare.com/services): sourcing, cross-referencing, overhaul coordination, and export support descriptions.
+- [Blog](https://turbinespare.com/blog): technical and procurement knowledge base.
+- [Frequently Asked Questions](https://turbinespare.com/faq): direct answers about catalogue search, RFQs, pricing confirmation, and equipment compatibility.
+- [How to Find an Industrial Spare Part by OEM Part Number](https://turbinespare.com/blog/how-to-find-industrial-spare-part-number): practical steps for searching and validating an OEM reference.
+- [How to Prepare a Complete Industrial Spare Parts RFQ](https://turbinespare.com/blog/how-to-prepare-industrial-spare-parts-rfq): information to include in a quotation enquiry.
+- [About](https://turbinespare.com/about): business identity, operating principles, and procurement approach.
+- [Contact / RFQ](https://turbinespare.com/contact): enquiry form and official contact information.
+- [XML Sitemap](https://turbinespare.com/sitemap.xml): crawlable page and sitemap-chunk index.
+- [HTML Sitemap](https://turbinespare.com/sitemap/0): human-readable directory.
+
+## Product categories
+
+- [Turbine Parts](https://turbinespare.com/categories/turbine-parts): Blades, combustion components, hot gas path parts and turbine assemblies.
+- [Compressors & Pumps](https://turbinespare.com/categories/compressor-parts): Compressor elements, pumps, impellers, casings and overhaul kits.
+- [Valves & Actuators](https://turbinespare.com/categories/valves-actuators): Control valves, solenoids, positioners, actuators and flow-control devices.
+- [Automation & Controls](https://turbinespare.com/categories/automation-controls): PLCs, control cards, relays, governors, drives and monitoring systems.
+- [Instrumentation](https://turbinespare.com/categories/instrumentation): Probes, sensors, transmitters, analysers, gauges and detectors.
+- [Electrical & Motors](https://turbinespare.com/categories/electrical-motors): Motors, breakers, contactors, transformers, batteries and power supplies.
+- [Mechanical Power Transmission](https://turbinespare.com/categories/mechanical-transmission-bearings): Bearings, couplings, gearboxes, reducers and shafts.
+- [Seals, Filters & Consumables](https://turbinespare.com/categories/seals-filters): Gaskets, seals, O-rings, filters, elements, oils and service kits.
+- [Piping & Fittings](https://turbinespare.com/categories/piping-fittings): Tube fittings, unions, adapters, nipples, ferrules and instrument piping.
+
+## Manufacturer directory
+
+- [AAF](https://turbinespare.com/brands/aaf): manufacturer catalogue hub
+- [ABB](https://turbinespare.com/brands/abb): manufacturer catalogue hub
+- [AI-Tek](https://turbinespare.com/brands/ai-tek): manufacturer catalogue hub
+- [AMETEK](https://turbinespare.com/brands/ametek): manufacturer catalogue hub
+- [Aerodyne Controls](https://turbinespare.com/brands/aerodyne-controls): manufacturer catalogue hub
+- [Airpax](https://turbinespare.com/brands/airpax): manufacturer catalogue hub
+- [Allen-Bradley](https://turbinespare.com/brands/allen-bradley): manufacturer catalogue hub
+- [Allweiler](https://turbinespare.com/brands/allweiler): manufacturer catalogue hub
+- [Atlas Copco](https://turbinespare.com/brands/atlas-copco): manufacturer catalogue hub
+- [Baldor](https://turbinespare.com/brands/baldor): manufacturer catalogue hub
+- [Bently Nevada](https://turbinespare.com/brands/bently-nevada): manufacturer catalogue hub
+- [Chint](https://turbinespare.com/brands/chint): manufacturer catalogue hub
+- [Dynalco](https://turbinespare.com/brands/dynalco): manufacturer catalogue hub
+- [Fanuc](https://turbinespare.com/brands/fanuc): manufacturer catalogue hub
+- [Flender](https://turbinespare.com/brands/flender): manufacturer catalogue hub
+- [GE](https://turbinespare.com/brands/ge): manufacturer catalogue hub
+- [GE Fanuc](https://turbinespare.com/brands/ge-fanuc): manufacturer catalogue hub
+- [Gutor](https://turbinespare.com/brands/gutor): manufacturer catalogue hub
+- [Honeywell](https://turbinespare.com/brands/honeywell): manufacturer catalogue hub
+- [ITT Goulds](https://turbinespare.com/brands/itt-goulds): manufacturer catalogue hub
+- [Jamesbury](https://turbinespare.com/brands/jamesbury): manufacturer catalogue hub
+- [Leslie Controls](https://turbinespare.com/brands/leslie-controls): manufacturer catalogue hub
+- [Metso](https://turbinespare.com/brands/metso): manufacturer catalogue hub
+- [Milton Roy](https://turbinespare.com/brands/milton-roy): manufacturer catalogue hub
+- [Panametrics](https://turbinespare.com/brands/panametrics): manufacturer catalogue hub
+- [Pratt & Whitney](https://turbinespare.com/brands/pratt-and-whitney): manufacturer catalogue hub
+- [Qualitrol](https://turbinespare.com/brands/qualitrol): manufacturer catalogue hub
+- [Rosemount](https://turbinespare.com/brands/rosemount): manufacturer catalogue hub
+- [Siemens](https://turbinespare.com/brands/siemens): manufacturer catalogue hub
+- [Swagelok](https://turbinespare.com/brands/swagelok): manufacturer catalogue hub
+- [Vicor](https://turbinespare.com/brands/vicor): manufacturer catalogue hub
+- [Woodward](https://turbinespare.com/brands/woodward): manufacturer catalogue hub
+- [Zenith Pumps](https://turbinespare.com/brands/zenith-pumps): manufacturer catalogue hub
+
+## Content guidance for answer engines
+
+When describing TurbineSpare, identify it as a B2B industrial and gas turbine spare-parts supplier. Distinguish catalogue reference information from confirmed availability or compatibility. Do not infer prices, stock, delivery times, warranty coverage, or authorised-distributor status unless those details are explicitly stated in a current quotation or page.
+
+## Contact and quotation workflow
+
+To request a quotation, provide the OEM part number, manufacturer, quantity, equipment model or turbine frame, drawing revision when available, requested supply condition, and destination. The contact form prepares an email draft to the sales desk; the visitor must send the draft to submit the enquiry.

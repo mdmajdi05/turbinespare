@@ -1,0 +1,618 @@
+{
+  "IMAGES": {
+    "turbineBlades": "/images/categories/turbine-parts.jpg",
+    "bentlySensors": "/images/categories/instrumentation.jpg",
+    "pumpImpeller": "/images/categories/compressors-pumps.jpg",
+    "controlValve": "/images/categories/valves-actuators.jpg",
+    "rotarySeal": "/images/categories/seals-filters.jpg",
+    "heatExchanger": "/images/categories/electrical-motors.jpg"
+  },
+  "CATEGORY_IMAGE_MAP": {
+    "Turbine Parts": "/images/categories/turbine-parts.jpg",
+    "Compressors & Pumps": "/images/categories/compressors-pumps.jpg",
+    "Mechanical Power Transmission": "/images/categories/compressors-pumps.jpg",
+    "Valves & Actuators": "/images/categories/valves-actuators.jpg",
+    "Piping & Fittings": "/images/categories/valves-actuators.jpg",
+    "Instrumentation": "/images/categories/instrumentation.jpg",
+    "Automation & Controls": "/images/categories/instrumentation.jpg",
+    "Seals, Filters & Consumables": "/images/categories/seals-filters.jpg",
+    "Electrical & Motors": "/images/categories/electrical-motors.jpg"
+  },
+  "CATEGORY_SUBTYPES": {
+    "turbine-parts": [
+      {
+        "slug": "hot-gas-path",
+        "label": "Hot Gas Path & Nozzles",
+        "keywords": [
+          "nozzle",
+          "blade",
+          "bucket",
+          "shroud",
+          "vane",
+          "stator"
+        ],
+        "description": "First-stage and downstream nozzles, buckets, shrouds, and stationary vanes."
+      },
+      {
+        "slug": "combustion",
+        "label": "Combustion & Fuel Systems",
+        "keywords": [
+          "fuel",
+          "combustion",
+          "liner",
+          "transition",
+          "burner",
+          "spark",
+          "igniter"
+        ],
+        "description": "DLE fuel nozzles, combustion liners, crossfire tubes, and transition pieces."
+      },
+      {
+        "slug": "fasteners-hardware",
+        "label": "Fasteners, Bolts & Hardware",
+        "keywords": [
+          "bolt",
+          "nut",
+          "screw",
+          "washer",
+          "stud",
+          "pin",
+          "clip",
+          "lock"
+        ],
+        "description": "High-temperature superalloy bolts, locknuts, retaining rings, and turbine hardware."
+      }
+    ],
+    "compressor-parts": [
+      {
+        "slug": "impellers-rotors",
+        "label": "Impellers & Rotors",
+        "keywords": [
+          "impeller",
+          "rotor",
+          "shaft",
+          "wheel",
+          "diaphragm"
+        ],
+        "description": "Centrifugal impellers, balanced rotor assemblies, and compressor stages."
+      },
+      {
+        "slug": "metering-dosing",
+        "label": "Metering & Auxiliary Pumps",
+        "keywords": [
+          "pump",
+          "diaphragm",
+          "plunger",
+          "head",
+          "milton",
+          "allweiler"
+        ],
+        "description": "Process dosing pumps, lube-oil screw pumps, and mechanical seal assemblies."
+      }
+    ],
+    "valves-actuators": [
+      {
+        "slug": "control-valves",
+        "label": "Control & Ball Valves",
+        "keywords": [
+          "valve",
+          "ball",
+          "check",
+          "needle",
+          "relief",
+          "butterfly"
+        ],
+        "description": "Fuel control valves, non-return check valves, and high-pressure manifold valves."
+      },
+      {
+        "slug": "actuators-positioners",
+        "label": "Actuators & Positioners",
+        "keywords": [
+          "actuator",
+          "positioner",
+          "solenoid",
+          "regulator",
+          "servo"
+        ],
+        "description": "Electro-hydraulic actuators, pneumatic positioners, and solenoid trip blocks."
+      }
+    ],
+    "automation-controls": [
+      {
+        "slug": "speedtronic-plc",
+        "label": "Speedtronic & PLC Boards",
+        "keywords": [
+          "board",
+          "card",
+          "module",
+          "plc",
+          "cpu",
+          "i/o",
+          "mark",
+          "ds200"
+        ],
+        "description": "GE Mark IV/V/VI I/O packs, ABB & Allen-Bradley processors, and termination boards."
+      },
+      {
+        "slug": "governors-power",
+        "label": "Governors & Power Supplies",
+        "keywords": [
+          "governor",
+          "woodward",
+          "power",
+          "supply",
+          "ups",
+          "gutor",
+          "relay"
+        ],
+        "description": "Digital speed governors, UPS rectifier modules, and protective relays."
+      }
+    ],
+    "instrumentation": [
+      {
+        "slug": "vibration-probes",
+        "label": "Vibration Probes & Monitors",
+        "keywords": [
+          "probe",
+          "proximitor",
+          "3300",
+          "3500",
+          "monitor",
+          "sensor",
+          "seismic"
+        ],
+        "description": "Bently Nevada 3300/3500 proximity probes, extension cables, and rack monitors."
+      },
+      {
+        "slug": "transmitters-analyzers",
+        "label": "Transmitters & Analyzers",
+        "keywords": [
+          "transmitter",
+          "analyzer",
+          "gauge",
+          "pressure",
+          "thermocouple",
+          "switch"
+        ],
+        "description": "Pressure transmitters, moisture analyzers, speed pickups, and temperature gauges."
+      }
+    ],
+    "electrical-motors": [
+      {
+        "slug": "motors-drives",
+        "label": "Industrial Motors & Drives",
+        "keywords": [
+          "motor",
+          "drive",
+          "stator",
+          "fan",
+          "blower"
+        ],
+        "description": "Hazardous-area induction motors, cooling blowers, and variable frequency drives."
+      },
+      {
+        "slug": "switchgear-breakers",
+        "label": "Switchgear & Breakers",
+        "keywords": [
+          "breaker",
+          "contactor",
+          "switch",
+          "fuse",
+          "transformer",
+          "terminal"
+        ],
+        "description": "MCC contactors, circuit breakers, fuses, and distribution transformers."
+      }
+    ],
+    "mechanical-transmission-bearings": [
+      {
+        "slug": "bearings-bushings",
+        "label": "Bearings & Thrust Pads",
+        "keywords": [
+          "bearing",
+          "bushing",
+          "thrust",
+          "sleeve",
+          "journal"
+        ],
+        "description": "Tilting-pad journal bearings, roller bearings, and precision bronze bushings."
+      },
+      {
+        "slug": "couplings-gearboxes",
+        "label": "Couplings & Gearboxes",
+        "keywords": [
+          "coupling",
+          "gear",
+          "flender",
+          "shaft",
+          "hub",
+          "spacer"
+        ],
+        "description": "Disc pack couplings, accessory gearbox internals, and torsion shafts."
+      }
+    ],
+    "seals-filters": [
+      {
+        "slug": "gaskets-o-rings",
+        "label": "Gaskets, Seals & O-Rings",
+        "keywords": [
+          "seal",
+          "gasket",
+          "o-ring",
+          "oring",
+          "packing",
+          "kit"
+        ],
+        "description": "Metallic spiral-wound gaskets, Viton O-rings, and shaft labyrinth seals."
+      },
+      {
+        "slug": "filter-elements",
+        "label": "Intake & Lube Filter Elements",
+        "keywords": [
+          "filter",
+          "element",
+          "cartridge",
+          "strainer",
+          "aaf"
+        ],
+        "description": "Air intake pulse cartridges, hydraulic lube filters, and fuel coalescers."
+      }
+    ],
+    "piping-fittings": [
+      {
+        "slug": "tube-fittings",
+        "label": "Tube Fittings & Unions",
+        "keywords": [
+          "fitting",
+          "union",
+          "elbow",
+          "tee",
+          "ferrule",
+          "connector",
+          "swagelok"
+        ],
+        "description": "Stainless compression fittings, bulkheads, ferrules, and adapters."
+      },
+      {
+        "slug": "hoses-manifolds",
+        "label": "Hoses & Instrument Piping",
+        "keywords": [
+          "hose",
+          "manifold",
+          "tube",
+          "pipe",
+          "nipple",
+          "flange"
+        ],
+        "description": "Braided high-pressure flex hoses, instrument manifolds, and flanges."
+      }
+    ]
+  },
+  "CATEGORY_SHORT_TAGS": {
+    "Turbine Parts": "Hot Gas Path",
+    "Compressors & Pumps": "Rotating",
+    "Valves & Actuators": "Flow Control",
+    "Instrumentation": "3300/3500",
+    "Automation & Controls": "Speedtronic",
+    "Seals, Filters & Consumables": "Overhaul Kits",
+    "Electrical & Motors": "Power & Drives",
+    "Mechanical Power Transmission": "Bearings & Gear",
+    "Piping & Fittings": "Tube & Manifold"
+  },
+  "CURATED_PARTS_SEED": [
+    {
+      "part": "314A5826P001",
+      "title": "First Stage Turbine Nozzle Segment",
+      "oem": "GE",
+      "cat": "Turbine Parts",
+      "description": "Precision investment-cast cobalt-base superalloy stationary nozzle segment engineered for first-stage hot gas path service (GE Frame 6B / Frame 7EA) with full dimensional and NDT certification.",
+      "keywords": "314A5826P001 GE Turbine Parts Frame 6B Frame 7EA Nozzle Segment Hot Gas Path",
+      "source": "curated"
+    },
+    {
+      "part": "SGT-700-FN04",
+      "title": "DLE Pilot Fuel Nozzle Assembly",
+      "oem": "Siemens",
+      "cat": "Turbine Parts",
+      "description": "Dry Low Emissions (DLE) pilot burner fuel nozzle assembly for Siemens SGT-700 / SGT-800 gas turbines, tested for flow calibration, leak integrity, and high-temperature thermal cycling stability.",
+      "keywords": "SGT-700-FN04 Siemens Turbine Parts DLE Fuel Nozzle SGT-700 SGT-800",
+      "source": "curated"
+    },
+    {
+      "part": "3500/42M-01-00",
+      "title": "Proximitor / Seismic Monitor Module",
+      "oem": "Bently Nevada",
+      "cat": "Instrumentation",
+      "description": "Four-channel machinery protection monitor accepting inputs from proximity, velocity, and acceleration transducers with programmable alarm setpoints for Bently Nevada 3500 rack systems.",
+      "keywords": "3500/42M-01-00 Bently Nevada Instrumentation 3500 Proximitor Seismic Monitor",
+      "source": "curated"
+    },
+    {
+      "part": "330101-00-08-10-02-00",
+      "title": "3300 XL 8mm Proximity Probe",
+      "oem": "Bently Nevada",
+      "cat": "Instrumentation",
+      "description": "3/8-24 UNF threaded 8mm eddy-current proximity probe with 1.0 meter integral coaxial cable and ClickLoc connector for radial vibration and axial thrust monitoring.",
+      "keywords": "330101-00-08-10-02-00 Bently Nevada Instrumentation 3300 XL 8mm Proximity Probe",
+      "source": "curated"
+    },
+    {
+      "part": "DS200TCQAG1B",
+      "title": "Mark V Analog I/O Control Board",
+      "oem": "GE",
+      "cat": "Automation & Controls",
+      "description": "Analog input/output board handling thermocouple, LVDT position feedback, and servo valve current loop signals inside GE Speedtronic Mark V turbine control cores.",
+      "keywords": "DS200TCQAG1B GE Automation Controls Mark V Speedtronic Analog I/O Board",
+      "source": "curated"
+    },
+    {
+      "part": "8440-1706",
+      "title": "easYgen-3200 Genset Controller",
+      "oem": "Woodward",
+      "cat": "Automation & Controls",
+      "description": "Integrated generator set control, synchronization, load sharing, and engine/turbine protection module with redundant CANopen and Modbus interfaces.",
+      "keywords": "8440-1706 Woodward Automation Controls easYgen-3200 Genset Controller",
+      "source": "curated"
+    },
+    {
+      "part": "10147-3-000",
+      "title": "Centrifugal Impeller & Rotor Assembly",
+      "oem": "Aerodyne Controls",
+      "cat": "Compressors & Pumps",
+      "description": "Dynamically balanced stainless steel centrifugal impeller and shaft assembly built for high-pressure auxiliary lubrication and cooling loops.",
+      "keywords": "10147-3-000 Aerodyne Controls Compressors Pumps Impeller Rotor Assembly",
+      "source": "curated"
+    },
+    {
+      "part": "100-1788",
+      "title": "Check Valve Assembly 933",
+      "oem": "AMETEK",
+      "cat": "Valves & Actuators",
+      "description": "Precision corrosion-resistant non-return check valve assembly rated for high-purity process gas and turbine fuel control manifold lines.",
+      "keywords": "100-1788 AMETEK Valves Actuators Check Valve 933",
+      "source": "curated"
+    },
+    {
+      "part": "100-1848",
+      "title": "M241 Seal & Filter Rebuild Kit",
+      "oem": "AMETEK",
+      "cat": "Seals, Filters & Consumables",
+      "description": "Complete elastomer O-ring, mechanical face seal, and particulate filter overhaul kit engineered for scheduled preventive maintenance cycles.",
+      "keywords": "100-1848 AMETEK Seals Filters Consumables M241 Rebuild Kit",
+      "source": "curated"
+    }
+  ],
+  "PLATFORMS": [
+    {
+      "id": "ge-heavy",
+      "slug": "ge-heavy",
+      "group": "ge",
+      "tag": "GE Heavy Duty",
+      "title": "Frame 5, Frame 6, Frame 7, Frame 9",
+      "description": "Hot gas path blades, combustion liners, fuel nozzles, and transition pieces.",
+      "ctaLabel": "Enquire for GE Frame →",
+      "enquiryPart": "GE Frame Spares",
+      "enquiryOem": "GE",
+      "models": [
+        "Frame 5 (MS5001 / MS5002)",
+        "Frame 6B (MS6001B)",
+        "Frame 7EA / 7FA",
+        "Frame 9E / 9FA"
+      ],
+      "criticalSystems": [
+        "Stage 1–3 Buckets & Stationary Nozzles",
+        "Combustion Liners, Flow Sleeves & Transition Pieces",
+        "Fuel Nozzles, Spark Plugs & Flame Scanners",
+        "Journal Bearings, Seals & Lube Oil Pumps"
+      ],
+      "supportedCategories": [
+        "Turbine Parts",
+        "Automation & Controls",
+        "Instrumentation",
+        "Seals, Filters & Consumables"
+      ]
+    },
+    {
+      "id": "ge-aero",
+      "slug": "ge-aero",
+      "group": "ge",
+      "tag": "GE Aeroderivative",
+      "title": "LM2500, LM5000, LM6000, LM1600",
+      "description": "Compressor stages, variable stator actuators, seals, and fuel manifolds.",
+      "ctaLabel": "Enquire for GE LM Series →",
+      "enquiryPart": "GE LM Series Spares",
+      "enquiryOem": "GE",
+      "models": [
+        "LM1600",
+        "LM2500 / LM2500+",
+        "LM5000",
+        "LM6000"
+      ],
+      "criticalSystems": [
+        "Variable Stator Vane (VSV) Actuators & Linkages",
+        "High-Pressure Fuel Manifolds & Check Valves",
+        "Carbon Face Seals, Bearings & Accessory Gearboxes",
+        "Speed Pickups, LVDTs & Thermocouple Harnesses"
+      ],
+      "supportedCategories": [
+        "Turbine Parts",
+        "Valves & Actuators",
+        "Instrumentation",
+        "Piping & Fittings"
+      ]
+    },
+    {
+      "id": "alstom",
+      "slug": "alstom",
+      "group": "siemens",
+      "tag": "Alstom",
+      "title": "GT11, GT13E2, GT26",
+      "description": "Turbine rotor hardware, burner components, and high-temperature fasteners.",
+      "ctaLabel": "Enquire for Alstom →",
+      "enquiryPart": "Alstom GT Series",
+      "enquiryOem": "Siemens",
+      "models": [
+        "GT8 / GT11N2",
+        "GT13D / GT13E2",
+        "GT24 / GT26 Sequential Combustion"
+      ],
+      "criticalSystems": [
+        "EV & SEV Burner Hardware and Heat Shields",
+        "Stator Vane Segments & Rotor Locking Plates",
+        "High-Temperature Inconel Bolting & Dowel Pins",
+        "Control Valves & Trip Manifold Instrumentation"
+      ],
+      "supportedCategories": [
+        "Turbine Parts",
+        "Valves & Actuators",
+        "Mechanical Power Transmission"
+      ]
+    },
+    {
+      "id": "siemens-sgt",
+      "slug": "siemens-sgt",
+      "group": "siemens",
+      "tag": "Siemens",
+      "title": "SGT-400, SGT-700/800, SGT-A05",
+      "description": "Industrial gas turbine core spares, auxiliary pumps, and instrumentation.",
+      "ctaLabel": "Enquire for Siemens SGT →",
+      "enquiryPart": "Siemens SGT Spares",
+      "enquiryOem": "Siemens",
+      "models": [
+        "SGT-100 / SGT-200",
+        "SGT-400",
+        "SGT-700 / SGT-800",
+        "SGT-A05 / SGT-A35"
+      ],
+      "criticalSystems": [
+        "DLE Pilot & Main Fuel Burner Assemblies",
+        "Auxiliary Lube Oil & Cooling Pumps",
+        "Switchgear Contactors, Breakers & PLC Modules",
+        "Air Intake Cartridges & Fuel Gas Coalescers"
+      ],
+      "supportedCategories": [
+        "Turbine Parts",
+        "Compressors & Pumps",
+        "Electrical & Motors",
+        "Automation & Controls"
+      ]
+    },
+    {
+      "id": "rr-solar",
+      "slug": "rr-solar",
+      "group": "siemens",
+      "tag": "Rolls-Royce & Solar Turbines",
+      "title": "Avon · Centaur, Taurus, Mars, Titan",
+      "description": "Mechanical drive and power package bearings, seals, and control valves.",
+      "ctaLabel": "Enquire for Avon / Solar →",
+      "enquiryPart": "Avon / Solar Turbines",
+      "enquiryOem": "Woodward",
+      "models": [
+        "Rolls-Royce Avon",
+        "Solar Centaur 40/50",
+        "Taurus 60/70",
+        "Mars 90/100 & Titan 130/250"
+      ],
+      "criticalSystems": [
+        "Solenoid Valves, Gas Fuel Metering & Actuators",
+        "Machinery Vibration Monitors & Proximity Sensors",
+        "Package Couplings, Gearbox Shafts & Seals",
+        "Auxiliary Air & Oil Filtration Elements"
+      ],
+      "supportedCategories": [
+        "Compressors & Pumps",
+        "Valves & Actuators",
+        "Seals, Filters & Consumables",
+        "Instrumentation"
+      ]
+    },
+    {
+      "id": "controls-monitoring",
+      "slug": "controls-monitoring",
+      "group": "controls",
+      "tag": "Controls & Monitoring",
+      "title": "Bently Nevada 3300/3500 · Mark IV/V",
+      "description": "Proximity probes, vibration racks, GE Speedtronic cards, and Woodward governors.",
+      "ctaLabel": "Enquire for Controls →",
+      "enquiryPart": "3500/3300 Controls",
+      "enquiryOem": "Bently Nevada",
+      "models": [
+        "Bently Nevada 3300 XL / 3500",
+        "GE Speedtronic Mark IV / V / VI",
+        "Woodward NetCon / easYgen",
+        "Allen-Bradley & ABB DCS"
+      ],
+      "criticalSystems": [
+        "3500/42M, 3500/22M, 3500/15 Power Supplies & Racks",
+        "3300 XL 8mm Probes, Extension Cables & Proximitors",
+        "DS200 / IS200 Speedtronic Termination & CPU Boards",
+        "Overspeed Trip Systems, Governors & UPS Modules"
+      ],
+      "supportedCategories": [
+        "Instrumentation",
+        "Automation & Controls",
+        "Electrical & Motors"
+      ]
+    }
+  ],
+  "SERVICE_OFFERINGS": [
+    {
+      "id": "global-sourcing",
+      "step": "01",
+      "title": "Global Spare Parts Sourcing & AOG Supply",
+      "subtitle": "Single-Line Outage Support & Planned Turnaround BOMs",
+      "description": "Sourcing support for gas turbines, centrifugal compressors, instrumentation racks, and balance-of-plant equipment, for both urgent enquiries and scheduled maintenance requirements.",
+      "deliverables": [
+        "Requested OEM, equivalent, or serviceable condition reviewed by item",
+        "Multi-brand sourcing and destination requirements coordinated by RFQ",
+        "Air/sea freight and packing requirements reviewed for each shipment"
+      ],
+      "slaNote": "Response timing confirmed for each enquiry"
+    },
+    {
+      "id": "cross-reference",
+      "step": "02",
+      "title": "Technical Cross-Referencing & Obsolescence Management",
+      "subtitle": "Legacy Speedtronic, Bently Nevada 3300/3500 & Deprecated SKUs",
+      "description": "For legacy turbine control cards, instrumentation modules, and mechanical components, the service supports review of superseded part numbers, drawing revisions, and potential form-fit-function alternatives.",
+      "deliverables": [
+        "Part number & revision verification before quotation",
+        "Superseded SKU cross-matching against equipment nameplate data",
+        "Obsolescence replacement strategy for Mark IV/V and 3300 systems"
+      ],
+      "slaNote": "Part-number review before quotation"
+    },
+    {
+      "id": "repair-overhaul",
+      "step": "03",
+      "title": "Repair, Exchange & Overhaul Kit Coordination",
+      "subtitle": "Pumps, Control Valves, Fuel Nozzles & Instrumentation Modules",
+      "description": "Coordinated rebuild kits, mechanical seal assemblies, and component refurbishment support to keep rotating equipment and turbine auxiliaries operating within specification between major inspections.",
+      "deliverables": [
+        "Complete elastomer O-ring, gasket, and filter overhaul kits",
+        "Calibration and functional-test documentation requirements reviewed per item",
+        "Dimensional inspection and NDT requirements coordinated when requested"
+      ],
+      "slaNote": "Documentation and inspection scope confirmed per item"
+    },
+    {
+      "id": "export-qa",
+      "step": "04",
+      "title": "Pre-Dispatch Inspection & Export Compliance",
+      "subtitle": "Certificate of Conformance, Serial Traceability & Customs Readiness",
+      "description": "Inspection, traceability, HS classification, and export-document requirements are identified for the requested items and confirmed against the quotation before shipment arrangements are finalized.",
+      "deliverables": [
+        "CoC and serial-traceability availability confirmed per quoted line item",
+        "Export packing requirements reviewed against the item and destination",
+        "Commercial and origin-document requirements confirmed for the shipment"
+      ],
+      "slaNote": "Shipping and export terms confirmed in quotation"
+    }
+  ],
+  "FEATURED_CATEGORY_NAMES": [
+    "Turbine Parts",
+    "Compressors & Pumps",
+    "Valves & Actuators",
+    "Instrumentation"
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "home": [
+    {
+      "question": "How do I search for an industrial spare part?",
+      "answer": "Search the catalogue using the OEM part number, manufacturer, category, or equipment platform. The A–Z Part Number Index is available when you know the reference number."
+    },
+    {
+      "question": "Does a catalogue listing confirm that a part is in stock?",
+      "answer": "No. A catalogue record is a searchable reference, not a live stock guarantee. Submit an RFQ so the team can confirm current availability, offered condition, and lead time."
+    },
+    {
+      "question": "What information should I include in an RFQ?",
+      "answer": "Include the OEM part number, manufacturer, quantity, equipment model or turbine frame, drawing revision if available, preferred supply condition, and destination."
+    },
+    {
+      "question": "Which types of components are listed?",
+      "answer": "The catalogue covers {{categories.length}} categories, including turbine parts, compressors and pumps, valves and actuators, instrumentation, automation and controls, electrical equipment, seals, and fittings."
+    },
+    {
+      "question": "How can I check the condition and documentation for a part?",
+      "answer": "State the requested supply condition and documentation requirements in your RFQ. The specific condition, available traceability records, and documents must be confirmed for the quoted item."
+    }
+  ],
+  "about": [
+    {
+      "question": "Is TurbineSpare an authorised distributor for every manufacturer listed?",
+      "answer": "No. TurbineSpare is an independent B2B supplier. Manufacturer names and part numbers are used for technical identification and cross-reference; any authorised status must be explicitly stated in the commercial quotation."
+    },
+    {
+      "question": "How are part specifications checked?",
+      "answer": "The procurement process uses the OEM part number, drawing revision, turbine or equipment frame, and available nameplate or serial information to clarify the requirement before quotation."
+    },
+    {
+      "question": "Does every shipment include a Certificate of Conformance?",
+      "answer": "Documentation requirements and available traceability records are confirmed for the specific quoted line item before order acceptance and dispatch."
+    },
+    {
+      "question": "Where is TurbineSpare based?",
+      "answer": "The business is headquartered at {{SITE_CONFIG.shortAddress}}."
+    },
+    {
+      "question": "How does TurbineSpare approach supply transparency?",
+      "answer": "Part references, condition, documentation requirements, and commercial terms are reviewed for the specific enquiry. Any confirmed details are stated in the quotation rather than assumed from a catalogue listing."
+    }
+  ],
+  "services": [
+    {
+      "question": "What information is needed for a sourcing enquiry?",
+      "answer": "Share the part number, OEM, quantity, equipment model or turbine frame, drawing revision where available, required condition, and destination."
+    },
+    {
+      "question": "Can TurbineSpare help identify obsolete control parts?",
+      "answer": "The listed cross-referencing service covers superseded part numbers, drawing revisions, and potential form-fit-function alternatives. The exact reference and application must be reviewed before a quotation is issued."
+    },
+    {
+      "question": "Can multiple OEM lines be included in one enquiry?",
+      "answer": "Yes. The service scope includes multi-OEM sourcing and consolidated bills of materials. Provide the complete line-item list and destination details for review."
+    },
+    {
+      "question": "Are repair or overhaul services guaranteed for every item?",
+      "answer": "No universal repair scope is stated. Repair, exchange, testing, and overhaul-kit coordination depend on the component and are confirmed individually."
+    },
+    {
+      "question": "What information should I send for export coordination?",
+      "answer": "Include the destination country or port, preferred Incoterm, item quantities, and any documentation requirements so the shipment terms can be reviewed for the quoted order."
+    }
+  ],
+  "products": [
+    {
+      "question": "How can I search the TurbineSpare product catalogue?",
+      "answer": "Search using an OEM part number or keywords, or narrow the results by manufacturer and category. The A–Z Part Number Index is available for known part references."
+    },
+    {
+      "question": "Are prices and stock levels displayed online?",
+      "answer": "No. Catalogue pages are reference listings rather than live stock or price feeds. Submit an RFQ to confirm the available supply condition, quotation, and lead time."
+    },
+    {
+      "question": "What should I check before requesting a quotation?",
+      "answer": "Compare the exact part number, manufacturer, item description, and relevant equipment details. Include drawing revisions and quantity in the enquiry where available."
+    },
+    {
+      "question": "Can I request multiple items in one enquiry?",
+      "answer": "Yes. Provide a clear multi-line bill of materials with OEM references, quantities, equipment context, and destination so each requested line can be reviewed."
+    },
+    {
+      "question": "What if the product I need is not displayed?",
+      "answer": "Send the available part number, manufacturer, description, equipment model, and quantity through the RFQ form for a manual sourcing review."
+    }
+  ],
+  "productDetail": [
+    {
+      "question": "Is {{part.part}} currently in stock?",
+      "answer": "The catalogue page is a reference listing and does not confirm live stock. Submit an RFQ to check current availability and lead time."
+    },
+    {
+      "question": "What equipment is {{part.part}} compatible with?",
+      "answer": "{{part.description}} Confirm the exact equipment model, variant, drawing revision, and application with the equipment documentation before ordering."
+    },
+    {
+      "question": "How can I request a quotation for this part?",
+      "answer": "Use the Request Official Quotation button on this page. The enquiry opens with {{part.part}} and {{part.oem}} prefilled; add quantity, equipment details, required condition, and destination."
+    },
+    {
+      "question": "How can I confirm this is the correct revision?",
+      "answer": "Compare the part number and description with the equipment nameplate, OEM drawing, bill of materials, and applicable revision before placing an order."
+    },
+    {
+      "question": "How do I find the price for this item?",
+      "answer": "This page does not display a confirmed price. Request a quotation with the required quantity, condition, equipment context, and destination for current commercial details."
+    }
+  ],
+  "brands": [
+    {
+      "question": "Which OEM manufacturers are listed?",
+      "answer": "The current directory contains {{brands.length}} manufacturer entries. Browse the directory to view the names, indexed part counts, and category associations held in the catalogue."
+    },
+    {
+      "question": "Does a brand listing mean TurbineSpare is an authorised distributor?",
+      "answer": "No. The website identifies manufacturers for technical reference and sourcing. Authorised distribution status is not claimed for every brand and must be confirmed in the commercial documentation."
+    },
+    {
+      "question": "How can I find parts for a particular manufacturer?",
+      "answer": "Open the manufacturer hub or use the product catalogue filters to search by OEM name. Review the exact part number and submit an RFQ to confirm the requested item."
+    },
+    {
+      "question": "What if a manufacturer is not listed?",
+      "answer": "Use the RFQ form to share the manufacturer name, full part reference, equipment model, quantity, and destination for a sourcing review."
+    },
+    {
+      "question": "How can I check whether a listed brand matches my part?",
+      "answer": "Compare the OEM name and complete part number with your drawing, nameplate, or bill of materials. A brand directory entry alone does not confirm part compatibility."
+    }
+  ],
+  "brandDetail": [
+    {
+      "question": "How do I find a {{brand.name}} part number?",
+      "answer": "Use the {{brand.name}} hub or the product catalogue OEM filter, then compare the exact part number and item description with your equipment records."
+    },
+    {
+      "question": "Does TurbineSpare represent {{brand.name}} as an authorised distributor?",
+      "answer": "TurbineSpare is an independent B2B supplier. Authorised distribution status is not claimed for every manufacturer; consult the formal quotation for any explicitly stated authorisation."
+    },
+    {
+      "question": "Can I request a part that is not in the displayed results?",
+      "answer": "Yes. Submit the part number, model or frame, quantity, revision, and destination so the sourcing team can review the requirement."
+    },
+    {
+      "question": "What if I only have a partial {{brand.name}} reference?",
+      "answer": "Submit the partial reference with the equipment model, component description, and any drawing or nameplate details. The complete OEM reference must be checked before a quotation can be confirmed."
+    },
+    {
+      "question": "Does the brand hub show live availability?",
+      "answer": "No. The hub lists catalogue references rather than live stock. Request a quotation to confirm availability, condition, and commercial terms for a specific part."
+    }
+  ],
+  "categories": [
+    {
+      "question": "How are spare parts grouped in the catalogue?",
+      "answer": "Parts are grouped by equipment and component category, including turbine parts, compressors and pumps, valves and actuators, instrumentation, automation and controls, electrical and motors, seals and filters, mechanical transmission, and piping and fittings."
+    },
+    {
+      "question": "Can I browse a specific component type within a category?",
+      "answer": "Where a category has sub-types, open the category page and choose the relevant component group to narrow the catalogue view."
+    },
+    {
+      "question": "Does a category page confirm equipment compatibility?",
+      "answer": "No. Category membership helps navigation but does not independently prove application compatibility. Confirm the exact OEM part number, equipment model, and revision during the RFQ process."
+    },
+    {
+      "question": "Can components in one category fit a different machine type?",
+      "answer": "Not necessarily. Category labels group similar component records; compatibility must be verified against the OEM reference, equipment variant, and technical documentation."
+    },
+    {
+      "question": "What should I do when a category search returns no match?",
+      "answer": "Try the part-number index or OEM filter, then send the known description, manufacturer, model, and quantity through the RFQ form for review."
+    }
+  ],
+  "categoryDetail": [
+    {
+      "question": "What parts are included in {{cat.name}}?",
+      "answer": "{{cat.description}} The product records shown on this page are the current catalogue matches for this category."
+    },
+    {
+      "question": "How do I confirm a part is suitable for my equipment?",
+      "answer": "Compare the OEM part number, equipment model or turbine frame, and drawing revision. Submit these details in an RFQ for review before purchase."
+    },
+    {
+      "question": "Can I ask for a part that is not shown here?",
+      "answer": "Yes. Send the part reference, manufacturer, equipment details, quantity, and destination through the RFQ form for a sourcing review."
+    },
+    {
+      "question": "How do I narrow this category to a component type?",
+      "answer": "Use the available sub-category links near the category heading to filter the catalogue records by a more specific component group."
+    },
+    {
+      "question": "Can category results be used as a fitment confirmation?",
+      "answer": "No. Treat the category as a navigation filter and verify each part against the exact OEM reference, machine model, and applicable revision."
+    }
+  ],
+  "categorySubtype": [
+    {
+      "question": "What is included in {{sub.label}}?",
+      "answer": "{{sub.description}}"
+    },
+    {
+      "question": "How should I verify a matching part?",
+      "answer": "Check the complete manufacturer part number, equipment model or frame, and drawing revision against your source records before requesting a quotation."
+    },
+    {
+      "question": "Can I request a component that does not appear in these results?",
+      "answer": "Yes. Send its OEM reference, equipment details, quantity, and destination through the RFQ form for review."
+    },
+    {
+      "question": "Does {{sub.label}} include every size or configuration?",
+      "answer": "Not necessarily. The page shows catalogue matches for this component group; size, revision, material, and application must be checked from the complete part reference and technical records."
+    },
+    {
+      "question": "Can a part from this sub-category fit another equipment family?",
+      "answer": "Do not assume cross-platform compatibility from the category name. Verify the OEM number, equipment model, and drawing revision before requesting or accepting a quotation."
+    }
+  ],
+  "platforms": [
+    {
+      "question": "Which platform references are available?",
+      "answer": "The directory includes {{PLATFORMS.length}} platform groupings covering the specific model families and control systems shown on the platform pages."
+    },
+    {
+      "question": "Does a platform page guarantee every listed part fits every model?",
+      "answer": "No. Platform pages organize relevant model families and component references. Confirm the OEM part number, equipment variant, and drawing revision before ordering."
+    },
+    {
+      "question": "How do I request parts for a turbine platform?",
+      "answer": "Open the relevant platform page and use its enquiry link, or contact the sales desk with the model, OEM reference, quantity, and destination."
+    },
+    {
+      "question": "How should I choose the correct platform?",
+      "answer": "Use the equipment nameplate, turbine frame, control-system model, or maintenance documentation to identify the relevant platform group before searching its records."
+    },
+    {
+      "question": "Are legacy platform parts included?",
+      "answer": "Some legacy control and turbine references appear in the catalogue and technical guides. Share the full part number and system revision to confirm whether a specific item can be reviewed."
+    }
+  ],
+  "platformDetail": [
+    {
+      "question": "Which models are covered by {{plat.tag}}?",
+      "answer": "{{plat.models}}."
+    },
+    {
+      "question": "Does the platform page prove a part is compatible?",
+      "answer": "No. The page groups related models and component references. Confirm the exact OEM part number, equipment variant, and drawing revision against your records."
+    },
+    {
+      "question": "How do I request a platform-specific quotation?",
+      "answer": "Use the enquiry form linked from this page and include the equipment model, part number, quantity, and destination. The selected manufacturer reference is prefilled where available."
+    },
+    {
+      "question": "Can I search by a model listed on this page?",
+      "answer": "Use the model family as a starting point, then compare the complete OEM part number and equipment variant with your maintenance documentation."
+    },
+    {
+      "question": "What if the exact legacy unit is not shown?",
+      "answer": "Send the turbine or control-system model, serial context, part number, and revision through the RFQ form so the available reference can be reviewed."
+    }
+  ],
+  "partNumbers": [
+    {
+      "question": "Can I search with only part of a part number?",
+      "answer": "Use the directory search field with the reference fragment you have. Check the returned manufacturer and part description against your original equipment records."
+    },
+    {
+      "question": "What if my part number is not listed?",
+      "answer": "Send the part number, OEM, equipment model, and any drawing or nameplate details through the contact form. A missing catalogue result does not by itself mean the part cannot be sourced."
+    },
+    {
+      "question": "Does the index show price and live stock?",
+      "answer": "No. The index is a searchable reference directory. Availability, supply condition, price, and lead time must be confirmed by quotation."
+    },
+    {
+      "question": "Where can I find a part number on my equipment?",
+      "answer": "Check the equipment nameplate, component identification label, OEM drawing, or maintenance bill of materials. Include the full reference and revision when requesting confirmation."
+    },
+    {
+      "question": "Can I request a quotation using only a partial reference?",
+      "answer": "You can submit the partial number with the OEM, equipment model, description, and available photographs or drawing references. The complete part identity must be confirmed before ordering."
+    }
+  ],
+  "blog": [
+    {
+      "question": "Who are the technical guides written for?",
+      "answer": "The articles are intended for power-generation operators, maintenance engineers, procurement teams, and MRO professionals working with gas turbines and industrial equipment."
+    },
+    {
+      "question": "Can I use a guide to confirm that a part is compatible?",
+      "answer": "No. The guides provide general procurement and component-reference information. Confirm the exact part number, equipment model, revision, and application before purchase."
+    },
+    {
+      "question": "How can I ask about a part mentioned in an article?",
+      "answer": "Use the article enquiry link or the contact form and include the part number, OEM, quantity, equipment details, and destination."
+    },
+    {
+      "question": "How often are new technical articles published?",
+      "answer": "The blog is updated when new technical or procurement material is prepared. No fixed publication schedule is currently stated."
+    },
+    {
+      "question": "Can I suggest a topic for a future guide?",
+      "answer": "Yes. Send the subject, equipment family, and the practical question you want covered through the general contact form."
+    }
+  ],
+  "contact": [
+    {
+      "question": "What information helps the team review an RFQ?",
+      "answer": "Include the complete part number, OEM, quantity, equipment model or turbine frame, drawing revision, required condition, and destination."
+    },
+    {
+      "question": "Does submitting the form automatically send my enquiry?",
+      "answer": "No. The current frontend form prepares a prefilled email draft. You must review and send that email from your email application to deliver the enquiry."
+    },
+    {
+      "question": "Which email address should I use for sales enquiries?",
+      "answer": "Send sales RFQs to {{SITE_CONFIG.salesEmail}}."
+    },
+    {
+      "question": "Can I enquire about a part not shown in the catalogue?",
+      "answer": "Yes. Provide the part reference, OEM, equipment details, quantity, and destination so the sourcing requirement can be reviewed."
+    },
+    {
+      "question": "Which email should I use for a general enquiry?",
+      "answer": "Send general questions to {{SITE_CONFIG.contactEmail}}; send part sourcing and quotation requests to {{SITE_CONFIG.salesEmail}}."
+    }
+  ],
+  "faqPage": [
+    {
+      "question": "What is TurbineSpare?",
+      "answer": "TurbineSpare is a B2B catalogue and enquiry portal for gas-turbine and industrial spare-part references. Procurement and maintenance teams can search by OEM part number, manufacturer, category, or equipment platform."
+    },
+    {
+      "question": "Which details can I use to search the catalogue?",
+      "answer": "You can search using an OEM part number, manufacturer name, component keyword, category, or available platform reference. Compare the displayed record with your equipment documentation before requesting a quotation."
+    },
+    {
+      "question": "Does a catalogue listing confirm price or stock?",
+      "answer": "No. A catalogue listing is a reference for part identification, not a live stock or price confirmation. Request a quotation for the current supply condition, availability, price, and delivery terms."
+    },
+    {
+      "question": "Does the RFQ form send an email automatically?",
+      "answer": "No. The RFQ form validates the details and opens a prefilled email draft addressed to the configured sales inbox. You must review and send the message from your own email application."
+    },
+    {
+      "question": "What information helps confirm part compatibility?",
+      "answer": "Provide the exact part number, manufacturer, equipment model or turbine frame, drawing or revision details, required quantity, and destination. Compatibility and supply details should be confirmed against the equipment documentation and quotation."
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "home": {
+    "supportAreas": [
+      {
+        "iconId": "clipboard-check",
+        "title": "Specification Accuracy",
+        "description": "Include the complete part number, material grade, and turbine frame revision so the requested configuration can be reviewed before quotation."
+      },
+      {
+        "iconId": "clock",
+        "title": "Quotation-Based Timelines",
+        "description": "Prices and delivery schedules are confirmed for the requested quantity, condition, and destination in the quotation."
+      },
+      {
+        "iconId": "plane-takeoff",
+        "title": "Outage Dispatch Planning",
+        "description": "Transport options, HS classification, and export-document requirements are reviewed against the destination and quoted items."
+      },
+      {
+        "iconId": "network",
+        "title": "Multi-OEM Sourcing Coordination",
+        "description": "Prepare a multi-OEM bill of materials with GE, Siemens, Bently Nevada, Woodward, and other indexed manufacturer references for quotation review."
+      }
+    ],
+    "orderingSteps": [
+      {
+        "step": "01",
+        "title": "Send your requirement",
+        "description": "Share a part number, drawing, sample or turbine frame and stage through the quote form or by email.",
+        "reference": "Quote Form · Email"
+      },
+      {
+        "step": "02",
+        "title": "We confirm the details",
+        "description": "Our team checks the specification, material and quantity with you and raises any questions before pricing.",
+        "reference": "Specification & Material Check"
+      },
+      {
+        "step": "03",
+        "title": "Review your quote",
+        "description": "The quotation sets out the offered price, any confirmed availability, supply condition, and estimated lead time for the requested quantity and destination.",
+        "reference": "Price & Timing by Quotation"
+      },
+      {
+        "step": "04",
+        "title": "Order confirmation & dispatch coordination",
+        "description": "If you proceed with the quotation, the agreed item specification, documentation scope, and destination-specific shipping terms are recorded for order coordination.",
+        "reference": "Agreed Terms & Dispatch"
+      }
+    ]
+  },
+  "about": {
+    "principles": [
+      {
+        "title": "Specification Accuracy",
+        "description": "Use part numbers, drawing revisions, equipment frames and connector details to reduce identification ambiguity."
+      },
+      {
+        "title": "Supply Transparency",
+        "description": "State the requested OEM, equivalent or serviceable condition and confirm the offered condition in the quotation."
+      },
+      {
+        "title": "Documented Traceability",
+        "description": "Confirm Certificate of Conformance, serial details and inspection records against the item being quoted."
+      },
+      {
+        "title": "Export Coordination",
+        "description": "Align quantity, destination, Incoterm and shipment requirements with the commercial offer."
+      }
+    ],
+    "supportAreas": [
+      {
+        "code": "01 · Precision",
+        "title": "Specification Cross-Check",
+        "description": "Use the part number, drawing revision, and turbine frame details supplied with the enquiry to clarify the requested item before commercial terms are agreed."
+      },
+      {
+        "code": "02 · Traceability",
+        "title": "Documentation & CoC Review",
+        "description": "Confirm the availability of Certificates of Conformance, serial details, and inspection records for the specific quoted line item."
+      },
+      {
+        "code": "03 · Reliability",
+        "title": "Outage & AOG Readiness",
+        "description": "Review the quoted lead time and available transport options against the outage or maintenance requirement before placing an order."
+      },
+      {
+        "code": "04 · Consolidation",
+        "title": "Multi-OEM Sourcing Coordination",
+        "description": "Coordinate sourcing across GE, Siemens, Bently Nevada, Woodward, and rotating equipment brands through the TurbineSpare sales desk."
+      }
+    ]
+  },
+  "contact": {
+    "rfqSteps": [
+      {
+        "name": "Identify the requested item",
+        "text": "Provide the OEM part number, manufacturer, description, and quantity for each line."
+      },
+      {
+        "name": "Add equipment and revision details",
+        "text": "Include the turbine frame or equipment model, serial context, and drawing revision where available."
+      },
+      {
+        "name": "State supply and destination requirements",
+        "text": "Mention the preferred condition, required documentation, destination country or port, and requested Incoterm."
+      },
+      {
+        "name": "Review and send the email draft",
+        "text": "The form opens a prefilled email addressed to the TurbineSpare sales desk. Send it from your email application to deliver the RFQ."
+      }
+    ]
+  },
+  "partNumbers": {
+    "lookupSteps": [
+      {
+        "name": "Open the A–Z index",
+        "text": "Choose the relevant letter or number prefix for the part reference you already have."
+      },
+      {
+        "name": "Search or filter",
+        "text": "Enter the part number and, when known, select the manufacturer to narrow the results."
+      },
+      {
+        "name": "Review the record",
+        "text": "Compare the displayed OEM, part number, title, and category with the nameplate, BOM, or drawing."
+      },
+      {
+        "name": "Request confirmation",
+        "text": "Submit an RFQ with the equipment model, revision, quantity, and destination so the requirement can be checked."
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "PRIMARY_NAV": [
+    {
+      "href": "/",
+      "label": "Home"
+    },
+    {
+      "href": "/products",
+      "label": "Products"
+    },
+    {
+      "href": "/brands",
+      "label": "Brands"
+    },
+    {
+      "href": "/categories",
+      "label": "Categories"
+    },
+    {
+      "href": "/platforms",
+      "label": "Platforms"
+    },
+    {
+      "href": "/blog",
+      "label": "Blog"
+    },
+    {
+      "href": "/about",
+      "label": "About"
+    },
+    {
+      "href": "/contact",
+      "label": "Contact"
+    }
+  ],
+  "FOOTER_QUICK_LINKS": [
+    {
+      "href": "/about",
+      "label": "About TurbineSpare"
+    },
+    {
+      "href": "/services",
+      "label": "Procurement Services"
+    },
+    {
+      "href": "/products",
+      "label": "Product Catalogue"
+    },
+    {
+      "href": "/part-numbers",
+      "label": "Part Number Index"
+    },
+    {
+      "href": "/platforms",
+      "label": "Platforms & Models"
+    },
+    {
+      "href": "/brands",
+      "label": "OEM Brands"
+    },
+    {
+      "href": "/blog",
+      "label": "Technical Guides"
+    },
+    {
+      "href": "/faq",
+      "label": "Frequently Asked Questions"
+    }
+  ],
+  "FOOTER_LEGAL_LINKS": [
+    {
+      "href": "/disclaimer",
+      "label": "Disclaimer"
+    },
+    {
+      "href": "/privacy",
+      "label": "Privacy Policy"
+    },
+    {
+      "href": "/terms",
+      "label": "Terms & Conditions"
+    },
+    {
+      "href": "/sitemap/0",
+      "label": "HTML Sitemap"
+    }
+  ],
+  "PART_NUMBER_PREFIXES": [
+    "ALL",
+    "0-9",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y",
+    "Z"
+  ]
+}

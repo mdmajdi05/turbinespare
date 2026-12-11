@@ -1,0 +1,475 @@
+'use client';
+
+import { useState, useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import {
+  SlidersHorizontal,
+  Search,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  Table2,
+} from 'lucide-react';
+import type { BrandMeta, CategoryMeta, PartItem, ProductsResponse } from '@/types/catalog';
+import { ProductCard } from '@/components/catalog/ProductCard';
+import { QuickAnswer } from '@/components/seo/QuickAnswer';
+import { RfqTrigger } from '@/components/rfq/RfqTrigger';
+
+interface ProductsCatalogClientProps {
+  categories: CategoryMeta[];
+  brands: BrandMeta[];
+  initialQuery: string;
+  initialCategories: string[];
+  initialBrands: string[];
+  initialData: ProductsResponse;
+}
+
+const ITEMS_PER_PAGE = 50;
+
+export function ProductsCatalogClient({
+  categories,
+  brands,
+  initialQuery,
+  initialCategories,
+  initialBrands,
+  initialData,
+}: ProductsCatalogClientProps) {
+  const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [debouncedQuery, setDebouncedQuery] = useState(initialQuery);
+  const [selectedCategories, setSelectedCategories] = useState<string[]>(initialCategories);
+  const [selectedOems, setSelectedOems] = useState<string[]>(initialBrands);
+  const [page, setPage] = useState(initialData.page);
+  const [showAllCategories, setShowAllCategories] = useState(false);
+  const [showAllBrands, setShowAllBrands] = useState(false);
+  const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [data, setData] = useState<ProductsResponse>(initialData);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    setSearchQuery(initialQuery);
+    setDebouncedQuery(initialQuery);
+    setSelectedCategories(initialCategories);
+    setSelectedOems(initialBrands);
+    setPage(initialData.page);
+    setData(initialData);
+  }, [initialQuery, initialCategories, initialBrands, initialData]);
+
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setDebouncedQuery(searchQuery);
+    }, 180);
+    return () => clearTimeout(t);
+  }, [searchQuery]);
+
+  const categoriesKey = selectedCategories.join(',');
+  const oemsKey = selectedOems.join(',');
+
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
+    const controller = new AbortController();
+    async function loadProducts() {
+      setLoading(true);
+      setError(null);
+      try {
+        const params = new URLSearchParams();
+        if (debouncedQuery.trim()) params.set('q', debouncedQuery.trim());
+        if (categoriesKey) params.set('categories', categoriesKey);
+        if (oemsKey) params.set('brands', oemsKey);
+        params.set('page', String(page));
+        params.set('limit', String(ITEMS_PER_PAGE));
+
+        const res = await fetch(`/api/products?${params.toString()}`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json: ProductsResponse = await res.json();
+        setData(json);
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') {
+          setError('Unable to load catalog items right now. Please try again.');
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+    loadProducts();
+    return () => controller.abort();
+  }, [debouncedQuery, categoriesKey, oemsKey, page]);
+
+  function toggleCategory(catName: string) {
+    setPage(1);
+    setSelectedCategories((prev) =>
+      prev.includes(catName) ? prev.filter((c) => c !== catName) : [...prev, catName]
+    );
+  }
+
+  function toggleOem(oemName: string) {
+    setPage(1);
+    setSelectedOems((prev) =>
+      prev.includes(oemName) ? prev.filter((o) => o !== oemName) : [...prev, oemName]
+    );
+  }
+
+  function handleResetFilters() {
+    setSearchQuery('');
+    setDebouncedQuery('');
+    setSelectedCategories([]);
+    setSelectedOems([]);
+    setPage(1);
+    router.push('/products');
+  }
+
+  const displayedBrands = showAllBrands ? brands : brands.slice(0, 12);
+  const startItem = data.total === 0 ? 0 : (data.page - 1) * data.limit + 1;
+  const endItem = Math.min(data.page * data.limit, data.total);
+
+  return (
+    <div className="py-6 pb-16">
+      <div className="max-w-[1320px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <aside className="lg:col-span-3 bg-surface border border-border rounded-2xl p-5 flex flex-col gap-5 shadow-sm">
+          <div className="flex items-center justify-between border-b border-border pb-3">
+            <div className="flex items-center gap-2 font-semibold text-sm text-primary">
+              <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
+              <span>Filter Products</span>
+            </div>
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="text-xs font-semibold text-accent hover:underline cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+
+          <div className="relative flex items-center">
+            <Search
+              className="w-4 h-4 absolute left-3 text-muted pointer-events-none"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setPage(1);
+              }}
+              placeholder="Search part number or OEM..."
+              aria-label="Search part number or OEM"
+              className="w-full pl-9 pr-3 py-2 rounded-lg bg-background border border-border text-xs text-foreground placeholder:text-muted focus:bg-surface focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            />
+          </div>
+
+          <div className="flex flex-col gap-2.5">
+            <div className="flex items-center justify-between">
+              <div className="text-xs font-semibold text-primary tracking-normal">Categories</div>
+              <span className="font-mono text-[10px] text-muted tabular-nums">
+                {categories.length} Categories
+              </span>
+            </div>
+            {(showAllCategories ? categories : categories.slice(0, 6)).map((cat) => (
+              <label
+                key={cat.name}
+                className="flex items-center justify-between text-xs text-foreground cursor-pointer gap-2"
+              >
+                <span className="inline-flex items-center gap-2 min-w-0">
+                  <input
+                    type="checkbox"
+                    checked={selectedCategories.includes(cat.name)}
+                    onChange={() => toggleCategory(cat.name)}
+                    className="rounded border-border text-primary focus:ring-primary accent-navy shrink-0"
+                  />
+                  <span className="truncate">{cat.short}</span>
+                </span>
+                <span className="font-mono text-[11px] text-muted tabular-nums shrink-0">
+                  {cat.count.toLocaleString()}
+                </span>
+              </label>
+            ))}
+            {categories.length > 6 && (
+              <button
+                type="button"
+                onClick={() => setShowAllCategories((prev) => !prev)}
+                className="text-xs font-semibold text-accent hover:underline text-left pt-1 cursor-pointer"
+              >
+                {showAllCategories ? 'Show top 6 categories' : `Show all ${categories.length} categories →`}
+              </button>
+            )}
+          </div>
+
+          <div className="border-t border-border pt-4 flex flex-col gap-2.5">
+            <div className="flex items-center justify-between">
+              <div className="text-xs font-semibold text-primary  tracking-normal">
+                OEM Manufacturers
+              </div>
+              <span className="font-mono text-[10px] text-muted tabular-nums">
+                {brands.length} OEMs
+              </span>
+            </div>
+            {displayedBrands.map((brand) => (
+              <label
+                key={brand.name}
+                className="flex items-center justify-between text-xs text-foreground cursor-pointer gap-2"
+              >
+                <span className="inline-flex items-center gap-2 min-w-0">
+                  <input
+                    type="checkbox"
+                    checked={selectedOems.includes(brand.name)}
+                    onChange={() => toggleOem(brand.name)}
+                    className="rounded border-border text-primary focus:ring-primary accent-navy shrink-0"
+                  />
+                  <span className="truncate">{brand.name}</span>
+                </span>
+                <span className="font-mono text-[11px] text-muted tabular-nums shrink-0">
+                  {brand.count.toLocaleString()}
+                </span>
+              </label>
+            ))}
+            {brands.length > 12 && (
+              <button
+                type="button"
+                onClick={() => setShowAllBrands((prev) => !prev)}
+                className="text-xs font-semibold text-accent hover:underline text-left pt-1 cursor-pointer"
+              >
+                {showAllBrands ? 'Show top 12 OEMs' : `Show all ${brands.length} OEMs →`}
+              </button>
+            )}
+          </div>
+
+          <div className="border-t border-border pt-4 flex flex-col gap-1.5 text-xs">
+            <Link href="/part-numbers" className="font-semibold text-accent hover:underline">
+              Open A–Z Part Number Index →
+            </Link>
+            <Link href="/categories" className="font-semibold text-muted hover:text-primary">
+              Browse Category Tree →
+            </Link>
+          </div>
+        </aside>
+
+        <div className="lg:col-span-9 flex flex-col gap-6">
+          <div className="bg-surface border border-border rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+            <div>
+              <h1 className="text-2xl font-semibold text-primary">
+                Industrial &amp; Gas Turbine Part Numbers
+              </h1>
+              <p className="text-xs text-muted mt-1 tabular-nums">
+                {loading
+                  ? 'Searching catalog...'
+                  : `Showing ${startItem.toLocaleString()}–${endItem.toLocaleString()} of ${data.total.toLocaleString()} indexed reference parts`}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div role="group" aria-label="View mode" className="inline-flex rounded-lg border border-border bg-background p-1">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('grid')}
+                  aria-pressed={viewMode === 'grid'}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                    viewMode === 'grid'
+                      ? 'bg-surface text-primary shadow-2xs'
+                      : 'text-muted hover:text-primary'
+                  }`}
+                >
+                  <LayoutGrid size={14} aria-hidden="true" />
+                  <span>Grid</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('table')}
+                  aria-pressed={viewMode === 'table'}
+                  className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                    viewMode === 'table'
+                      ? 'bg-surface text-primary shadow-2xs'
+                      : 'text-muted hover:text-primary'
+                  }`}
+                >
+                  <Table2 size={14} aria-hidden="true" />
+                  <span>Table</span>
+                </button>
+              </div>
+              <RfqTrigger className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover whitespace-nowrap">
+                Request custom BOM quote <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </RfqTrigger>
+            </div>
+          </div>
+
+          <QuickAnswer>
+            The TurbineSpare product catalogue contains {data.total.toLocaleString()} matching reference records for gas turbine and industrial spare parts. Search by OEM part number, manufacturer, or category, review the matching item details, and submit an RFQ to confirm availability, condition, price, and lead time.
+          </QuickAnswer>
+
+          {error && (
+            <div className="bg-danger-background border border-danger-border rounded-2xl p-4 text-xs text-danger flex items-center justify-between">
+              <span>{error}</span>
+              <button
+                type="button"
+                onClick={() => setPage((p) => p)}
+                className="px-3 py-1 rounded-lg bg-surface border border-danger-border font-semibold cursor-pointer"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
+          {loading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {Array.from({ length: 9 }).map((_, idx) => (
+                <div
+                  key={idx}
+                  className="bg-surface border border-border rounded-2xl p-4 flex flex-col gap-3 "
+                >
+                  <div className="bg-background rounded-xl h-40 w-full" />
+                  <div className="h-3 bg-background rounded w-1/2" />
+                  <div className="h-4 bg-background rounded w-5/6" />
+                  <div className="h-3 bg-background rounded w-1/3" />
+                  <div className="h-8 bg-background rounded-lg w-full mt-2" />
+                </div>
+              ))}
+            </div>
+          ) : data.items.length === 0 ? (
+            <div className="bg-surface border border-border rounded-2xl p-10 text-center flex flex-col items-center gap-3 shadow-sm">
+              <div className="text-base font-semibold text-primary">
+                No reference parts matched your current filter
+              </div>
+              <p className="text-xs text-muted max-w-md">
+                Reset filters or send your part number directly to our engineering desk for custom
+                OEM sourcing.
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="px-5 py-2 rounded-lg border border-primary text-primary hover:bg-background text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  Reset Filters
+                </button>
+                <RfqTrigger prefill={{ partNumber: searchQuery.trim() }} className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
+                  Request custom sourcing
+                </RfqTrigger>
+              </div>
+            </div>
+          ) : (
+            <>
+              {viewMode === 'grid' ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {data.items.map((p) => (
+                    <ProductCard key={p.id} part={p} />
+                  ))}
+                </div>
+              ) : (
+                <div className="overflow-x-auto rounded-xl border border-border bg-surface shadow-xs">
+                  <table className="w-full min-w-[680px] border-collapse text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-border bg-background text-[11px] font-semibold uppercase tracking-wider text-muted">
+                        <th className="px-4 py-3">Part Number</th>
+                        <th className="px-4 py-3">Description</th>
+                        <th className="px-4 py-3">OEM</th>
+                        <th className="px-4 py-3">Category</th>
+                        <th className="px-4 py-3 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {data.items.map((p) => (
+                        <tr key={p.id} className="transition-colors hover:bg-background/70">
+                          <td className="px-4 py-3 font-mono font-semibold text-primary tabular-nums">
+                            <Link href={`/products/${encodeURIComponent(p.slug)}`} className="hover:text-accent hover:underline">
+                              {p.part}
+                            </Link>
+                          </td>
+                          <td className="px-4 py-3 text-foreground">
+                            <Link href={`/products/${encodeURIComponent(p.slug)}`} className="font-medium hover:text-accent">
+                              {p.title}
+                            </Link>
+                          </td>
+                          <td className="px-4 py-3 text-muted">{p.oem}</td>
+                          <td className="px-4 py-3 text-muted">{p.cat}</td>
+                          <td className="px-4 py-3 text-right whitespace-nowrap">
+                            <div className="inline-flex items-center gap-2">
+                              <Link
+                                href={`/products/${encodeURIComponent(p.slug)}`}
+                                className="rounded-md border border-border px-2.5 py-1.5 text-[11px] font-medium text-primary transition-colors hover:border-primary"
+                              >
+                                Details
+                              </Link>
+                              <RfqTrigger
+                                prefill={{ productName: p.title, partNumber: p.part }}
+                                className="rounded-md bg-accent px-2.5 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-accent-hover"
+                              >
+                                Request quote
+                              </RfqTrigger>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {data.totalPages > 1 && (() => {
+                const firstPage = Math.max(1, Math.min(data.page - 2, data.totalPages - 4));
+                const pageNumbers = Array.from({ length: Math.min(5, data.totalPages) }, (_, index) => firstPage + index);
+                return (
+                  <nav aria-label="Product pagination" className="flex flex-wrap items-center justify-between gap-3 border border-border bg-surface px-4 py-4 sm:px-5">
+                    <p className="text-xs tabular-nums text-muted">Showing {startItem.toLocaleString()}–{endItem.toLocaleString()} of {data.total.toLocaleString()} products</p>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button type="button" disabled={data.page <= 1} onClick={() => { setPage((value) => Math.max(1, value - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="min-h-9 rounded-lg border border-border px-3 text-xs font-medium text-primary transition-colors hover:bg-background disabled:pointer-events-none disabled:opacity-40">Previous</button>
+                      {pageNumbers.map((pageNumber) => (
+                        <button key={pageNumber} type="button" aria-current={pageNumber === data.page ? 'page' : undefined} onClick={() => { setPage(pageNumber); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`h-9 min-w-9 rounded-lg border px-2.5 text-xs tabular-nums transition-colors ${pageNumber === data.page ? 'border-primary bg-primary font-medium text-white' : 'border-border text-primary hover:bg-background'}`}>{pageNumber}</button>
+                      ))}
+                      <button type="button" disabled={data.page >= data.totalPages} onClick={() => { setPage((value) => Math.min(data.totalPages, value + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="min-h-9 rounded-lg bg-accent px-3 text-xs font-medium text-white transition-colors hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-40">Next</button>
+                    </div>
+                  </nav>
+                );
+              })()}
+            </>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+            <div className="bg-surface border border-border rounded-2xl p-5">
+              <div className="font-mono text-[11px] font-semibold text-accent ">
+                Supply Scope
+              </div>
+              <h2 className="text-sm font-semibold text-primary mt-1">OEM, Equivalent &amp; Serviceable</h2>
+              <p className="text-xs text-muted mt-1.5 leading-relaxed">
+                Factory-new OEM assemblies, engineered equivalents, and inspected serviceable surplus
+                matched to your revision.
+              </p>
+            </div>
+            <div className="bg-surface border border-border rounded-2xl p-5">
+              <div className="font-mono text-[11px] font-semibold text-accent ">
+                Traceability &amp; QA
+              </div>
+              <h2 className="text-sm font-semibold text-primary mt-1">Inspection &amp; Documentation</h2>
+              <p className="text-xs text-muted mt-1.5 leading-relaxed">
+                Specify serial details, condition checks, Certificates of Conformance, and packing-list
+                requirements for confirmation against the quoted line items.
+              </p>
+            </div>
+            <div className="bg-surface border border-border rounded-2xl p-5">
+              <div className="font-mono text-[11px] font-semibold text-accent ">
+                Global Export
+              </div>
+              <h2 className="text-sm font-semibold text-primary mt-1">AOG &amp; Scheduled Dispatch</h2>
+              <p className="text-xs text-muted mt-1.5 leading-relaxed">
+                Discuss packing, HS classification, destination, and requested air or sea freight
+                arrangements during quotation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  );
+}

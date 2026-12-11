@@ -1,0 +1,76 @@
+{
+  "BRAND_GROUP_ORDER": [
+    "Turbines & Power Generation",
+    "Rotating Equipment",
+    "Automation & Controls",
+    "Instrumentation & Monitoring",
+    "Electrical & Motors",
+    "Valves & Flow Control"
+  ],
+  "BRAND_SECTOR_DESCRIPTIONS": {
+    "Turbines & Power Generation": "Gas turbine packages, heavy-duty frames, hot gas path assemblies, and balance-of-plant components.",
+    "Rotating Equipment": "Industrial compressors, metering and dosing pumps, gearboxes, couplings, and mechanical drive spares.",
+    "Automation & Controls": "Turbine speed governors, PLC I/O boards, redundant controllers, industrial drives, and UPS modules.",
+    "Instrumentation & Monitoring": "Machinery protection racks, proximity probes, speed sensors, transmitters, and process analyzers.",
+    "Electrical & Motors": "Industrial motors, switchgear, circuit breakers, contactors, and power distribution hardware.",
+    "Valves & Flow Control": "High-pressure control valves, non-return check valves, pneumatic actuators, and precision tube fittings."
+  },
+  "BRAND_HIGHLIGHTS": {
+    "GE": {
+      "focus": "Heavy-duty & aeroderivative gas turbines, Speedtronic controls, and auxiliary rotating assemblies.",
+      "systems": [
+        "Frame 5 / 6B / 7EA / 9E",
+        "LM2500 / LM6000",
+        "Mark IV / V / VI Speedtronic"
+      ]
+    },
+    "Bently Nevada": {
+      "focus": "Continuous machinery vibration protection, axial thrust monitoring, and eddy-current transducer systems.",
+      "systems": [
+        "3500 Series Monitoring Racks",
+        "3300 XL 8mm & 11mm Probes",
+        "Proximitor Sensors & Keyphasors"
+      ]
+    },
+    "Siemens": {
+      "focus": "Industrial & heavy-duty gas turbine hot gas path hardware, DLE fuel nozzles, and electrical controls.",
+      "systems": [
+        "SGT-400 / 700 / 800",
+        "Alstom GT11 / GT13E2 / GT26",
+        "SIMATIC & Low-Voltage Switchgear"
+      ]
+    },
+    "Woodward": {
+      "focus": "Turbine fuel metering valves, digital speed governors, synchronization modules, and overspeed protection.",
+      "systems": [
+        "505 / MicroNet / NetCon",
+        "easYgen-3000 Series",
+        "ProAct & TQ Servo Actuators"
+      ]
+    },
+    "Pratt & Whitney": {
+      "focus": "Aeroderivative industrial gas turbine assemblies, precision seals, bearings, and high-temp hardware.",
+      "systems": [
+        "FT8 MobilePac & SwiftPac",
+        "Compressor & Turbine Blades",
+        "Hot Section Seals & Hardware"
+      ]
+    },
+    "AMETEK": {
+      "focus": "Process analyzers, pressure instrumentation, check valves, seals, and maintenance rebuild kits.",
+      "systems": [
+        "Check Valve Assemblies",
+        "Thermox & Process Analyzers",
+        "Seal & Filter Overhaul Kits"
+      ]
+    },
+    "Flender": {
+      "focus": "High-torque industrial gearboxes, flexible disc couplings, shafts, and mechanical transmission spares.",
+      "systems": [
+        "ARPEX Couplings",
+        "Accessory Gear Units",
+        "Bearings & Shaft Seals"
+      ]
+    }
+  }
+}

@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light;
+  --primary: #0b192c;
+  --secondary: #07111f;
+  --accent: #0f766e;
+  --accent-hover: #0d5d57;
+  --background: #f1f5f9;
+  --surface: #ffffff;
+  --foreground: #0b192c;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --accent-soft: #e6f4f2;
+  --accent-line: #99f6e4;
+  --accent-contrast: #5eead4;
+  --muted-inverse: #cbd5e1;
+  --danger: #991b1b;
+  --danger-background: #fef2f2;
+  --danger-border: #fecaca;
+  --success: #166534;
+  --success-background: #f0fdf4;
+  --success-border: #bbf7d0;
+  --focus-ring: rgba(15, 118, 110, 0.45);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  min-width: 320px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  overflow: visible;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+button, input, select, textarea, a {
+  line-height: 1.4;
+}
+
+button, a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 24px -8px rgba(11, 25, 44, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .card-hover:hover {
+    transform: none;
+  }
+}
+
+
+/* Shared B2B control rhythm: clear borders, readable labels and no clipped text. */
+:where(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  border-radius: 8px;
+  line-height: 1.45;
+}
+
+:where(button, a, summary) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+  html { scroll-padding-top: 5rem; }
+  body { font-size: 15px; }
+}

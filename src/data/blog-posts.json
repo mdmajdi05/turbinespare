@@ -1,0 +1,432 @@
+[
+  {
+    "slug": "hot-gas-path-components-guide",
+    "title": "Hot Gas Path Components Guide: Blades, Nozzles, Liners & Transition Pieces",
+    "category": "Component Guide",
+    "publishedAt": "2026-09-14",
+    "updatedAt": "2026-12-08",
+    "readTime": "6 min read",
+    "excerpt": "A practical breakdown of thermal fatigue, coating degradation, and revision verification when sourcing Frame 6B, 7EA, 9E, and SGT hot gas path hardware.",
+    "directAnswer": "Hot gas path procurement involves matching turbine blades, stationary nozzles, combustion liners, and transition pieces to the correct equipment frame and drawing revision. This guide outlines the component groups, common specification checks, and documentation points that maintenance teams can include in a sourcing enquiry.",
+    "image": "/images/categories/turbine-parts.jpg",
+    "keyTakeaways": [
+      "Always verify cooling-hole pattern revisions and base alloy grades (GTD-111, IN-738LC, FSX-414) prior to procurement.",
+      "Pair stationary nozzle segments with matching shroud blocks and sealing hardware for uniform clearance.",
+      "Specify dimensional inspection reports and Certificate of Conformance as requirements where they apply to the requested component."
+    ],
+    "sections": [
+      {
+        "heading": "Why Hot Gas Path Spares Drive Outage Schedules",
+        "paragraphs": [
+          "Hot gas path (HGP) inspections are the single largest material driver in industrial gas turbine maintenance. Stationary first-stage nozzles, rotating buckets, combustion liners, and transition pieces operate continuously under extreme thermal gradients and cyclic loading.",
+          "Ordering solely by legacy text description risks mismatched cooling passage geometries or outdated coating specifications. Cross-referencing exact OEM drawing revisions prevents installation delays once casings are opened."
+        ],
+        "checklist": [
+          "Confirm OEM part number and revision suffix (e.g. P001 / G01)",
+          "Verify TBC and MCrAlY protective coating state",
+          "Include locking plates, pins, and high-temperature fasteners on the same BOM"
+        ]
+      },
+      {
+        "heading": "OEM, OEM-Equivalent & Serviceable Supply Paths",
+        "paragraphs": [
+          "For critical Frame 5/6/7/9 and SGT-series units, operators combine factory-new OEM spares for first-stage wear surfaces with inspected serviceable surplus or qualified OEM-equivalent hardware for secondary stationary components.",
+          "Include serial traceability, non-destructive testing (NDT) status, and physical-condition records in the RFQ requirements. Confirm what is available for each quoted component before committing to an outage plan."
+        ]
+      }
+    ],
+    "relatedCategorySlugs": [
+      "turbine-parts",
+      "seals-filters"
+    ],
+    "relatedBrandSlugs": [
+      "ge",
+      "siemens",
+      "pratt-whitney"
+    ],
+    "articleFaqs": [
+      {
+        "question": "What does “Hot Gas Path Components Guide: Blades, Nozzles, Liners & Transition Pieces” explain?",
+        "answer": "Hot gas path procurement involves matching turbine blades, stationary nozzles, combustion liners, and transition pieces to the correct equipment frame and drawing revision. This guide outlines the component groups, common specification checks, and documentation points that maintenance teams can include in a sourcing enquiry."
+      },
+      {
+        "question": "Which component guide references should I collect for “Hot Gas Path Components Guide: Blades, Nozzles, Liners & Transition Pieces”?",
+        "answer": "Compare the complete OEM part number, manufacturer, equipment model or frame, drawing revision, and source documentation. A catalogue description alone does not establish fitment."
+      },
+      {
+        "question": "Does “Hot Gas Path Components Guide: Blades, Nozzles, Liners & Transition Pieces” confirm live stock or compatibility?",
+        "answer": "No. The article is a reference guide. Current availability, supply condition, and exact application must be confirmed for the requested item."
+      },
+      {
+        "question": "What should an RFQ for “Hot Gas Path Components Guide: Blades, Nozzles, Liners & Transition Pieces” include?",
+        "answer": "Include the part number, OEM, quantity, equipment context, drawing revision if available, requested condition, and delivery destination."
+      },
+      {
+        "question": "How can I ask TurbineSpare about “Hot Gas Path Components Guide: Blades, Nozzles, Liners & Transition Pieces”?",
+        "answer": "Open the Request a Quote form on this page. It prepares an email draft to the configured sales inbox; review and send the draft from your email application."
+      }
+    ]
+  },
+  {
+    "slug": "outage-procurement-planning-checklist",
+    "title": "Gas Turbine Outage Procurement Checklist: Cutting Lead-Time Risk Across 33+ OEMs",
+    "category": "Procurement Strategy",
+    "publishedAt": "2026-10-03",
+    "updatedAt": "2026-12-08",
+    "readTime": "5 min read",
+    "excerpt": "How plant maintenance and procurement teams structure multi-OEM bills of materials to eliminate customs delays and last-minute AOG air freight costs.",
+    "directAnswer": "A turbine outage procurement plan groups critical long-lead components, consumable kits, and contingency spares into a structured bill of materials. This guide explains how teams can collect part references, equipment details, destination information, and export requirements before requesting quotations from multiple OEM sources.",
+    "image": "/images/categories/valves-actuators.jpg",
+    "keyTakeaways": [
+      "Identify long-lead instrumentation, proximity probes, and control cards early in the outage planning process.",
+      "Consolidate auxiliary filters, tube fittings, and seals alongside core rotating parts in one export shipment.",
+      "Pre-validate HS codes and commercial documentation early to avoid port clearance holds."
+    ],
+    "sections": [
+      {
+        "heading": "Structuring the Turnaround Bill of Materials",
+        "paragraphs": [
+          "A single turbine outage rarely involves just one manufacturer. While the core turbine blades come from GE or Siemens, balance-of-plant monitoring relies on Bently Nevada, fuel control depends on Woodward and Swagelok, and auxiliary pumping loops involve Allweiler or ITT Goulds.",
+          "Treating each vendor as an isolated purchase order can increase freight coordination and customs paperwork. A consolidated multi-OEM bill of materials can simplify review, while delivery timing still needs to be confirmed for each quoted line."
+        ],
+        "checklist": [
+          "Group line items by urgency: Long-Lead Critical, Consumable Kits, Contingency Spares",
+          "Attach nameplate photos or rack configurations for instrumentation SKUs",
+          "Confirm destination port, Incoterms, and CoC paperwork requirements at RFQ stage"
+        ]
+      }
+    ],
+    "relatedCategorySlugs": [
+      "valves-actuators",
+      "piping-fittings",
+      "compressors-pumps"
+    ],
+    "relatedBrandSlugs": [
+      "woodward",
+      "swagelok",
+      "ametek"
+    ],
+    "articleFaqs": [
+      {
+        "question": "What does “Gas Turbine Outage Procurement Checklist: Cutting Lead-Time Risk Across 33+ OEMs” explain?",
+        "answer": "A turbine outage procurement plan groups critical long-lead components, consumable kits, and contingency spares into a structured bill of materials. This guide explains how teams can collect part references, equipment details, destination information, and export requirements before requesting quotations from multiple OEM sources."
+      },
+      {
+        "question": "Which procurement strategy references should I collect for “Gas Turbine Outage Procurement Checklist: Cutting Lead-Time Risk Across 33+ OEMs”?",
+        "answer": "Compare the complete OEM part number, manufacturer, equipment model or frame, drawing revision, and source documentation. A catalogue description alone does not establish fitment."
+      },
+      {
+        "question": "Does “Gas Turbine Outage Procurement Checklist: Cutting Lead-Time Risk Across 33+ OEMs” confirm live stock or compatibility?",
+        "answer": "No. The article is a reference guide. Current availability, supply condition, and exact application must be confirmed for the requested item."
+      },
+      {
+        "question": "What should an RFQ for “Gas Turbine Outage Procurement Checklist: Cutting Lead-Time Risk Across 33+ OEMs” include?",
+        "answer": "Include the part number, OEM, quantity, equipment context, drawing revision if available, requested condition, and delivery destination."
+      },
+      {
+        "question": "How can I ask TurbineSpare about “Gas Turbine Outage Procurement Checklist: Cutting Lead-Time Risk Across 33+ OEMs”?",
+        "answer": "Open the Request a Quote form on this page. It prepares an email draft to the configured sales inbox; review and send the draft from your email application."
+      }
+    ]
+  },
+  {
+    "slug": "obsolescence-case-study-mark-v-bently-nevada",
+    "title": "Sourcing Obsolete Speedtronic Mark IV/V & Bently Nevada 3300/3500 Legacy Hardware",
+    "category": "Obsolescence Case Study",
+    "publishedAt": "2026-11-11",
+    "updatedAt": "2026-12-08",
+    "readTime": "4 min read",
+    "excerpt": "Extending reliable turbine availability on legacy control cores and vibration racks without costly unplanned migration shutdowns.",
+    "directAnswer": "Legacy turbine control and machinery-protection spare parts should be identified by exact board or monitor number, revision, rack position, and equipment configuration. This guide highlights reference checks for GE Speedtronic Mark IV/V hardware and Bently Nevada 3300/3500 systems before an RFQ is prepared.",
+    "image": "/images/categories/instrumentation.jpg",
+    "keyTakeaways": [
+      "Verify exact firmware/revision letters on DS200/DS215 Speedtronic boards and 3500/42M monitors.",
+      "Confirm probe cable length and armor options on 3300 XL 8mm proximity transducers.",
+      "Keep hot-standby spare boards bench-tested and ESD-sealed in site stores."
+    ],
+    "sections": [
+      {
+        "heading": "Managing Control & Protection Lifecycle Gaps",
+        "paragraphs": [
+          "Some power-generation and captive co-generation facilities continue to operate legacy GE Speedtronic control systems and Bently Nevada 3300 or earlier 3500 machinery-protection racks beyond standard product life cycles.",
+          "When an analog I/O board such as DS200TCQAG1B or a 3500/42M monitor requires replacement, a correctly identified spare may be one option alongside a wider control-system review. Confirm the exact revision, condition, and application before ordering."
+        ],
+        "checklist": [
+          "Match exact rack slot configuration and I/O termination board suffixes",
+          "Check hazardous-area agency approvals where applicable",
+          "Verify coaxial cable length & ClickLoc terminations on proximity probes"
+        ]
+      }
+    ],
+    "relatedCategorySlugs": [
+      "instrumentation",
+      "automation-controls",
+      "electrical-motors"
+    ],
+    "relatedBrandSlugs": [
+      "bently-nevada",
+      "ge",
+      "allen-bradley"
+    ],
+    "articleFaqs": [
+      {
+        "question": "What does “Sourcing Obsolete Speedtronic Mark IV/V & Bently Nevada 3300/3500 Legacy Hardware” explain?",
+        "answer": "Legacy turbine control and machinery-protection spare parts should be identified by exact board or monitor number, revision, rack position, and equipment configuration. This guide highlights reference checks for GE Speedtronic Mark IV/V hardware and Bently Nevada 3300/3500 systems before an RFQ is prepared."
+      },
+      {
+        "question": "Which obsolescence case study references should I collect for “Sourcing Obsolete Speedtronic Mark IV/V & Bently Nevada 3300/3500 Legacy Hardware”?",
+        "answer": "Compare the complete OEM part number, manufacturer, equipment model or frame, drawing revision, and source documentation. A catalogue description alone does not establish fitment."
+      },
+      {
+        "question": "Does “Sourcing Obsolete Speedtronic Mark IV/V & Bently Nevada 3300/3500 Legacy Hardware” confirm live stock or compatibility?",
+        "answer": "No. The article is a reference guide. Current availability, supply condition, and exact application must be confirmed for the requested item."
+      },
+      {
+        "question": "What should an RFQ for “Sourcing Obsolete Speedtronic Mark IV/V & Bently Nevada 3300/3500 Legacy Hardware” include?",
+        "answer": "Include the part number, OEM, quantity, equipment context, drawing revision if available, requested condition, and delivery destination."
+      },
+      {
+        "question": "How can I ask TurbineSpare about “Sourcing Obsolete Speedtronic Mark IV/V & Bently Nevada 3300/3500 Legacy Hardware”?",
+        "answer": "Open the Request a Quote form on this page. It prepares an email draft to the configured sales inbox; review and send the draft from your email application."
+      }
+    ]
+  },
+  {
+    "slug": "control-valves-fuel-manifold-reliability",
+    "title": "Control Valves, Actuators & Fuel Manifold Reliability in Industrial Turbines",
+    "category": "Reliability & MRO",
+    "publishedAt": "2026-11-28",
+    "updatedAt": "2026-12-08",
+    "readTime": "5 min read",
+    "excerpt": "Preventing nuisance start-up trips by keeping servo actuators, non-return check valves, and compression tube fittings within tight leakage limits.",
+    "directAnswer": "Fuel-system reliability depends on correctly specified control valves, actuators, check valves, and instrument fittings. This guide reviews the component groups discussed in the TurbineSpare catalogue content and explains why maintenance teams should identify the exact model, trim, connection, and rebuild-kit requirement before procurement.",
+    "image": "/images/categories/compressors-pumps.jpg",
+    "keyTakeaways": [
+      "Inspect elastomer seat kits and non-return check valves during every minor combustor inspection.",
+      "Avoid mixing tube fitting ferrule manufacturers on high-pressure hydraulic and fuel gas lines.",
+      "Stock spare solenoid trip valves and pressure transmitters directly at the plant warehouse."
+    ],
+    "sections": [
+      {
+        "heading": "Fuel Control Accuracy & Valve Tightness",
+        "paragraphs": [
+          "Gas turbine start reliability hinges on crisp response from electro-hydraulic servo valves, pneumatic positioners, and tight shutoff across fuel check valves. Even minor internal bypass leakage causes erratic light-off temperatures and nuisance trips.",
+          "Maintaining factory-matched rebuild kits, Metso/Leslie Controls trim components, and verified Swagelok compression fittings preserves safe pressure containment across skid boundaries."
+        ]
+      }
+    ],
+    "relatedCategorySlugs": [
+      "valves-actuators",
+      "seals-filters",
+      "piping-fittings"
+    ],
+    "relatedBrandSlugs": [
+      "metso",
+      "leslie-controls",
+      "swagelok"
+    ],
+    "articleFaqs": [
+      {
+        "question": "What does “Control Valves, Actuators & Fuel Manifold Reliability in Industrial Turbines” explain?",
+        "answer": "Fuel-system reliability depends on correctly specified control valves, actuators, check valves, and instrument fittings. This guide reviews the component groups discussed in the TurbineSpare catalogue content and explains why maintenance teams should identify the exact model, trim, connection, and rebuild-kit requirement before procurement."
+      },
+      {
+        "question": "Which reliability & mro references should I collect for “Control Valves, Actuators & Fuel Manifold Reliability in Industrial Turbines”?",
+        "answer": "Compare the complete OEM part number, manufacturer, equipment model or frame, drawing revision, and source documentation. A catalogue description alone does not establish fitment."
+      },
+      {
+        "question": "Does “Control Valves, Actuators & Fuel Manifold Reliability in Industrial Turbines” confirm live stock or compatibility?",
+        "answer": "No. The article is a reference guide. Current availability, supply condition, and exact application must be confirmed for the requested item."
+      },
+      {
+        "question": "What should an RFQ for “Control Valves, Actuators & Fuel Manifold Reliability in Industrial Turbines” include?",
+        "answer": "Include the part number, OEM, quantity, equipment context, drawing revision if available, requested condition, and delivery destination."
+      },
+      {
+        "question": "How can I ask TurbineSpare about “Control Valves, Actuators & Fuel Manifold Reliability in Industrial Turbines”?",
+        "answer": "Open the Request a Quote form on this page. It prepares an email draft to the configured sales inbox; review and send the draft from your email application."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-find-industrial-spare-part-number",
+    "title": "How to Find an Industrial Spare Part by OEM Part Number",
+    "category": "Part Identification",
+    "publishedAt": "2026-12-08",
+    "updatedAt": "2026-12-08",
+    "readTime": "4 min read",
+    "excerpt": "A practical workflow for locating an industrial spare part using the OEM reference, manufacturer, catalogue category, and equipment details.",
+    "directAnswer": "To find an industrial spare part, search the exact OEM part number in the catalogue or A–Z index, then compare the manufacturer, item description, category, and equipment reference with your source documents. If the record is unclear or absent, submit the part number and equipment details for review.",
+    "faqs": [
+      {
+        "question": "What if I only have an equipment model and not the part number?",
+        "answer": "Provide the manufacturer, equipment model or turbine frame, component description, and any nameplate or drawing information through the RFQ form. The part reference may need further identification before quotation."
+      },
+      {
+        "question": "Should I include the part-number suffix or revision?",
+        "answer": "Yes. Include the complete number and every suffix or revision shown on the nameplate, drawing, or bill of materials."
+      },
+      {
+        "question": "Does a search result prove that the part will fit?",
+        "answer": "No. Search results identify catalogue records. Confirm the exact application and revision against the equipment documentation before ordering."
+      }
+    ],
+    "image": "/images/categories/turbine-parts.jpg",
+    "keyTakeaways": [
+      "Copy the complete OEM part number, including suffixes and revision identifiers.",
+      "Use the A–Z Part Number Index or catalogue filters to locate a matching record.",
+      "Compare the manufacturer, description, category, and equipment reference before raising an RFQ.",
+      "Request confirmation if the reference is incomplete, superseded, or not listed."
+    ],
+    "sections": [
+      {
+        "heading": "Start with the complete equipment reference",
+        "paragraphs": [
+          "The most useful starting point is the complete OEM part number printed on the existing component, equipment documentation, or bill of materials. Preserve letters, numbers, separators, suffixes, and revision characters exactly as recorded.",
+          "When the component label is unavailable, collect the manufacturer, equipment model or turbine frame, component description, and any drawing or nameplate reference. These details help explain the application without assuming compatibility from a generic description."
+        ],
+        "checklist": [
+          "Complete OEM part number and suffix",
+          "Manufacturer or OEM name",
+          "Equipment model, turbine frame, or serial context",
+          "Drawing number and revision, where available"
+        ]
+      },
+      {
+        "heading": "Search the catalogue and compare the record",
+        "paragraphs": [
+          "Use the TurbineSpare Products catalogue to search by part number, OEM, or category. When you already know the reference number, the A–Z Part Number Index provides an additional route to the indexed record.",
+          "Compare the displayed part number, manufacturer, title, and category with your source documents. A text match is a useful identification step, but it does not independently establish fitment, live stock, or current supply condition."
+        ]
+      },
+      {
+        "heading": "Request confirmation before purchase",
+        "paragraphs": [
+          "If a record appears to match, submit an RFQ with the quantity, equipment details, drawing revision, required condition, and destination. If the number is not listed, send the same information to the sales desk so the requirement can be reviewed rather than assuming the item is unavailable."
+        ]
+      }
+    ],
+    "relatedCategorySlugs": [
+      "turbine-parts",
+      "automation-controls",
+      "instrumentation"
+    ],
+    "relatedBrandSlugs": [
+      "ge",
+      "siemens",
+      "bently-nevada"
+    ],
+    "articleFaqs": [
+      {
+        "question": "What if I only have an equipment model and not the part number?",
+        "answer": "Provide the manufacturer, equipment model or turbine frame, component description, and any nameplate or drawing information through the RFQ form. The part reference may need further identification before quotation."
+      },
+      {
+        "question": "Should I include the part-number suffix or revision?",
+        "answer": "Yes. Include the complete number and every suffix or revision shown on the nameplate, drawing, or bill of materials."
+      },
+      {
+        "question": "Does a search result prove that the part will fit?",
+        "answer": "No. Search results identify catalogue records. Confirm the exact application and revision against the equipment documentation before ordering."
+      },
+      {
+        "question": "Does “How to Find an Industrial Spare Part by OEM Part Number” confirm live availability or compatibility?",
+        "answer": "No. This article provides procurement guidance and catalogue context, not live inventory. Submit an RFQ with the part reference and quantity to request current availability and delivery details."
+      },
+      {
+        "question": "Which details should an RFQ based on “How to Find an Industrial Spare Part by OEM Part Number” include?",
+        "answer": "Include the complete OEM part number, manufacturer, quantity, equipment model or frame, drawing revision where available, requested supply condition, and destination."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-prepare-industrial-spare-parts-rfq",
+    "title": "How to Prepare a Complete Industrial Spare Parts RFQ",
+    "category": "RFQ & Procurement",
+    "publishedAt": "2026-12-08",
+    "updatedAt": "2026-12-08",
+    "readTime": "5 min read",
+    "excerpt": "What procurement teams should include in a spare-parts enquiry so part identification, supply condition, and export requirements can be reviewed.",
+    "directAnswer": "A useful industrial spare-parts RFQ identifies each item by OEM part number and manufacturer, then adds quantity, equipment model or turbine frame, drawing revision, required supply condition, and delivery destination. Include the relevant BOM or nameplate details and review the prepared email before sending it to the supplier.",
+    "faqs": [
+      {
+        "question": "What details should every RFQ line include?",
+        "answer": "Include the OEM part number, manufacturer, quantity, equipment model or turbine frame, drawing revision if available, and any specific condition or documentation requirement."
+      },
+      {
+        "question": "Why is the destination important?",
+        "answer": "The destination and requested Incoterm help the supplier review the export and delivery requirements for the quotation."
+      },
+      {
+        "question": "Is the TurbineSpare contact form a backend submission?",
+        "answer": "The current form prepares a prefilled email draft addressed to the sales desk. You must send that draft from your email application to deliver the enquiry."
+      }
+    ],
+    "image": "/images/categories/valves-actuators.jpg",
+    "keyTakeaways": [
+      "Send a structured line-by-line BOM rather than relying on a broad component description.",
+      "Include quantity, equipment model, drawing revision, and requested supply condition.",
+      "State the destination and applicable delivery requirements for export review.",
+      "The TurbineSpare form prepares an email draft; the sender must send the email to submit the enquiry."
+    ],
+    "sections": [
+      {
+        "heading": "Identify every line in the bill of materials",
+        "paragraphs": [
+          "For each requested item, provide the full OEM part number, manufacturer, description, and quantity. Where the component has a drawing revision, suffix, rack slot, connector, or nameplate identifier, include it so the requested configuration is clear.",
+          "For turbine or plant equipment, also include the turbine frame, equipment model, and relevant serial context. These details support technical cross-checking and help distinguish similar catalogue descriptions."
+        ],
+        "checklist": [
+          "Part number, OEM, and item description",
+          "Requested quantity and any approved alternatives",
+          "Equipment model, frame, or serial information",
+          "Drawing revision, rack slot, or configuration notes when relevant"
+        ]
+      },
+      {
+        "heading": "State the supply and documentation requirements",
+        "paragraphs": [
+          "State whether the requirement is for new OEM, OEM-equivalent, or serviceable supply, where applicable. If your procurement specification requires a Certificate of Conformance, serial traceability, inspection report, or other records, list those requirements for confirmation against the quoted line items."
+        ]
+      },
+      {
+        "heading": "Add destination and send the enquiry",
+        "paragraphs": [
+          "Provide the delivery country or destination port and any requested Incoterm. The TurbineSpare contact form captures contact details, subject, and message, and prepares a prefilled email to the sales desk. Review the message and send it from your email application; reaching the confirmation page alone does not deliver the enquiry."
+        ]
+      }
+    ],
+    "relatedCategorySlugs": [
+      "turbine-parts",
+      "valves-actuators",
+      "piping-fittings"
+    ],
+    "relatedBrandSlugs": [
+      "ge",
+      "siemens",
+      "woodward"
+    ],
+    "articleFaqs": [
+      {
+        "question": "What details should every RFQ line include?",
+        "answer": "Include the OEM part number, manufacturer, quantity, equipment model or turbine frame, drawing revision if available, and any specific condition or documentation requirement."
+      },
+      {
+        "question": "Why is the destination important?",
+        "answer": "The destination and requested Incoterm help the supplier review the export and delivery requirements for the quotation."
+      },
+      {
+        "question": "Is the TurbineSpare contact form a backend submission?",
+        "answer": "The current form prepares a prefilled email draft addressed to the sales desk. You must send that draft from your email application to deliver the enquiry."
+      },
+      {
+        "question": "Does “How to Prepare a Complete Industrial Spare Parts RFQ” confirm live availability or compatibility?",
+        "answer": "No. This article provides procurement guidance and catalogue context, not live inventory. Submit an RFQ with the part reference and quantity to request current availability and delivery details."
+      },
+      {
+        "question": "Which details should an RFQ based on “How to Prepare a Complete Industrial Spare Parts RFQ” include?",
+        "answer": "Include the complete OEM part number, manufacturer, quantity, equipment model or frame, drawing revision where available, requested supply condition, and destination."
+      }
+    ]
+  }
+]

@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-inter), Arial, Helvetica, sans-serif;
+
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-inverse: var(--muted-inverse);
+  --color-border: var(--border);
+  --color-danger: var(--danger);
+  --color-danger-background: var(--danger-background);
+  --color-danger-border: var(--danger-border);
+  --color-success: var(--success);
+  --color-success-background: var(--success-background);
+  --color-success-border: var(--success-border);
+}
+
+
+/* One readable type family across all routes and components. */
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
+  font-synthesis: none;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.4;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+h1 { font-weight: 600 !important; }
+h2, h3, h4, h5, h6 { font-weight: 500 !important; }
+
+@media (max-width: 360px) {
+  body { font-size: 15px; }
+  h1, h2, h3, h4, h5, h6 {
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+}
+
+/* One-time initial-load splash; the persistent root layout prevents repeat display on route changes. */
+.logo-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  background: #ffffff;
+  opacity: 1;
+  animation: logo-splash-fade 250ms ease-out 1.05s forwards;
+}
+
+.logo-splash__image {
+  display: block;
+  width: min(76vw, 420px);
+  height: auto;
+  object-fit: contain;
+}
+
+.logo-splash__spinner {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: logo-splash-spin 800ms linear infinite;
+}
+
+@keyframes logo-splash-fade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes logo-splash-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-splash { animation-duration: 1ms; animation-delay: 1.05s; }
+  .logo-splash__spinner { animation: none; }
+}
