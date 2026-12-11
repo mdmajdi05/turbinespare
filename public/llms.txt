@@ -11,8 +11,8 @@
 - Sales email: sales@turbinespare.com
 - General contact: contact@turbinespare.com
 - Phone / WhatsApp: +91 7011123269
-- Catalogue scope: 53,778 unique catalogue records after applying the current featured, legacy, and curated source datasets; totals can change as catalogue data is maintained.
-- Directory scope: 33 manufacturer entries and 9 product categories in current source data.
+- Catalogue scope: 55,977 unique catalogue records after applying the current featured, legacy, and curated source datasets; totals can change as catalogue data is maintained.
+- Directory scope: 37 manufacturer entries and 31 product categories in current source data.
 
 ## What the site offers
 
