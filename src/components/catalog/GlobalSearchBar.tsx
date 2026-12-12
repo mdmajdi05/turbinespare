@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Search, ArrowRight, Loader2, X } from 'lucide-react';
-import { RfqTrigger } from '@/components/rfq/RfqTrigger';
+import { SourcingProductCard } from '@/components/catalog/SourcingProductCard';
 import type { SearchResponse } from '@/types/catalog';
 
 interface GlobalSearchBarProps {
@@ -155,7 +155,9 @@ export function GlobalSearchBar({
             <span className="font-mono font-semibold tabular-nums">
               {loading
                 ? 'Searching indexed part records...'
-                : `${results.totalMatched.toLocaleString()} matches`}
+                : results.totalMatched > 0
+                  ? `${results.totalMatched.toLocaleString()} matches`
+                  : 'Available on request'}
             </span>
             <Link
               href={`/products?q=${encodeURIComponent(results.query)}`}
@@ -195,15 +197,7 @@ export function GlobalSearchBar({
             )}
 
             {results.products.length === 0 ? (
-              <div className="p-4 text-xs text-muted">
-                No direct SKU hit.{' '}
-                <RfqTrigger
-                  prefill={{ partNumber: results.query }}
-                  className="font-semibold text-accent underline"
-                >
-                  Submit custom RFQ for &ldquo;{results.query}&rdquo; →
-                </RfqTrigger>
-              </div>
+              <SourcingProductCard query={results.query} variant="compact" />
             ) : (
               results.products.map((item) => (
                 <Link

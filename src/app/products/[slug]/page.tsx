@@ -19,7 +19,7 @@ import { WhatsAppContextSync } from '@/components/rfq/WhatsAppContextSync';
 import FAQS from '@/data/faqs.json';
 
 // Catalogue data changes rarely, so cache each product page instead of rendering
-// all 53k+ on every request. Pages are generated on first visit, then refreshed daily.
+// all 55k+ on every request. Pages are generated on first visit, then refreshed daily.
 // If something on this page ever needs per-request data, switch back to force-dynamic.
 export const revalidate = 86400;
 export const dynamicParams = true;

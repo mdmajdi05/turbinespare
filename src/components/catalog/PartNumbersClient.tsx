@@ -173,12 +173,35 @@ export function PartNumbersClient({
             </thead>
             <tbody className="divide-y divide-line text-xs">
               {data.items.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="py-10 px-6 text-center text-muted">
-                    No part numbers matched this prefix/brand filter.{' '}
-                    <RfqTrigger className="font-medium text-accent underline" prefill={{ partNumber: query }}>Request manual sourcing →</RfqTrigger>
-                  </td>
-                </tr>
+                query.trim() ? (
+                  <tr className="hover:bg-background/50 transition-colors">
+                    <td className="py-3 px-4 font-mono font-semibold text-accent tabular-nums whitespace-nowrap">
+                      {query.trim()}
+                    </td>
+                    <td className="py-3 px-4 whitespace-nowrap font-semibold text-foreground">
+                      {brand || 'Multi-OEM Sourcing'}
+                    </td>
+                    <td className="py-3 px-4 text-foreground max-w-md whitespace-normal break-words">
+                      {query.trim()} — Available for OEM &amp; Global Stock Sourcing
+                    </td>
+                    <td className="py-3 px-4 text-emerald-700 dark:text-emerald-400 font-medium whitespace-nowrap">
+                      Available on request
+                    </td>
+                    <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <RfqTrigger prefill={{ productName: query.trim(), partNumber: query.trim() }} className="inline-flex items-center gap-1 font-medium text-accent hover:text-primary">
+                        <span>Request quote</span>
+                        <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                      </RfqTrigger>
+                    </td>
+                  </tr>
+                ) : (
+                  <tr>
+                    <td colSpan={5} className="py-10 px-6 text-center text-muted">
+                      Available for custom OEM sourcing.{' '}
+                      <RfqTrigger className="font-medium text-accent underline" prefill={{ partNumber: query }}>Request manual sourcing →</RfqTrigger>
+                    </td>
+                  </tr>
+                )
               ) : (
                 data.items.map((item) => (
                   <tr key={item.id} className="hover:bg-background/50 transition-colors">

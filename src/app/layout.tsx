@@ -20,7 +20,7 @@ const SITE_URL = sanitizeHttpBaseUrl(process.env.APP_URL, 'https://turbinespare.
 
 const SITE_TITLE = 'TurbineSpare | B2B Gas Turbine & Industrial Spare Parts';
 const SITE_DESCRIPTION =
-  'Search 53k+ gas turbine and industrial spare-part records by OEM, part number, category or platform. Request a B2B quotation from TurbineSpare.';
+  'Search 55k+ gas turbine and industrial spare-part records by OEM, part number, category or platform. Request a B2B quotation from TurbineSpare.';
 
 const LOGO_URL = `${SITE_URL}/images/turbinespare-logo-mark.png`;
 // TODO: create a 1200x630 image and place it at public/images/og-default.png
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE,
     description:
-      'Explore 53k+ indexed gas turbine and industrial spare-part records, OEM brands, platform references and technical procurement guides.',
+      'Explore 55k+ indexed gas turbine and industrial spare-part records, OEM brands, platform references and technical procurement guides.',
     type: 'website',
     url: SITE_URL,
     siteName: SITE_CONFIG.brandName,
@@ -84,7 +84,6 @@ export const metadata: Metadata = {
   verification: {
     google: [
       'dDuYrDeX0m4ucCTLNlpxPp4khapH6mdg2UjC6pneHVY',
-      'FNQpbo7ciAWLmF1v_OLDd18MJT_LcxnAil22rMoLtr8',
     ],
     other: {
       'msvalidate.01': '49F1D9786DD0EE7E989DEA3F617D7A53',

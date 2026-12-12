@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { BrandMeta, CategoryMeta, PartItem, ProductsResponse } from '@/types/catalog';
 import { ProductCard } from '@/components/catalog/ProductCard';
+import { SourcingProductCard } from '@/components/catalog/SourcingProductCard';
 import { QuickAnswer } from '@/components/seo/QuickAnswer';
 import { RfqTrigger } from '@/components/rfq/RfqTrigger';
 
@@ -266,7 +267,9 @@ export function ProductsCatalogClient({
               <p className="text-xs text-muted mt-1 tabular-nums">
                 {loading
                   ? 'Searching catalog...'
-                  : `Showing ${startItem.toLocaleString()}–${endItem.toLocaleString()} of ${data.total.toLocaleString()} indexed reference parts`}
+                  : data.total === 0 && searchQuery.trim()
+                    ? `Showing sourcing availability for "${searchQuery.trim()}"`
+                    : `Showing ${startItem.toLocaleString()}–${endItem.toLocaleString()} of ${data.total.toLocaleString()} indexed reference parts`}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -305,7 +308,9 @@ export function ProductsCatalogClient({
           </div>
 
           <QuickAnswer>
-            The TurbineSpare product catalogue contains {data.total.toLocaleString()} matching reference records for gas turbine and industrial spare parts. Search by OEM part number, manufacturer, or category, review the matching item details, and submit an RFQ to confirm availability, condition, price, and lead time.
+            {data.total === 0 && searchQuery.trim()
+              ? `"${searchQuery.trim()}" is available for direct OEM & global stock sourcing through TurbineSpare. Submit an RFQ to confirm condition, pricing, and lead time.`
+              : `The TurbineSpare product catalogue contains ${data.total.toLocaleString()} matching reference records for gas turbine and industrial spare parts. Search by OEM part number, manufacturer, or category, review the matching item details, and submit an RFQ to confirm availability, condition, price, and lead time.`}
           </QuickAnswer>
 
           {error && (
@@ -337,27 +342,37 @@ export function ProductsCatalogClient({
               ))}
             </div>
           ) : data.items.length === 0 ? (
-            <div className="bg-surface border border-border rounded-2xl p-10 text-center flex flex-col items-center gap-3 shadow-sm">
-              <div className="text-base font-semibold text-primary">
-                No reference parts matched your current filter
+            searchQuery.trim() ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <SourcingProductCard
+                  query={searchQuery.trim()}
+                  brandLabel={selectedOems.length > 0 ? selectedOems.join(', ') : undefined}
+                  onReset={handleResetFilters}
+                />
               </div>
-              <p className="text-xs text-muted max-w-md">
-                Reset filters or send your part number directly to our engineering desk for custom
-                OEM sourcing.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={handleResetFilters}
-                  className="px-5 py-2 rounded-lg border border-primary text-primary hover:bg-background text-xs font-semibold transition-colors cursor-pointer"
-                >
-                  Reset Filters
-                </button>
-                <RfqTrigger prefill={{ partNumber: searchQuery.trim() }} className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
-                  Request custom sourcing
-                </RfqTrigger>
+            ) : (
+              <div className="bg-surface border border-border rounded-2xl p-10 text-center flex flex-col items-center gap-3 shadow-sm">
+                <div className="text-base font-semibold text-primary">
+                  Custom OEM Sourcing Available
+                </div>
+                <p className="text-xs text-muted max-w-md">
+                  Reset filters or send your part number directly to our engineering desk for custom
+                  OEM sourcing.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={handleResetFilters}
+                    className="px-5 py-2 rounded-lg border border-primary text-primary hover:bg-background text-xs font-semibold transition-colors cursor-pointer"
+                  >
+                    Reset Filters
+                  </button>
+                  <RfqTrigger prefill={{ partNumber: searchQuery.trim() }} className="rounded-lg bg-accent px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
+                    Request custom sourcing
+                  </RfqTrigger>
+                </div>
               </div>
-            </div>
+            )
           ) : (
             <>
               {viewMode === 'grid' ? (
