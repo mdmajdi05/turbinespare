@@ -41,6 +41,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      {
+        source: '/sitemap/:id.xml',
+        destination: '/sitemap/:id',
+      },
+    ];
+  },
 };
 
 export default nextConfig;

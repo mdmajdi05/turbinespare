@@ -41,7 +41,7 @@ export default async function SitemapChunkPage({ params }: SitemapChunkPageProps
       <StructuredData
         data={createBreadcrumbSchema([
           { name: 'Home', path: '/' },
-          { name: 'HTML Sitemap', path: `/sitemap/${chunkId}` },
+          { name: 'HTML Sitemap', path: `/html-sitemap/${chunkId}` },
         ])}
       />
       <div className="max-w-[1320px] mx-auto px-6 flex flex-col gap-6">
@@ -67,7 +67,7 @@ export default async function SitemapChunkPage({ params }: SitemapChunkPageProps
         {/* Chunk Switcher */}
         <div className="bg-surface border border-border rounded-2xl p-4 flex flex-wrap items-center gap-1.5 shadow-sm">
           <Link
-            href="/sitemap/0"
+            href="/html-sitemap/0"
             className={
               chunkId === 0
                 ? 'px-3 py-1.5 rounded-lg bg-primary text-white font-mono text-xs font-semibold'
@@ -79,7 +79,7 @@ export default async function SitemapChunkPage({ params }: SitemapChunkPageProps
           {Array.from({ length: Math.min(24, totalProductChunks) }, (_, i) => i + 1).map((n) => (
             <Link
               key={n}
-              href={`/sitemap/${n}`}
+              href={`/html-sitemap/${n}`}
               className={
                 chunkId === n
                   ? 'px-2.5 py-1.5 rounded-lg bg-primary text-white font-mono text-xs font-semibold'
@@ -170,7 +170,7 @@ export default async function SitemapChunkPage({ params }: SitemapChunkPageProps
               <div className="flex items-center gap-3">
                 {chunkId > 1 && (
                   <Link
-                    href={`/sitemap/${chunkId - 1}`}
+                    href={`/html-sitemap/${chunkId - 1}`}
                     className="inline-flex items-center gap-1 font-semibold text-primary hover:text-accent"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -179,7 +179,7 @@ export default async function SitemapChunkPage({ params }: SitemapChunkPageProps
                 )}
                 {chunkId < totalProductChunks && (
                   <Link
-                    href={`/sitemap/${chunkId + 1}`}
+                    href={`/html-sitemap/${chunkId + 1}`}
                     className="inline-flex items-center gap-1 font-semibold text-primary hover:text-accent"
                   >
                     <span>Next Slice</span>
@@ -192,7 +192,7 @@ export default async function SitemapChunkPage({ params }: SitemapChunkPageProps
             {products.length === 0 ? (
               <div className="py-8 text-center text-xs text-muted">
                 No SKU records in this slice.{' '}
-                <Link href="/sitemap/1" className="font-semibold text-accent underline">
+                <Link href="/html-sitemap/1" className="font-semibold text-accent underline">
                   Go to Slice 1 →
                 </Link>
               </div>

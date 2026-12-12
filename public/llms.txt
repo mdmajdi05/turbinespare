@@ -47,7 +47,7 @@
 - [About](https://turbinespare.com/about): business identity, operating principles, and procurement approach.
 - [Contact / RFQ](https://turbinespare.com/contact): enquiry form and official contact information.
 - [XML Sitemap](https://turbinespare.com/sitemap.xml): crawlable page and sitemap-chunk index.
-- [HTML Sitemap](https://turbinespare.com/sitemap/0): human-readable directory.
+- [HTML Sitemap](https://turbinespare.com/html-sitemap/0): human-readable directory.
 
 ## Product categories
 

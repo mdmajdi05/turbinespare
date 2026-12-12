@@ -10,45 +10,18 @@ export async function GET() {
   const baseUrl = sanitizeHttpBaseUrl(process.env.APP_URL, 'https://turbinespare.com');
   const meta = getCatalogMeta();
   const chunkSize = 500;
-  const totalChunks = Math.ceil(meta.totalProducts / chunkSize);
-
-  const staticPaths = [
-    '/',
-    '/products',
-    '/categories',
-    '/brands',
-    '/platforms',
-    '/part-numbers',
-    '/services',
-    '/blog',
-    '/faq',
-    '/about',
-    '/contact',
-    '/disclaimer',
-    '/privacy',
-    '/terms',
-  ];
-
-  const urls: string[] = [
-    ...staticPaths.map((p) => `${baseUrl}${p}`),
-    ...meta.categories.map((c) => `${baseUrl}/categories/${encodeURIComponent(c.slug)}`),
-    ...meta.brands.map((b) => `${baseUrl}/brands/${encodeURIComponent(b.slug)}`),
-    ...PLATFORMS.map((p) => `${baseUrl}/platforms/${encodeURIComponent(p.slug)}`),
-    ...BLOG_POSTS.map((p) => `${baseUrl}/blog/${encodeURIComponent(p.slug)}`),
-    ...Array.from({ length: totalChunks + 1 }, (_, i) => `${baseUrl}/sitemap/${i}`),
-  ];
+  const totalProductChunks = Math.ceil(meta.totalProducts / chunkSize);
+  const sitemapUrls = Array.from(
+    { length: totalProductChunks + 1 },
+    (_, id) => `${baseUrl}/sitemap/${id}.xml`
+  );
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map(
-    (loc) => `  <url>
-    <loc>${escapeXml(loc)}</loc>
-    <changefreq>weekly</changefreq>
-  </url>`
-  )
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls
+  .map((loc) => `  <sitemap>\n    <loc>${escapeXml(loc)}</loc>\n  </sitemap>`)
   .join('\n')}
-</urlset>`;
+</sitemapindex>`;
 
   return new NextResponse(xml, {
     headers: {
