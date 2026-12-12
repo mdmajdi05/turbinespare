@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { InternalLinksBlock } from '@/components/ui/InternalLinksBlock';
 import { CORE_INTERNAL_LINKS } from '@/lib/seo/internal-links';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck, Layers, Globe } from 'lucide-react';
 import { getProductBySlugOrPart, getRelatedProducts } from '@/lib/catalog/store';
 import { getPartDescription } from '@/lib/catalog/presentation';
@@ -17,10 +17,37 @@ import { RfqTrigger } from '@/components/rfq/RfqTrigger';
 import { WhatsAppContextSync } from '@/components/rfq/WhatsAppContextSync';
 
 import FAQS from '@/data/faqs.json';
-export const dynamic = 'force-dynamic';
+
+// Catalogue data changes rarely, so cache each product page instead of rendering
+// all 53k+ on every request. Pages are generated on first visit, then refreshed daily.
+// If something on this page ever needs per-request data, switch back to force-dynamic.
+export const revalidate = 86400;
+export const dynamicParams = true;
 
 interface ProductDetailPageProps {
   params: Promise<{ slug: string }>;
+}
+
+function truncate(text: string, max = 155): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${cut.slice(0, lastSpace > 80 ? lastSpace : cut.length)}…`;
+}
+
+function toAbsoluteUrl(src: string | undefined, base: string): string | undefined {
+  if (!src) return undefined;
+  if (src.startsWith('http')) return src;
+  return `${base}${src.startsWith('/') ? '' : '/'}${src}`;
+}
+
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
 }
 
 export async function generateMetadata({ params }: ProductDetailPageProps): Promise<Metadata> {
@@ -28,26 +55,40 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
   const part = getProductBySlugOrPart(slug);
   if (!part) {
     return {
-      title: 'Part Not Found — TurbineSpare',
+      title: 'Part Not Found',
+      robots: { index: false, follow: false },
     };
   }
-  const productPageUrl = `${getCanonicalSiteUrl()}/products/${part.slug}`;
+
+  const siteUrl = getCanonicalSiteUrl();
+  const productPageUrl = `${siteUrl}/products/${encodeURIComponent(part.slug)}`;
   const productDescription = getPartDescription(part);
-  const productImage = part.img
-    ? part.img.startsWith('http')
-      ? part.img
-      : `${getCanonicalSiteUrl()}${part.img}`
-    : undefined;
+  const productImage = toAbsoluteUrl(part.img || getCategoryImage(part.cat), siteUrl);
+
+  // The root layout's title.template appends " | TurbineSpare", so it is not repeated here.
+  const title = `${part.part} (${part.oem}) — ${part.title}`;
+  const description = truncate(
+    `${productDescription} Request a quotation for this ${part.oem} part from TurbineSpare.`,
+  );
 
   return {
-    title: `${part.part} (${part.oem}) — ${part.title} | TurbineSpare`,
-    description: `${productDescription} Browse this ${part.oem} catalogue reference and request a quotation from TurbineSpare.`,
+    title,
+    description,
     alternates: { canonical: productPageUrl },
+    // openGraph/twitter replace the layout's values entirely, so shared fields are repeated here.
     openGraph: {
-      title: `${part.part} (${part.oem}) — ${part.title} | TurbineSpare`,
-      description: productDescription,
+      title,
+      description,
       type: 'website',
       url: productPageUrl,
+      siteName: 'TurbineSpare',
+      locale: 'en_IN',
+      ...(productImage ? { images: [{ url: productImage, alt: `${part.title} — ${part.oem} ${part.part}` }] } : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
       ...(productImage ? { images: [productImage] } : {}),
     },
   };
@@ -61,10 +102,24 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
     notFound();
   }
 
+  // If the page was reached by part number or a non-canonical slug, send visitors
+  // and crawlers to the single canonical URL.
+  if (slug !== part.slug && safeDecode(slug) !== part.slug) {
+    permanentRedirect(`/products/${encodeURIComponent(part.slug)}`);
+  }
+
+  const siteUrl = getCanonicalSiteUrl();
   const related = getRelatedProducts(part, 6);
   const imgSrc = part.img || getCategoryImage(part.cat);
   const productDescription = getPartDescription(part);
-  const productPageUrl = `${getCanonicalSiteUrl()}/products/${part.slug}`;
+  const encodedSlug = encodeURIComponent(part.slug);
+  const productPageUrl = `${siteUrl}/products/${encodedSlug}`;
+  const schemaImage = toAbsoluteUrl(imgSrc, siteUrl);
+  const pageTitle = `${part.part} (${part.oem}) — ${part.title}`;
+  const schemaDescription = `${productDescription} Browse this ${part.oem} catalogue reference and request a quotation from TurbineSpare.`;
+
+  // No "offers" block on purpose: items are quote-only (no public price or stock),
+  // and an Offer without a real price would be invalid or misleading.
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -76,31 +131,46 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       '@type': 'Brand',
       name: part.oem,
     },
+    manufacturer: {
+      '@type': 'Organization',
+      name: part.oem,
+    },
     category: part.cat,
-    description: `${productDescription} Browse this ${part.oem} catalogue reference and request a quotation from TurbineSpare.`,
-    ...(part.img ? { image: part.img.startsWith('http') ? part.img : `${getCanonicalSiteUrl()}${part.img}` } : {}),
+    description: schemaDescription,
+    ...(schemaImage ? { image: [schemaImage] } : {}),
     url: productPageUrl,
+    mainEntityOfPage: { '@id': `${productPageUrl}#webpage` },
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'OEM part number', value: part.part },
+      { '@type': 'PropertyValue', name: 'System category', value: part.cat },
+    ],
   };
 
   const productPageJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
+    '@type': 'ItemPage',
     '@id': `${productPageUrl}#webpage`,
     url: productPageUrl,
-    name: `${part.part} (${part.oem}) — ${part.title} | TurbineSpare`,
-    publisher: { '@id': `${getCanonicalSiteUrl()}/#organization` },
+    name: pageTitle,
+    description: schemaDescription,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    publisher: { '@id': `${siteUrl}/#organization` },
     mainEntity: { '@id': `${productPageUrl}#product` },
+    ...(schemaImage ? { primaryImageOfPage: { '@type': 'ImageObject', url: schemaImage } } : {}),
   };
 
   return (
     <div className="py-6 pb-16">
       <WhatsAppContextSync productName={part.title} partNumber={part.part} />
       <StructuredData data={[
+        // Matches the visible breadcrumb trail on the page (including the category).
         createBreadcrumbSchema([
           { name: 'Home', path: '/' },
           { name: 'Products', path: '/products' },
+          { name: part.cat, path: `/categories/${part.catSlug}` },
           { name: part.oem, path: `/brands/${part.brandSlug}` },
-          { name: part.part, path: `/products/${part.slug}` },
+          { name: part.part, path: `/products/${encodedSlug}` },
         ]),
         productPageJsonLd,
         productJsonLd,
@@ -129,7 +199,11 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             <div className="bg-background border border-border rounded-2xl p-4">
               <ResilientImage
                 src={imgSrc}
-                alt={part.img ? part.title : `${part.cat} catalogue reference image`}
+                alt={
+                  part.img
+                    ? `${part.title} — ${part.oem} ${part.part}`
+                    : `${part.cat} catalogue reference image`
+                }
                 className="w-full h-72 object-cover rounded-xl"
               />
             </div>
