@@ -7,7 +7,6 @@ import { SiteShell } from '@/components/layout/SiteShell';
 import { SITE_CONFIG } from '@/config/site';
 import { sanitizeHttpBaseUrl, serializeSafeJsonLd } from '@/lib/security/sanitize';
 import './globals.css';
-
 const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600'],

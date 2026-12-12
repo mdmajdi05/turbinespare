@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
 const isDevelopment = process.env.NODE_ENV === 'development';
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -10,9 +11,10 @@ const contentSecurityPolicy = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
-  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com${isDevelopment ? " 'unsafe-eval'" : ''}`,
+  "script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
   "connect-src 'self' https: wss:",
-  "frame-src 'self' https://www.google.com https://maps.google.com",
+  "frame-src 'self' https://www.google.com https://maps.google.com https://www.googletagmanager.com",
 ].join('; ');
 
 const nextConfig: NextConfig = {
@@ -22,6 +24,7 @@ const nextConfig: NextConfig = {
     '*.run.app',
     '*.googleusercontent.com',
   ],
+
   async headers() {
     return [
       {
