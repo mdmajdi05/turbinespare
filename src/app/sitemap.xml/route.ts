@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export async function GET() {
   const baseUrl = sanitizeHttpBaseUrl(process.env.APP_URL, 'https://turbinespare.com');
   const meta = getCatalogMeta();
-  const chunkSize = 500;
+  const chunkSize = 10000;
   const totalProductChunks = Math.ceil(meta.totalProducts / chunkSize);
   const sitemapUrls = Array.from(
     { length: totalProductChunks + 1 },

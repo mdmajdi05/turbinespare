@@ -13,9 +13,10 @@ interface SitemapChunkRouteContext {
 export async function GET(_request: Request, { params }: SitemapChunkRouteContext) {
   const { id } = await params;
   const meta = getCatalogMeta();
-  const chunkSize = 500;
+  const chunkSize = 10000;
   const totalProductChunks = Math.ceil(meta.totalProducts / chunkSize);
-  const chunkId = /^\d+$/.test(id) ? Number(id) : Number.NaN;
+  const cleanId = id.replace(/\.xml$/i, '');
+  const chunkId = /^\d+$/.test(cleanId) ? Number(cleanId) : Number.NaN;
 
   if (!Number.isSafeInteger(chunkId) || chunkId < 0 || chunkId > totalProductChunks) {
     return new NextResponse('Not Found', { status: 404 });
