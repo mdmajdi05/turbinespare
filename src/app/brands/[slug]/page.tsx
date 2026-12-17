@@ -22,13 +22,17 @@ interface BrandDetailPageProps {
   searchParams: Promise<{ page?: string }>;
 }
 
-export async function generateMetadata({ params }: BrandDetailPageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: BrandDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
+  const sp = await searchParams;
   const brand = getBrandBySlug(slug);
   if (!brand) return { title: 'OEM Brand Not Found — TurbineSpare' };
+  const page = Math.max(1, Number(sp.page || '1') || 1);
+  const canonical = page > 1 ? `/brands/${encodeURIComponent(brand.slug)}?page=${page}` : `/brands/${encodeURIComponent(brand.slug)}`;
   return {
     title: `${brand.name} Spare Parts (${brand.count.toLocaleString()} SKUs) — TurbineSpare`,
     description: brand.description,
+    alternates: { canonical },
   };
 }
 
@@ -70,14 +74,14 @@ export default async function BrandDetailPage({ params, searchParams }: BrandDet
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-2xl">
               <div className="font-mono text-xs font-semibold text-accent  tracking-normal">
-                {brand.group} · {brand.count.toLocaleString()} Indexed Parts
+                {brand.group}
               </div>
               <h1 className="text-2xl lg:text-3xl font-semibold text-primary mt-1">
                 {brand.name} Spare Parts
               </h1>
               <p className="text-sm text-muted mt-1.5 leading-relaxed">{brand.description}</p>
               <QuickAnswer>
-                The TurbineSpare {brand.name} manufacturer hub lists {brand.count.toLocaleString()} indexed part references in its catalogue data. Browse the displayed part numbers and category links, then submit the exact OEM reference and equipment context to confirm the requested item and supply terms.
+                The TurbineSpare {brand.name} manufacturer hub lists indexed part references in its catalogue data. Browse the displayed part numbers and category links, then submit the exact OEM reference and equipment context to confirm the requested item and supply terms.
               </QuickAnswer>
             </div>
             <RfqTrigger className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover whitespace-nowrap">

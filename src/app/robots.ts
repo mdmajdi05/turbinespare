@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { sanitizeHttpBaseUrl } from '@/lib/security/sanitize';
 
 /** Publishes crawler access rules and the canonical XML sitemap location. */
-export default function robots(): MetadataRoute.Robots {
+export default function s(): MetadataRoute.s {
   const baseUrl = sanitizeHttpBaseUrl(process.env.APP_URL, 'https://turbinespare.com');
   const allowedAiAgents = [
     'GPTBot',

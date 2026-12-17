@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: BlogArticlePageProps): Promis
   return {
     title: `${post.title} | TurbineSpare`,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${encodeURIComponent(post.slug)}` },
     authors: [{ name: 'TurbineSpare' }],
     openGraph: { title: post.title, description: post.excerpt, type: 'article', publishedTime: post.publishedAt },
   };

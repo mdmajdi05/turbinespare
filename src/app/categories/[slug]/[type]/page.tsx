@@ -21,14 +21,21 @@ interface CategoryTypePageProps {
   searchParams: Promise<{ page?: string }>;
 }
 
-export async function generateMetadata({ params }: CategoryTypePageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: CategoryTypePageProps): Promise<Metadata> {
   const { slug, type } = await params;
+  const sp = await searchParams;
   const cat = getCategoryBySlug(slug);
   const sub = cat?.subTypes?.find((s) => s.slug === type);
   if (!cat || !sub) return { title: 'Sub-Category Not Found — TurbineSpare' };
+  const page = Math.max(1, Number(sp.page || '1') || 1);
+  const canonical =
+    page > 1
+      ? `/categories/${encodeURIComponent(cat.slug)}/${encodeURIComponent(sub.slug)}?page=${page}`
+      : `/categories/${encodeURIComponent(cat.slug)}/${encodeURIComponent(sub.slug)}`;
   return {
     title: `${sub.label} — ${cat.name} | TurbineSpare`,
     description: sub.description,
+    alternates: { canonical },
   };
 }
 
@@ -76,12 +83,12 @@ export default async function CategoryTypePage({
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-2xl">
               <div className="font-mono text-xs font-semibold text-accent  tracking-normal">
-                {cat.name} · {data.total.toLocaleString()} Matching Parts
+                {cat.name}
               </div>
               <h1 className="text-2xl lg:text-3xl font-semibold text-primary mt-1">{sub.label}</h1>
               <p className="text-sm text-muted mt-1.5 leading-relaxed">{sub.description}</p>
               <QuickAnswer>
-                This {sub.label} directory narrows the {cat.name} catalogue using component-related search terms. It currently returns {data.total.toLocaleString()} matching reference records. Compare the exact OEM number and equipment documentation, then submit an RFQ for application and supply confirmation.
+                This {sub.label} directory narrows the {cat.name} catalogue using component-related search terms. Compare the exact OEM number and equipment documentation, then submit an RFQ for application and supply confirmation.
               </QuickAnswer>
             </div>
             <RfqTrigger className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover whitespace-nowrap">

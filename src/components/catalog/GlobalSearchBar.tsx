@@ -156,7 +156,7 @@ export function GlobalSearchBar({
               {loading
                 ? 'Searching indexed part records...'
                 : results.totalMatched > 0
-                  ? `${results.totalMatched.toLocaleString()} matches`
+                  ? 'Matching parts'
                   : 'Available on request'}
             </span>
             <Link

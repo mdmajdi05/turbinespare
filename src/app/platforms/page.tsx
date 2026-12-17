@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: 'Gas Turbine Platforms & Control Systems | TurbineSpare',
   description:
     'Explore catalogue platform references for GE heavy-duty and LM-series turbines, Siemens SGT and Alstom units, plus legacy controls and vibration-monitoring systems.',
+  alternates: { canonical: '/platforms' },
 };
 
 export default function PlatformsPage() {

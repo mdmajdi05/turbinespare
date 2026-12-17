@@ -15,6 +15,7 @@ export function generateMetadata(): Metadata {
   return {
     title: 'OEM Brands & Manufacturer Spare Parts Directory | TurbineSpare',
     description: `Browse ${brands.length} OEM manufacturer directory entries, their indexed part references, associated industrial categories, and dedicated brand catalogue pages.`,
+    alternates: { canonical: '/brands' },
   };
 }
 

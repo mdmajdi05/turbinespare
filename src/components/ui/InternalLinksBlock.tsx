@@ -18,12 +18,12 @@ export function InternalLinksBlock({
     .join(', ');
   const dynamicLinks = links.map((item) => {
     if (item.href === '/products') {
-      return { ...item, label: `All ${totalProducts.toLocaleString()}+ Spare Parts` };
+      return { ...item, label: 'All Spare Parts' };
     }
     if (item.href === '/brands') {
       return {
         ...item,
-        label: `${brands.length}+ OEM Brands Directory`,
+        label: 'OEM Brands Directory',
         note: topOems,
       };
     }

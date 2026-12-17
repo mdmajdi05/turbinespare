@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   title: 'About TurbineSpare | B2B Industrial Spare Parts Supplier',
   description:
     'TurbineSpare is a New Delhi-based B2B supplier of gas turbine and industrial spare parts, supporting technical cross-checking, documentation review, and export coordination.',
+  alternates: { canonical: '/about' },
 };
 
 export default function AboutPage() {

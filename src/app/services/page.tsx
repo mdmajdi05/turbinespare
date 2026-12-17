@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: 'Industrial Spare Parts Sourcing & Procurement Services | TurbineSpare',
   description:
     'Explore TurbineSpare services for multi-OEM spare-part sourcing, technical part-number cross-referencing, legacy controls, overhaul coordination, and export documentation.',
+  alternates: { canonical: '/services' },
 };
 
 export default function ServicesPage() {

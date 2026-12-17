@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: 'Gas Turbine & Industrial Spare Parts Guides | TurbineSpare',
   description:
     'Read practical guides on gas turbine components, part-number identification, legacy controls, outage procurement, RFQ preparation, and industrial spare-part sourcing.',
+  alternates: { canonical: '/blog' },
 };
 
 export default function BlogPage() {

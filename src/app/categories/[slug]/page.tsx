@@ -21,13 +21,17 @@ interface CategorySlugPageProps {
   searchParams: Promise<{ page?: string }>;
 }
 
-export async function generateMetadata({ params }: CategorySlugPageProps): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: CategorySlugPageProps): Promise<Metadata> {
   const { slug } = await params;
+  const sp = await searchParams;
   const cat = getCategoryBySlug(slug);
   if (!cat) return { title: 'Category Not Found — TurbineSpare' };
+  const page = Math.max(1, Number(sp.page || '1') || 1);
+  const canonical = page > 1 ? `/categories/${encodeURIComponent(cat.slug)}?page=${page}` : `/categories/${encodeURIComponent(cat.slug)}`;
   return {
     title: `${cat.name} Spare Parts — TurbineSpare`,
     description: `${cat.description} Browse ${cat.count.toLocaleString()} indexed part numbers supplied globally.`,
+    alternates: { canonical },
   };
 }
 
@@ -71,12 +75,12 @@ export default async function CategorySlugPage({
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-2xl">
               <div className="font-mono text-xs font-semibold text-accent  tracking-normal">
-                System Category · {cat.count.toLocaleString()} Indexed SKUs
+                System Category
               </div>
               <h1 className="text-2xl lg:text-3xl font-semibold text-primary mt-1">{cat.name}</h1>
               <p className="text-sm text-muted mt-1.5 leading-relaxed">{cat.description}</p>
               <QuickAnswer>
-                The {cat.name} page groups {data.total.toLocaleString()} matching reference records in the TurbineSpare catalogue. Use the listed part numbers, OEM names, and descriptions to narrow your search, then provide the exact equipment model and revision in an RFQ to confirm application and supply details.
+                The {cat.name} page groups matching reference records in the TurbineSpare catalogue. Use the listed part numbers, OEM names, and descriptions to narrow your search, then provide the exact equipment model and revision in an RFQ to confirm application and supply details.
               </QuickAnswer>
             </div>
             <RfqTrigger className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover whitespace-nowrap">
@@ -135,8 +139,7 @@ export default async function CategorySlugPage({
           <div className="bg-surface border border-border rounded-2xl px-5 py-3.5 flex items-center justify-between text-xs shadow-sm">
             <div className="text-muted tabular-nums">
               Page <strong className="text-primary">{data.page.toLocaleString()}</strong> of{' '}
-              <strong className="text-primary">{data.totalPages.toLocaleString()}</strong> (
-              {data.total.toLocaleString()} parts)
+              <strong className="text-primary">{data.totalPages.toLocaleString()}</strong>
             </div>
             <div className="flex items-center gap-2">
               {data.page > 1 && (

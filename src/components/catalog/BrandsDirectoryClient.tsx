@@ -121,7 +121,7 @@ export function BrandsDirectoryClient({ brands, groups, initialParts }: BrandsDi
                         className="font-mono text-muted hover:text-primary tabular-nums shrink-0"
                         title={`Open ${b.name} hub`}
                       >
-                        {b.count.toLocaleString()} {b.count === 1 ? 'part' : 'parts'} →
+                        View →
                       </Link>
                     </div>
                   );
@@ -157,7 +157,7 @@ export function BrandsDirectoryClient({ brands, groups, initialParts }: BrandsDi
                   href={`/products?oem=${encodeURIComponent(selectedBrandMeta.name)}`}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition-colors whitespace-nowrap"
                 >
-                  <span>Browse All {totalForBrand.toLocaleString()} Parts</span>
+                  <span>Browse All Parts</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </Link>
               )}
@@ -175,7 +175,7 @@ export function BrandsDirectoryClient({ brands, groups, initialParts }: BrandsDi
             </h2>
             {!activeBrand && totalForBrand > 50 && (
               <Link href="/products" className="text-xs font-semibold text-accent hover:underline">
-                Explore all {totalForBrand.toLocaleString()} parts →
+                Explore all parts →
               </Link>
             )}
           </div>
@@ -203,7 +203,7 @@ export function BrandsDirectoryClient({ brands, groups, initialParts }: BrandsDi
           )}
           {brandTotalPages > 1 && (
             <nav aria-label="Brand product pagination" className="flex flex-wrap items-center justify-between gap-3 border border-border bg-surface px-4 py-4">
-              <p className="text-xs tabular-nums text-muted">Showing {((brandPage - 1) * 50 + 1).toLocaleString()}–{Math.min(brandPage * 50, totalForBrand).toLocaleString()} of {totalForBrand.toLocaleString()} products</p>
+              {/* <p className="text-xs tabular-nums text-muted">Showing {((brandPage - 1) * 50 + 1).toLocaleString()}–{Math.min(brandPage * 50, totalForBrand).toLocaleString()} of {totalForBrand.toLocaleString()} products</p> */}
               <div className="flex flex-wrap items-center gap-1.5">
                 <button type="button" disabled={brandPage <= 1} onClick={() => setBrandPage((value) => Math.max(1, value - 1))} className="min-h-9 rounded-lg border border-border px-3 text-xs font-medium text-primary disabled:opacity-40">Previous</button>
                 {Array.from({ length: Math.min(5, brandTotalPages) }, (_, index) => Math.max(1, Math.min(brandPage - 2, brandTotalPages - 4)) + index).map((pageNumber) => (

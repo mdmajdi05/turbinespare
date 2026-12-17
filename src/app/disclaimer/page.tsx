@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Disclaimer Policy — TurbineSpare',
   description:
     'Trademark, OEM part number identification, and technical cross-reference disclaimer for TurbineSpare.',
+  alternates: { canonical: '/disclaimer' },
 };
 
 export default function DisclaimerPage() {

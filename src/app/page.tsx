@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -39,6 +40,10 @@ const HOME_SUPPORT_ICONS = {
   network: Network,
 } as const;
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export default function HomePage() {
   const { totalProducts, categories, brands } = getCatalogMeta();
@@ -111,9 +116,9 @@ export default function HomePage() {
                       OEM | OEM-Equivalent | Serviceable Support
                     </div>
                   </div>
-                  <span className="font-mono text-xs font-semibold text-accent-contrast shrink-0 tabular-nums">
+                  {/* <span className="font-mono text-xs font-semibold text-accent-contrast shrink-0 tabular-nums">
                     {skuDisplay}
-                  </span>
+                  </span> */}
                 </div>
               </div>
             </div>
@@ -123,7 +128,7 @@ export default function HomePage() {
 
       <div className="max-w-[1320px] mx-auto px-6">
         <QuickAnswer>
-          TurbineSpare is a New Delhi-based B2B supplier of gas turbine and industrial spare parts. Its searchable catalogue contains {totalProducts.toLocaleString()} unique part records across {categories.length} categories and {getCatalogMeta().brands.length} OEM brands. Buyers can search by part number, manufacturer, category, or platform, then request a quotation for verification of condition, availability, and lead time.
+          TurbineSpare is a New Delhi-based B2B sourcing partner for gas turbine and industrial spare parts, built for plant operators, maintenance engineers, and global procurement teams. Search our multi-OEM catalogue by part number, manufacturer, category, or turbine platform—or submit any model reference directly to receive fast verification on condition, availability, and export-ready lead times.
         </QuickAnswer>
       </div>
 
@@ -152,7 +157,7 @@ export default function HomePage() {
                   <div className="font-mono text-xs font-semibold text-primary tabular-nums">40+</div>
                   <div className="text-xs font-semibold text-foreground mt-0.5">Countries Served</div>
                 </div>
-                <div className="bg-background border border-border rounded-2xl p-3.5">
+                {/* <div className="bg-background border border-border rounded-2xl p-3.5">
                   <div className="font-mono text-xs font-semibold text-primary tabular-nums">
                     {statSkuDisplay}
                   </div>
@@ -161,7 +166,7 @@ export default function HomePage() {
                 <div className="bg-background border border-border rounded-2xl p-3.5">
                   <div className="font-mono text-xs font-semibold text-primary tabular-nums">{brands.length}</div>
                   <div className="text-xs font-semibold text-foreground mt-0.5">OEM brands indexed</div>
-                </div>
+                </div> */}
               </div>
             </div>
             <div className="lg:col-span-6">

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Terms & Conditions — TurbineSpare',
   description:
     'Commercial quotation, inspection, Incoterms, export compliance, and warranty terms for TurbineSpare B2B supplies.',
+  alternates: { canonical: '/terms' },
 };
 
 export default function TermsPage() {

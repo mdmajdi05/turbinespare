@@ -27,7 +27,7 @@ export function PaginationLinks({
 
   return (
     <nav aria-label="Catalogue pagination" className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface px-4 py-4 sm:px-5">
-      <p className="text-xs tabular-nums text-muted">Showing {startItem.toLocaleString()}–{endItem.toLocaleString()} of {totalItems.toLocaleString()} {itemLabel}</p>
+      {/* <p className="text-xs tabular-nums text-muted">Showing {startItem.toLocaleString()}–{endItem.toLocaleString()} of {totalItems.toLocaleString()} {itemLabel}</p> */}
       <div className="flex flex-wrap items-center gap-1.5 text-sm">
         <Link
           href={hrefForPage(Math.max(1, page - 1))}

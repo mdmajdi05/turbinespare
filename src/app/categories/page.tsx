@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   title: 'Industrial & Gas Turbine Spare Parts Categories | TurbineSpare',
   description:
     'Explore TurbineSpare’s nine catalogue categories, including turbine parts, controls, instrumentation, pumps, valves, seals, and industrial components.',
+  alternates: { canonical: '/categories' },
 };
 
 export default function CategoriesPage() {
@@ -39,8 +40,7 @@ export default function CategoriesPage() {
               Product Categories
             </h1>
             <p className="text-sm text-muted mt-1">
-              Explore all {categories.length} industrial and gas turbine equipment categories
-              covering {totalProducts.toLocaleString()}+ indexed parts.
+              Explore all industrial and gas turbine equipment categories.
             </p>
           </div>
           <Link
@@ -52,7 +52,7 @@ export default function CategoriesPage() {
         </div>
 
         <QuickAnswer>
-          TurbineSpare organizes its indexed gas turbine and industrial spare-part records into {categories.length} catalogue categories. Each category groups related equipment and component references; buyers can browse the descriptions, open matching sub-categories, review listed part records, and submit an RFQ for confirmation of the exact requirement. The catalogue currently contains {totalProducts.toLocaleString()} unique records.
+          TurbineSpare organizes its indexed gas turbine and industrial spare-part records into catalogue categories. Each category groups related equipment and component references; buyers can browse the descriptions, open matching sub-categories, review listed part records, and submit an RFQ for confirmation of the exact requirement.
         </QuickAnswer>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -96,9 +96,9 @@ export default function CategoriesPage() {
                 )}
 
                 <div className="flex items-center justify-between pt-2 border-t border-border w-full">
-                  <span className="font-mono text-xs text-muted tabular-nums">
+                  {/* <span className="font-mono text-xs text-muted tabular-nums">
                     {cat.count.toLocaleString()} indexed SKUs
-                  </span>
+                  </span> */}
                   <Link
                     href={`/categories/${cat.slug}`}
                     className="text-xs font-semibold text-accent hover:underline"

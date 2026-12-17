@@ -20,6 +20,7 @@ export function generateMetadata(): Metadata {
   return {
     title: 'OEM Spare Part Number Index A–Z | TurbineSpare',
     description: `Search ${totalProducts.toLocaleString()}+ indexed OEM and industrial spare-part references across ${brands.length} manufacturers in an A–Z directory, with links to detailed catalogue records.`,
+    alternates: { canonical: '/part-numbers' },
   };
 }
 

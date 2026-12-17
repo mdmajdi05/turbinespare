@@ -311,9 +311,9 @@ export function Navbar({ categories, brands }: { categories: CategoryMeta[]; bra
                               <p className="text-xs font-semibold text-primary group-hover:text-accent">
                                 {category.name}
                               </p>
-                              <p className="mt-0.5 truncate text-[11px] text-muted">
+                              {/* <p className="mt-0.5 truncate text-[11px] text-muted">
                                 {category.count.toLocaleString()} indexed parts
-                              </p>
+                              </p> */}
                             </div>
                           </Link>
                         ))}
@@ -371,9 +371,9 @@ export function Navbar({ categories, brands }: { categories: CategoryMeta[]; bra
                               <p className="text-xs font-semibold text-primary group-hover:text-accent">
                                 {brand.name}
                               </p>
-                              <p className="mt-0.5 line-clamp-1 text-[11px] text-muted">
+                              {/* <p className="mt-0.5 line-clamp-1 text-[11px] text-muted">
                                 {brand.count.toLocaleString()} indexed parts
-                              </p>
+                              </p> */}
                             </div>
                           </Link>
                         ))}

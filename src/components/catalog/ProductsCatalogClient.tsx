@@ -269,7 +269,7 @@ export function ProductsCatalogClient({
                   ? 'Searching catalog...'
                   : data.total === 0 && searchQuery.trim()
                     ? `Showing sourcing availability for "${searchQuery.trim()}"`
-                    : `Showing ${startItem.toLocaleString()}–${endItem.toLocaleString()} of ${data.total.toLocaleString()} indexed reference parts`}
+                    : 'Indexed reference parts'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
@@ -310,7 +310,7 @@ export function ProductsCatalogClient({
           <QuickAnswer>
             {data.total === 0 && searchQuery.trim()
               ? `"${searchQuery.trim()}" is available for direct OEM & global stock sourcing through TurbineSpare. Submit an RFQ to confirm condition, pricing, and lead time.`
-              : `The TurbineSpare product catalogue contains ${data.total.toLocaleString()} matching reference records for gas turbine and industrial spare parts. Search by OEM part number, manufacturer, or category, review the matching item details, and submit an RFQ to confirm availability, condition, price, and lead time.`}
+              : 'The TurbineSpare product catalogue contains matching reference records for gas turbine and industrial spare parts. Search by OEM part number, manufacturer, or category, review the matching item details, and submit an RFQ to confirm availability, condition, price, and lead time.'}
           </QuickAnswer>
 
           {error && (
@@ -436,7 +436,7 @@ export function ProductsCatalogClient({
                 const pageNumbers = Array.from({ length: Math.min(5, data.totalPages) }, (_, index) => firstPage + index);
                 return (
                   <nav aria-label="Product pagination" className="flex flex-wrap items-center justify-between gap-3 border border-border bg-surface px-4 py-4 sm:px-5">
-                    <p className="text-xs tabular-nums text-muted">Showing {startItem.toLocaleString()}–{endItem.toLocaleString()} of {data.total.toLocaleString()} products</p>
+                    {/* <p className="text-xs tabular-nums text-muted">Showing {startItem.toLocaleString()}–{endItem.toLocaleString()} of {data.total.toLocaleString()} products</p> */}
                     <div className="flex flex-wrap items-center gap-1.5">
                       <button type="button" disabled={data.page <= 1} onClick={() => { setPage((value) => Math.max(1, value - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="min-h-9 rounded-lg border border-border px-3 text-xs font-medium text-primary transition-colors hover:bg-background disabled:pointer-events-none disabled:opacity-40">Previous</button>
                       {pageNumbers.map((pageNumber) => (

@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: PlatformDetailPageProps): Pro
   return {
     title: `${plat.tag}: ${plat.title} Spare Parts — TurbineSpare`,
     description: plat.description,
+    alternates: { canonical: `/platforms/${encodeURIComponent(plat.slug)}` },
   };
 }
 

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: 'Contact TurbineSpare | Industrial Spare Parts RFQ',
   description:
     'Contact TurbineSpare by email, phone, or RFQ form for gas turbine and industrial spare-part enquiries. Include OEM references, equipment details, quantity, and destination.',
+  alternates: { canonical: '/contact' },
 };
 
 interface ContactPageProps {

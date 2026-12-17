@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Privacy Policy — TurbineSpare',
   description:
     'How TurbineSpare handles RFQ contact details, BOM files, and confidential plant equipment specifications.',
+  alternates: { canonical: '/privacy' },
 };
 
 export default function PrivacyPage() {
