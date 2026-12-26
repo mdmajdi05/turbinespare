@@ -128,7 +128,7 @@ export default function HomePage() {
 
       <div className="max-w-[1320px] mx-auto px-6">
         <QuickAnswer>
-          TurbineSpare is a New Delhi-based B2B sourcing partner for gas turbine and industrial spare parts, built for plant operators, maintenance engineers, and global procurement teams. Search our multi-OEM catalogue by part number, manufacturer, category, or turbine platform—or submit any model reference directly to receive fast verification on condition, availability, and export-ready lead times.
+          TurbineSpare is a Doral, Florida-based B2B sourcing partner for gas turbine and industrial spare parts, built for plant operators, maintenance engineers, and global procurement teams. Search our multi-OEM catalogue by part number, manufacturer, category, or turbine platform—or submit any model reference directly to receive fast verification on condition, availability, and export-ready lead times.
         </QuickAnswer>
       </div>
 
@@ -404,7 +404,7 @@ export default function HomePage() {
                 </div>
                 <h3 className="text-base font-semibold text-primary">Global Export to {SITE_CONFIG.countriesServed} Countries</h3>
                 <p className="text-xs text-muted mt-2 leading-relaxed">
-                  Export-ready crating, HS classification, and coordinated air or sea freight from our New Delhi logistics desk.
+                  Export-ready crating, HS classification, and coordinated air or sea freight from our Doral, Florida logistics desk.
                 </p>
               </div>
               <span className="inline-flex w-fit items-center rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[10px] font-semibold text-accent">

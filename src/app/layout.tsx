@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Inter } from 'next/font/google';
 import { GoogleTagManager } from '@next/third-parties/google';
-import { LogoLoader } from '@/components/layout/LogoLoader';
 import { SiteShell } from '@/components/layout/SiteShell';
 import { SITE_CONFIG } from '@/config/site';
 import { sanitizeHttpBaseUrl, serializeSafeJsonLd } from '@/lib/security/sanitize';
@@ -58,7 +57,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: SITE_URL,
     siteName: SITE_CONFIG.brandName,
-    locale: 'en_IN',
+    locale: 'en_US',
     images: [
       {
         url: OG_IMAGE,
@@ -75,10 +74,7 @@ export const metadata: Metadata = {
       'B2B gas turbine and industrial spare parts searchable by OEM, part number, category and platform.',
     images: [OG_IMAGE],
   },
-  icons: {
-    icon: '/images/turbinespare-logo-mark.png',
-    apple: '/images/turbinespare-logo-mark.png',
-  },
+  manifest: '/site.webmanifest',
   // Google Search Console (two codes) and Bing Webmaster Tools verification.
   verification: {
     google: [
@@ -119,11 +115,11 @@ const orgJsonLd = {
       telephone: SITE_CONFIG.phone,
       address: {
         '@type': 'PostalAddress',
-        streetAddress: SITE_CONFIG.address,
-        addressLocality: 'New Delhi',
-        addressRegion: 'Delhi',
-        postalCode: '110044',
-        addressCountry: 'IN',
+        streetAddress: '7800 NW 25th Street, Suite 210',
+        addressLocality: 'Doral',
+        addressRegion: 'FL',
+        postalCode: '33122',
+        addressCountry: 'US',
       },
       // Adjust if you only serve specific regions.
       areaServed: 'Worldwide',
@@ -179,7 +175,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
       <GoogleTagManager gtmId="GTM-NV34WWSL" />
       <body className="bg-background text-foreground font-sans antialiased">
-        <LogoLoader />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(orgJsonLd) }}

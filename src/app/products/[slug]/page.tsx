@@ -82,7 +82,7 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
       type: 'website',
       url: productPageUrl,
       siteName: 'TurbineSpare',
-      locale: 'en_IN',
+      locale: 'en_US',
       ...(productImage ? { images: [{ url: productImage, alt: `${part.title} — ${part.oem} ${part.part}` }] } : {}),
     },
     twitter: {

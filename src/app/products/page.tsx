@@ -100,7 +100,7 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
       type: 'website',
       url: canonical ?? '/products',
       siteName: 'TurbineSpare',
-      locale: 'en_IN',
+      locale: 'en_US',
       images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'TurbineSpare spare parts catalogue' }],
     },
     twitter: {

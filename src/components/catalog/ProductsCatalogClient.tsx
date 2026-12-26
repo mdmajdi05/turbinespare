@@ -175,9 +175,6 @@ export function ProductsCatalogClient({
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between">
               <div className="text-xs font-semibold text-primary tracking-normal">Categories</div>
-              <span className="font-mono text-[10px] text-muted tabular-nums">
-                {categories.length} Categories
-              </span>
             </div>
             {(showAllCategories ? categories : categories.slice(0, 6)).map((cat) => (
               <label
@@ -192,9 +189,6 @@ export function ProductsCatalogClient({
                     className="rounded border-border text-primary focus:ring-primary accent-navy shrink-0"
                   />
                   <span className="truncate">{cat.short}</span>
-                </span>
-                <span className="font-mono text-[11px] text-muted tabular-nums shrink-0">
-                  {cat.count.toLocaleString()}
                 </span>
               </label>
             ))}
@@ -214,9 +208,6 @@ export function ProductsCatalogClient({
               <div className="text-xs font-semibold text-primary  tracking-normal">
                 OEM Manufacturers
               </div>
-              <span className="font-mono text-[10px] text-muted tabular-nums">
-                {brands.length} OEMs
-              </span>
             </div>
             {displayedBrands.map((brand) => (
               <label
@@ -231,9 +222,6 @@ export function ProductsCatalogClient({
                     className="rounded border-border text-primary focus:ring-primary accent-navy shrink-0"
                   />
                   <span className="truncate">{brand.name}</span>
-                </span>
-                <span className="font-mono text-[11px] text-muted tabular-nums shrink-0">
-                  {brand.count.toLocaleString()}
                 </span>
               </label>
             ))}

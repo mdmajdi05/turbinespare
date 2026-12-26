@@ -16,7 +16,7 @@ import FAQS from '@/data/faqs.json';
 export const metadata: Metadata = {
   title: 'About TurbineSpare | B2B Industrial Spare Parts Supplier',
   description:
-    'TurbineSpare is a New Delhi-based B2B supplier of gas turbine and industrial spare parts, supporting technical cross-checking, documentation review, and export coordination.',
+    'TurbineSpare is a Doral, Florida-based B2B supplier of gas turbine and industrial spare parts, supporting technical cross-checking, documentation review, and export coordination.',
   alternates: { canonical: '/about' },
 };
 
@@ -35,11 +35,11 @@ export default function AboutPage() {
               Engineering-Led Procurement for Critical Infrastructure
             </h1>
             <QuickAnswer>
-              TurbineSpare is an independent B2B supplier of gas turbine and industrial spare parts headquartered in New Delhi, India. It supports power generation, oil and gas, petrochemical, and MRO procurement teams with catalogue references, part-number cross-checking, supply-condition clarification, documentation review, and export coordination.
+              TurbineSpare is an independent B2B supplier of gas turbine and industrial spare parts headquartered in Doral, Florida, USA. It supports power generation, oil and gas, petrochemical, and MRO procurement teams with catalogue references, part-number cross-checking, supply-condition clarification, documentation review, and export coordination.
             </QuickAnswer>
             <p className="text-sm text-muted leading-relaxed">
               <strong>{SITE_CONFIG.brandName}</strong> is an international B2B industrial and gas
-              turbine spare-parts supplier headquartered in New Delhi, India. We support power
+              turbine spare-parts supplier headquartered in Doral, Florida, USA. We support power
               generation plants, oil &amp; gas operators, petrochemical facilities, and MRO
               engineering teams across {SITE_CONFIG.countriesServed} countries with catalogue references and procurement coordination for critical rotating and control assets.
             </p>
@@ -165,7 +165,7 @@ export default function AboutPage() {
               Incoterms, Customs &amp; Freight
             </h3>
             <p className="text-muted mt-2 leading-relaxed">
-              From the configured New Delhi office, export requirements can be reviewed with the buyer.
+              From the configured Doral, Florida office, export requirements can be reviewed with the buyer.
               The destination, requested Incoterm, HS classification, packing, and transport terms
               are confirmed for the specific quotation.
             </p>
