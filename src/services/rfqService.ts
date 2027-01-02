@@ -106,6 +106,18 @@ export function buildRfqMessage(input: RfqRequestInput): string {
   ].join('\n');
 }
 
+/** Builds a sales Gmail compose URL with an encoded RFQ subject and the shared enquiry body. */
+export function buildRfqRequestGmailUrl(input: RfqRequestInput): string {
+  const value = normalizeRfqRequest(input);
+  const subject = [
+    'RFQ',
+    value.productName || 'Industrial Spare Parts',
+    value.model || 'Model not specified',
+    value.partNumber || 'Part number not specified',
+  ].join(' - ');
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE_CONFIG.salesEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildRfqMessage(value))}`;
+}
+
 /** Builds a sales mailto URL with an encoded RFQ subject and the shared enquiry body. */
 export function buildRfqRequestMailto(input: RfqRequestInput): string {
   const value = normalizeRfqRequest(input);
@@ -141,6 +153,25 @@ export function validateGeneralContact(input: GeneralContactInput): FieldValidat
   if (subject.length < 3) return { ok: false, error: 'Enter an enquiry subject.' };
   if (message.length < 10) return { ok: false, error: 'Add at least 10 characters to your message.' };
   return { ok: true };
+}
+
+/** Builds a general-contact Gmail compose URL addressed to the configured contact inbox. */
+export function buildGeneralContactGmailUrl(input: GeneralContactInput): string {
+  const name = clean(input.name, 100);
+  const email = clean(input.email, 254).toLowerCase();
+  const phone = clean(input.phone, 32) || 'Not provided';
+  const subjectText = clean(input.subject, 160);
+  const message = cleanMultiline(input.message, 2000);
+  const body = [
+    'Hello TurbineSpare,',
+    '',
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Phone: ${phone}`,
+    `Subject: ${subjectText}`,
+    `Message: ${message}`,
+  ].join('\n');
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SITE_CONFIG.contactEmail)}&su=${encodeURIComponent(`General Enquiry - ${subjectText}`)}&body=${encodeURIComponent(body)}`;
 }
 
 /** Builds a general-contact email draft addressed to the configured contact inbox. */

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import type { CatalogMetaResponse } from '@/types/catalog';
 import { notFound } from 'next/navigation';
 import { InternalLinksBlock } from '@/components/ui/InternalLinksBlock';
 import { CORE_INTERNAL_LINKS } from '@/lib/seo/internal-links';
-import { getCatalogMeta, queryCatalogProducts } from '@/lib/catalog/store';
+import { getLiveCatalogMeta, queryLiveCatalogProducts } from '@/lib/catalog/remote-store';
 import { ProductsCatalogClient } from '@/components/catalog/ProductsCatalogClient';
 import { FaqSection } from '@/components/seo/FaqSection';
 import { QuickAnswer } from '@/components/seo/QuickAnswer';
@@ -31,7 +32,7 @@ interface ProductsPageProps {
   searchParams: Promise<SearchParams>;
 }
 
-function resolveFilters(params: SearchParams, meta: ReturnType<typeof getCatalogMeta>) {
+function resolveFilters(params: SearchParams, meta: CatalogMetaResponse) {
   const q = (params.q || '').trim();
   const rawCat = (params.cat || '').trim();
   const rawOem = (params.oem || '').trim();
@@ -60,16 +61,16 @@ function resolveFilters(params: SearchParams, meta: ReturnType<typeof getCatalog
 }
 
 export async function generateMetadata({ searchParams }: ProductsPageProps): Promise<Metadata> {
-  const meta = getCatalogMeta();
+  const meta = await getLiveCatalogMeta();
   const { q, rawCat, rawOem, page, matchedCat, matchedOem } = resolveFilters(
     await searchParams,
     meta,
   );
 
   // Count comes from the catalogue itself, so it never drifts out of date.
-  const countLabel = `${Math.floor(meta.totalProducts / 1000)}k+`;
   const title = page > 1 ? `${BASE_TITLE} — Page ${page}` : BASE_TITLE;
-  const description = `Search ${countLabel} gas turbine and industrial spare-part records by OEM part number, manufacturer or category. Browse reference details and request a quotation.`;
+  const description =
+    'Search gas turbine and industrial spare-part records by OEM part number, manufacturer or category. Browse reference details and request a quotation.';
 
   // Indexing rules:
   // - search queries, junk filters and category+brand combos: noindex (endless URL variations)
@@ -114,7 +115,7 @@ export async function generateMetadata({ searchParams }: ProductsPageProps): Pro
 
 export default async function ProductsPage({ searchParams }: ProductsPageProps) {
   const params = await searchParams;
-  const meta = getCatalogMeta();
+  const meta = await getLiveCatalogMeta();
   const siteUrl = getCanonicalSiteUrl();
 
   const { q: initialQuery, page, matchedCat, matchedOem } = resolveFilters(params, meta);
@@ -122,7 +123,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const initialCategories = matchedCat ? [matchedCat.name] : [];
   const initialBrands = matchedOem ? [matchedOem.name] : [];
 
-  const initialData = queryCatalogProducts({
+  const initialData = await queryLiveCatalogProducts({
     q: initialQuery,
     categories: initialCategories,
     brands: initialBrands,
@@ -183,7 +184,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
       />
       <div className="mx-auto w-full max-w-[1320px] px-6 pb-10 flex flex-col gap-8">
         <QuickAnswer>
-          The TurbineSpare catalogue lists {totalLabel} gas turbine and industrial spare-part records from {meta.brands.length} OEM manufacturers across {meta.categories.length} product categories. Search by OEM part number, manufacturer, or category, then request a quotation. Prices, availability, lead times, and equipment compatibility are confirmed through the RFQ, not shown in the catalogue.
+          The TurbineSpare catalogue lists gas turbine and industrial spare-part records across OEM manufacturers and product categories. Search by OEM part number, manufacturer, or category, then request a quotation. Prices, availability, lead times, and equipment compatibility are confirmed through the RFQ, not shown in the catalogue.
         </QuickAnswer>
         <InternalLinksBlock links={CORE_INTERNAL_LINKS} />
         <FaqSection questions={FAQS.products} />

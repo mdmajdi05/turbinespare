@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getCatalogMeta } from '@/lib/catalog/store';
+import { getLiveCatalogMeta } from '@/lib/catalog/remote-store';
 import { queryPartNumberDirectory } from '@/services/searchService';
 import { PartNumbersClient } from '@/components/catalog/PartNumbersClient';
 import { InternalLinksBlock } from '@/components/ui/InternalLinksBlock';
@@ -15,11 +15,12 @@ import FAQS from '@/data/faqs.json';
 import PAGE_CONTENT from '@/data/page-content.json';
 export const dynamic = 'force-dynamic';
 
-export function generateMetadata(): Metadata {
-  const { totalProducts, brands } = getCatalogMeta();
+export async function generateMetadata(): Promise<Metadata> {
+  const { totalBrands, brands } = await getLiveCatalogMeta();
+  const brandCount = totalBrands ?? brands.length;
   return {
     title: 'OEM Spare Part Number Index A–Z | TurbineSpare',
-    description: `Search ${totalProducts.toLocaleString()}+ indexed OEM and industrial spare-part references across ${brands.length} manufacturers in an A–Z directory, with links to detailed catalogue records.`,
+    description: `Search OEM and industrial spare-part references across ${brandCount.toLocaleString()}+ manufacturers in an A–Z directory, with links to detailed catalogue records.`,
     alternates: { canonical: '/part-numbers' },
   };
 }
@@ -35,7 +36,7 @@ interface PartNumbersPageProps {
 
 export default async function PartNumbersPage({ searchParams }: PartNumbersPageProps) {
   const params = await searchParams;
-  const meta = getCatalogMeta();
+  const meta = await getLiveCatalogMeta();
   const initialPrefix = (params.prefix || 'ALL').toUpperCase();
   const initialBrand = params.brand || '';
   const initialPage = Math.max(1, Number.parseInt(params.page || '1', 10) || 1);
@@ -61,7 +62,7 @@ export default async function PartNumbersPage({ searchParams }: PartNumbersPageP
               Part Number Index (0–9, A–Z)
             </h1>
             <p className="text-sm text-muted mt-1 max-w-2xl">
-              Direct lookup across {meta.totalProducts.toLocaleString()}+ OEM spare part numbers and{' '}
+              Direct lookup across OEM spare part numbers and{' '}
               {meta.brands.length} manufacturers. Click any part number to inspect specifications or raise an RFQ.
             </p>
           </div>

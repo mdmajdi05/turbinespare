@@ -4,7 +4,7 @@ import { CORE_INTERNAL_LINKS } from '@/lib/seo/internal-links';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { getCategoryBySlug, queryCatalogProducts } from '@/lib/catalog/store';
+import { getLiveCategoryBySlug, queryLiveCatalogProducts } from '@/lib/catalog/remote-store';
 import { ProductCard } from '@/components/catalog/ProductCard';
 import { QuickAnswer } from '@/components/seo/QuickAnswer';
 import { FaqSection } from '@/components/seo/FaqSection';
@@ -24,7 +24,7 @@ interface CategoryTypePageProps {
 export async function generateMetadata({ params, searchParams }: CategoryTypePageProps): Promise<Metadata> {
   const { slug, type } = await params;
   const sp = await searchParams;
-  const cat = getCategoryBySlug(slug);
+  const cat = await getLiveCategoryBySlug(slug);
   const sub = cat?.subTypes?.find((s) => s.slug === type);
   if (!cat || !sub) return { title: 'Sub-Category Not Found — TurbineSpare' };
   const page = Math.max(1, Number(sp.page || '1') || 1);
@@ -45,12 +45,12 @@ export default async function CategoryTypePage({
 }: CategoryTypePageProps) {
   const { slug, type } = await params;
   const sp = await searchParams;
-  const cat = getCategoryBySlug(slug);
+  const cat = await getLiveCategoryBySlug(slug);
   const sub = cat?.subTypes?.find((s) => s.slug === type);
   if (!cat || !sub) notFound();
 
   const page = Math.max(1, Number(sp.page || '1') || 1);
-  const data = queryCatalogProducts({
+  const data = await queryLiveCatalogProducts({
     categories: [cat.name],
     typeKeywords: sub.keywords,
     page,

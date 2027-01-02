@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
-import { getCatalogMeta } from '@/lib/catalog/store';
+import { getLiveCatalogMeta } from '@/lib/catalog/remote-store';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  return NextResponse.json(getCatalogMeta());
+  return NextResponse.json(await getLiveCatalogMeta());
 }

@@ -17,6 +17,7 @@ import { ProductCard } from '@/components/catalog/ProductCard';
 import { SourcingProductCard } from '@/components/catalog/SourcingProductCard';
 import { QuickAnswer } from '@/components/seo/QuickAnswer';
 import { RfqTrigger } from '@/components/rfq/RfqTrigger';
+import { recordBrowserSlugs } from '@/lib/catalog/browser-slug-map';
 
 interface ProductsCatalogClientProps {
   categories: CategoryMeta[];
@@ -44,8 +45,12 @@ export function ProductsCatalogClient({
   const [selectedOems, setSelectedOems] = useState<string[]>(initialBrands);
   const [page, setPage] = useState(initialData.page);
   const [showAllCategories, setShowAllCategories] = useState(false);
-  const [showAllBrands, setShowAllBrands] = useState(false);
+  const [catFilterQuery, setCatFilterQuery] = useState('');
+  const [brandFilterQuery, setBrandFilterQuery] = useState('');
+  const [searchedBrands, setSearchedBrands] = useState<BrandMeta[] | null>(null);
+  const [brandSearching, setBrandSearching] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
+  const [jumpPageInput, setJumpPageInput] = useState('');
   const [data, setData] = useState<ProductsResponse>(initialData);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -123,23 +128,85 @@ export function ProductsCatalogClient({
     );
   }
 
+  useEffect(() => {
+    recordBrowserSlugs({
+      products: data.items.map((p) => ({ id: p.id, slug: p.slug })),
+      brands: brands.map((b) => ({ id: b.slug, slug: b.slug })),
+      categories: categories.map((c) => ({ id: c.slug, slug: c.slug })),
+    });
+  }, [data.items, brands, categories]);
+
+  useEffect(() => {
+    const q = brandFilterQuery.trim();
+    if (!q) {
+      setSearchedBrands(null);
+      setBrandSearching(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      setBrandSearching(true);
+      try {
+        const res = await fetch(`/api/brands?page=1&limit=25&q=${encodeURIComponent(q)}`, {
+          signal: controller.signal,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        const items: BrandMeta[] = Array.isArray(json?.items) ? json.items : Array.isArray(json) ? json : [];
+        setSearchedBrands(items);
+      } catch (err) {
+        if ((err as Error).name !== 'AbortError') {
+          setSearchedBrands([]);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setBrandSearching(false);
+        }
+      }
+    }, 220);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [brandFilterQuery]);
+
   function handleResetFilters() {
     setSearchQuery('');
     setDebouncedQuery('');
+    setCatFilterQuery('');
+    setBrandFilterQuery('');
+    setSearchedBrands(null);
     setSelectedCategories([]);
     setSelectedOems([]);
     setPage(1);
     router.push('/products');
   }
 
-  const displayedBrands = showAllBrands ? brands : brands.slice(0, 12);
+  const normalizedCatQuery = catFilterQuery.trim().toLowerCase();
+  const filteredCategories = normalizedCatQuery
+    ? categories.filter(
+        (c) =>
+          c.name.toLowerCase().includes(normalizedCatQuery) ||
+          c.short.toLowerCase().includes(normalizedCatQuery)
+      )
+    : categories;
+  const displayedCategories = showAllCategories || normalizedCatQuery
+    ? filteredCategories.slice(0, 30)
+    : filteredCategories.slice(0, 8);
+
+  const brandSource = searchedBrands ?? brands.slice(0, 12);
+  // Always pin selected OEMs at the top so users never lose track of active filters.
+  const displayedBrandNames = new Set(brandSource.map((b) => b.name));
+  const pinnedOems = selectedOems.filter((name) => !displayedBrandNames.has(name));
   const startItem = data.total === 0 ? 0 : (data.page - 1) * data.limit + 1;
   const endItem = Math.min(data.page * data.limit, data.total);
 
   return (
     <div className="py-6 pb-16">
       <div className="max-w-[1320px] mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-        <aside className="lg:col-span-3 bg-surface border border-border rounded-2xl p-5 flex flex-col gap-5 shadow-sm">
+        <aside className="lg:col-span-3 lg:sticky lg:top-24 bg-surface border border-border rounded-2xl p-5 flex flex-col gap-5 shadow-sm">
           <div className="flex items-center justify-between border-b border-border pb-3">
             <div className="flex items-center gap-2 font-semibold text-sm text-primary">
               <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
@@ -175,65 +242,116 @@ export function ProductsCatalogClient({
           <div className="flex flex-col gap-2.5">
             <div className="flex items-center justify-between">
               <div className="text-xs font-semibold text-primary tracking-normal">Categories</div>
-            </div>
-            {(showAllCategories ? categories : categories.slice(0, 6)).map((cat) => (
-              <label
-                key={cat.name}
-                className="flex items-center justify-between text-xs text-foreground cursor-pointer gap-2"
-              >
-                <span className="inline-flex items-center gap-2 min-w-0">
-                  <input
-                    type="checkbox"
-                    checked={selectedCategories.includes(cat.name)}
-                    onChange={() => toggleCategory(cat.name)}
-                    className="rounded border-border text-primary focus:ring-primary accent-navy shrink-0"
-                  />
-                  <span className="truncate">{cat.short}</span>
+              {selectedCategories.length > 0 && (
+                <span className="font-mono text-[10px] font-semibold text-accent">
+                  {selectedCategories.length} selected
                 </span>
-              </label>
-            ))}
+              )}
+            </div>
             {categories.length > 6 && (
+              <input
+                type="search"
+                value={catFilterQuery}
+                onChange={(e) => setCatFilterQuery(e.target.value)}
+                placeholder="Filter categories..."
+                aria-label="Filter categories"
+                className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted focus:border-primary focus:bg-surface focus:outline-none"
+              />
+            )}
+            <div className="flex max-h-72 flex-col gap-2 overflow-y-auto pr-1">
+              {displayedCategories.map((cat) => (
+                <label
+                  key={cat.slug}
+                  className="flex items-center justify-between text-xs text-foreground cursor-pointer gap-2"
+                >
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    <input
+                      type="checkbox"
+                      checked={selectedCategories.includes(cat.name)}
+                      onChange={() => toggleCategory(cat.name)}
+                      className="rounded border-border text-primary focus:ring-primary accent-navy shrink-0"
+                    />
+                    <span className="truncate">{cat.short}</span>
+                  </span>
+                </label>
+              ))}
+              {displayedCategories.length === 0 && (
+                <p className="text-[11px] text-muted">No matching categories.</p>
+              )}
+            </div>
+            {!normalizedCatQuery && filteredCategories.length > 8 && (
               <button
                 type="button"
                 onClick={() => setShowAllCategories((prev) => !prev)}
                 className="text-xs font-semibold text-accent hover:underline text-left pt-1 cursor-pointer"
               >
-                {showAllCategories ? 'Show top 6 categories' : `Show all ${categories.length} categories →`}
+                {showAllCategories ? 'Show fewer categories' : `Show more (${filteredCategories.length} total) →`}
               </button>
             )}
           </div>
 
           <div className="border-t border-border pt-4 flex flex-col gap-2.5">
             <div className="flex items-center justify-between">
-              <div className="text-xs font-semibold text-primary  tracking-normal">
+              <div className="text-xs font-semibold text-primary tracking-normal">
                 OEM Manufacturers
               </div>
-            </div>
-            {displayedBrands.map((brand) => (
-              <label
-                key={brand.name}
-                className="flex items-center justify-between text-xs text-foreground cursor-pointer gap-2"
-              >
-                <span className="inline-flex items-center gap-2 min-w-0">
-                  <input
-                    type="checkbox"
-                    checked={selectedOems.includes(brand.name)}
-                    onChange={() => toggleOem(brand.name)}
-                    className="rounded border-border text-primary focus:ring-primary accent-navy shrink-0"
-                  />
-                  <span className="truncate">{brand.name}</span>
+              {selectedOems.length > 0 && (
+                <span className="font-mono text-[10px] font-semibold text-accent">
+                  {selectedOems.length} selected
                 </span>
-              </label>
-            ))}
-            {brands.length > 12 && (
-              <button
-                type="button"
-                onClick={() => setShowAllBrands((prev) => !prev)}
-                className="text-xs font-semibold text-accent hover:underline text-left pt-1 cursor-pointer"
-              >
-                {showAllBrands ? 'Show top 12 OEMs' : `Show all ${brands.length} OEMs →`}
-              </button>
-            )}
+              )}
+            </div>
+            <input
+              type="search"
+              value={brandFilterQuery}
+              onChange={(e) => setBrandFilterQuery(e.target.value)}
+              placeholder="Search 15,000+ OEM brands..."
+              aria-label="Search OEM manufacturers"
+              className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted focus:border-primary focus:bg-surface focus:outline-none"
+            />
+            <div className="flex max-h-96 flex-col gap-2 overflow-y-auto pr-1">
+              {pinnedOems.map((name) => (
+                <label
+                  key={`pinned-${name}`}
+                  className="flex items-center justify-between text-xs text-primary font-medium cursor-pointer gap-2"
+                >
+                  <span className="inline-flex items-center gap-2 min-w-0">
+                    <input
+                      type="checkbox"
+                      checked
+                      onChange={() => toggleOem(name)}
+                      className="rounded border-border text-primary focus:ring-primary accent-navy shrink-0"
+                    />
+                    <span className="truncate">{name}</span>
+                  </span>
+                </label>
+              ))}
+              {brandSearching ? (
+                <p className="text-[11px] text-muted">Searching OEM directory...</p>
+              ) : brandSource.length > 0 ? (
+                brandSource.map((brand) => (
+                  <label
+                    key={brand.slug || brand.name}
+                    className="flex items-center justify-between text-xs text-foreground cursor-pointer gap-2"
+                  >
+                    <span className="inline-flex items-center gap-2 min-w-0">
+                      <input
+                        type="checkbox"
+                        checked={selectedOems.includes(brand.name)}
+                        onChange={() => toggleOem(brand.name)}
+                        className="rounded border-border text-primary focus:ring-primary accent-navy shrink-0"
+                      />
+                      <span className="truncate">{brand.name}</span>
+                    </span>
+                  </label>
+                ))
+              ) : (
+                <p className="text-[11px] text-muted">No matching OEM brands found.</p>
+              )}
+            </div>
+            <Link href="/brands" className="text-xs font-semibold text-accent hover:underline pt-1">
+              Browse full OEM directory →
+            </Link>
           </div>
 
           <div className="border-t border-border pt-4 flex flex-col gap-1.5 text-xs">
@@ -420,17 +538,131 @@ export function ProductsCatalogClient({
               )}
 
               {data.totalPages > 1 && (() => {
-                const firstPage = Math.max(1, Math.min(data.page - 2, data.totalPages - 4));
-                const pageNumbers = Array.from({ length: Math.min(5, data.totalPages) }, (_, index) => firstPage + index);
+                const goToPage = (target: number) => {
+                  const clamped = Math.min(data.totalPages, Math.max(1, target));
+                  setPage(clamped);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                };
+
+                const tokens: Array<number | 'ellipsis-start' | 'ellipsis-end'> = [];
+                if (data.totalPages <= 7) {
+                  for (let i = 1; i <= data.totalPages; i++) tokens.push(i);
+                } else {
+                  tokens.push(1);
+                  const wStart = Math.max(2, data.page - 1);
+                  const wEnd = Math.min(data.totalPages - 1, data.page + 1);
+                  if (wStart > 2) tokens.push('ellipsis-start');
+                  for (let i = wStart; i <= wEnd; i++) tokens.push(i);
+                  if (wEnd < data.totalPages - 1) tokens.push('ellipsis-end');
+                  tokens.push(data.totalPages);
+                }
+
                 return (
-                  <nav aria-label="Product pagination" className="flex flex-wrap items-center justify-between gap-3 border border-border bg-surface px-4 py-4 sm:px-5">
-                    {/* <p className="text-xs tabular-nums text-muted">Showing {startItem.toLocaleString()}–{endItem.toLocaleString()} of {data.total.toLocaleString()} products</p> */}
+                  <nav
+                    aria-label="Product pagination"
+                    className="flex flex-col gap-3 rounded-xl border border-border bg-surface px-4 py-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between"
+                  >
+                    <p className="text-xs tabular-nums text-muted">
+                      Showing <span className="font-semibold text-primary">{startItem.toLocaleString()}–{endItem.toLocaleString()}</span> of{' '}
+                      <span className="font-semibold text-primary">{data.total.toLocaleString()}</span> products
+                    </p>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <button type="button" disabled={data.page <= 1} onClick={() => { setPage((value) => Math.max(1, value - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="min-h-9 rounded-lg border border-border px-3 text-xs font-medium text-primary transition-colors hover:bg-background disabled:pointer-events-none disabled:opacity-40">Previous</button>
-                      {pageNumbers.map((pageNumber) => (
-                        <button key={pageNumber} type="button" aria-current={pageNumber === data.page ? 'page' : undefined} onClick={() => { setPage(pageNumber); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className={`h-9 min-w-9 rounded-lg border px-2.5 text-xs tabular-nums transition-colors ${pageNumber === data.page ? 'border-primary bg-primary font-medium text-white' : 'border-border text-primary hover:bg-background'}`}>{pageNumber}</button>
-                      ))}
-                      <button type="button" disabled={data.page >= data.totalPages} onClick={() => { setPage((value) => Math.min(data.totalPages, value + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="min-h-9 rounded-lg bg-accent px-3 text-xs font-medium text-white transition-colors hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-40">Next</button>
+                      <button
+                        type="button"
+                        disabled={data.page <= 1}
+                        onClick={() => goToPage(data.page - 1)}
+                        className="inline-flex min-h-9 items-center gap-1 rounded-lg border border-border px-2.5 text-xs font-medium text-primary transition-colors hover:bg-background disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+                      >
+                        <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                        Prev
+                      </button>
+
+                      {data.totalPages > 20 && data.page > 10 && (
+                        <button
+                          type="button"
+                          onClick={() => goToPage(data.page - 10)}
+                          title="Jump back 10 pages"
+                          className="inline-flex min-h-9 items-center rounded-lg border border-border px-2 font-mono text-[11px] text-muted transition-colors hover:border-primary hover:text-primary cursor-pointer"
+                        >
+                          -10
+                        </button>
+                      )}
+
+                      {tokens.map((token) =>
+                        typeof token === 'number' ? (
+                          <button
+                            key={token}
+                            type="button"
+                            aria-current={token === data.page ? 'page' : undefined}
+                            onClick={() => goToPage(token)}
+                            className={`h-9 min-w-9 rounded-lg border px-2.5 text-xs tabular-nums transition-colors cursor-pointer ${
+                              token === data.page
+                                ? 'border-primary bg-primary font-semibold text-white'
+                                : 'border-border text-primary hover:bg-background'
+                            }`}
+                          >
+                            {token.toLocaleString()}
+                          </button>
+                        ) : (
+                          <span key={token} className="px-1 text-xs text-muted select-none" aria-hidden="true">
+                            …
+                          </span>
+                        )
+                      )}
+
+                      {data.totalPages > 20 && data.page + 10 <= data.totalPages && (
+                        <button
+                          type="button"
+                          onClick={() => goToPage(data.page + 10)}
+                          title="Jump forward 10 pages"
+                          className="inline-flex min-h-9 items-center rounded-lg border border-border px-2 font-mono text-[11px] text-muted transition-colors hover:border-primary hover:text-primary cursor-pointer"
+                        >
+                          +10
+                        </button>
+                      )}
+
+                      <button
+                        type="button"
+                        disabled={data.page >= data.totalPages}
+                        onClick={() => goToPage(data.page + 1)}
+                        className="inline-flex min-h-9 items-center gap-1 rounded-lg bg-accent px-3 text-xs font-medium text-white transition-colors hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+                      >
+                        Next
+                        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
+
+                      {data.totalPages > 7 && (
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault();
+                            const parsed = Math.floor(Number(jumpPageInput));
+                            if (!Number.isFinite(parsed) || parsed < 1) return;
+                            setJumpPageInput('');
+                            goToPage(parsed);
+                          }}
+                          className="ml-1 inline-flex items-center gap-1.5 border-l border-border pl-2.5"
+                        >
+                          <label htmlFor="products-page-jump" className="text-[11px] text-muted whitespace-nowrap">
+                            Go to
+                          </label>
+                          <input
+                            id="products-page-jump"
+                            type="number"
+                            min={1}
+                            max={data.totalPages}
+                            value={jumpPageInput}
+                            onChange={(e) => setJumpPageInput(e.target.value)}
+                            placeholder={String(data.page)}
+                            className="h-9 w-20 rounded-lg border border-border bg-background px-2 text-xs tabular-nums text-primary focus:border-primary focus:bg-surface focus:outline-none"
+                          />
+                          <button
+                            type="submit"
+                            className="h-9 rounded-lg border border-border bg-surface px-2.5 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-background cursor-pointer"
+                          >
+                            Go
+                          </button>
+                        </form>
+                      )}
                     </div>
                   </nav>
                 );

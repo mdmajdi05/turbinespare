@@ -12,6 +12,8 @@ export interface PartItem {
   catSlug: string;
   description: string;
   keywords?: string;
+  tags?: string[];
+  categorySlugs?: string[];
   source?: PartSource;
   img?: string;
 }
@@ -53,10 +55,20 @@ export interface BrandGroupMeta {
 
 export interface CatalogMetaResponse {
   totalProducts: number;
+  totalCategories?: number;
+  totalBrands?: number;
   featuredTotal: number;
   categories: CategoryMeta[];
   brands: BrandMeta[];
   groups: BrandGroupMeta[];
+}
+
+export interface BrandsResponse {
+  items: BrandMeta[];
+  total: number;
+  page: number;
+  limit: number;
+  totalPages: number;
 }
 
 export interface NavCategoryItem {

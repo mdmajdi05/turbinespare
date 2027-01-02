@@ -18,11 +18,11 @@ const SITE_URL = sanitizeHttpBaseUrl(process.env.APP_URL, 'https://turbinespare.
 
 const SITE_TITLE = 'TurbineSpare | B2B Gas Turbine & Industrial Spare Parts';
 const SITE_DESCRIPTION =
-  'Search 55k+ gas turbine and industrial spare-part records by OEM, part number, category or platform. Request a B2B quotation from TurbineSpare.';
+  'Search gas turbine and industrial spare-part records by OEM, part number, category or platform. Request a B2B quotation from TurbineSpare.';
 
 const LOGO_URL = `${SITE_URL}/images/turbinespare-logo-mark.png`;
-// TODO: create a 1200x630 image and place it at public/images/og-default.png
-const OG_IMAGE = '/images/turbinespare-logo-mark.png';
+// Default 1200x630 Open Graph preview image.
+const OG_IMAGE = '/images/og-default.jpg';
 
 // TODO: add your real profile URLs (LinkedIn, YouTube, IndiaMART, Google Business Profile, etc.)
 const SAME_AS: string[] = [];
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: SITE_TITLE,
     description:
-      'Explore 55k+ indexed gas turbine and industrial spare-part records, OEM brands, platform references and technical procurement guides.',
+      'Explore indexed gas turbine and industrial spare-part records, OEM brands, platform references and technical procurement guides.',
     type: 'website',
     url: SITE_URL,
     siteName: SITE_CONFIG.brandName,
@@ -150,6 +150,25 @@ const orgJsonLd = {
       ],
     },
     {
+      '@type': 'LocalBusiness',
+      '@id': `${SITE_URL}/#localbusiness`,
+      name: SITE_CONFIG.brandName,
+      url: SITE_URL,
+      image: { '@id': `${SITE_URL}/#logo` },
+      telephone: SITE_CONFIG.phone,
+      email: SITE_CONFIG.salesEmail,
+      parentOrganization: { '@id': `${SITE_URL}/#organization` },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '7800 NW 25th Street, Suite 210',
+        addressLocality: 'Doral',
+        addressRegion: 'FL',
+        postalCode: '33122',
+        addressCountry: 'US',
+      },
+      areaServed: 'Worldwide',
+    },
+    {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
       name: SITE_CONFIG.brandName,
@@ -173,6 +192,14 @@ const orgJsonLd = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});",
+          }}
+        />
+      </head>
       <GoogleTagManager gtmId="GTM-NV34WWSL" />
       <body className="bg-background text-foreground font-sans antialiased">
         <script

@@ -1,16 +1,16 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { getCatalogMeta } from '@/lib/catalog/store';
+import { getLiveCatalogMeta } from '@/lib/catalog/remote-store';
 import type { InternalLinkItem } from '@/types/catalog';
 
-export function InternalLinksBlock({
+export async function InternalLinksBlock({
   heading = 'Explore Related Catalog Directories',
   links,
 }: {
   heading?: string;
   links: InternalLinkItem[];
 }) {
-  const { totalProducts, brands } = getCatalogMeta();
+  const { brands } = await getLiveCatalogMeta();
   const topOems = [...brands]
     .sort((a, b) => b.count - a.count)
     .slice(0, 4)

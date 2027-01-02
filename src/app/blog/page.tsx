@@ -23,27 +23,27 @@ export default function BlogPage() {
     <div className="py-6 pb-16">
       <StructuredData data={createBreadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])} />
       <div className="max-w-[1280px] mx-auto px-6 flex flex-col gap-8">
-        <div className="bg-surface border border-border rounded-xl p-6 lg:p-8 flex flex-wrap items-center justify-between gap-4 shadow-sm">
-          <div>
-            <span className="font-mono text-xs font-semibold text-accent  tracking-normal">
+        <section className="relative overflow-hidden bg-gradient-to-br from-secondary via-primary to-[#0d3b42] text-white rounded-2xl p-6 sm:p-8 lg:p-10 shadow-md flex flex-wrap items-center justify-between gap-5">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] font-semibold text-accent-contrast backdrop-blur-sm">
               Technical Knowledge Base
             </span>
-            <h1 className="text-2xl lg:text-3xl font-semibold text-primary tracking-tight mt-1">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight mt-3 text-balance">
               Turbine Procurement &amp; Engineering Guides
             </h1>
-            <p className="text-sm text-muted mt-1 max-w-2xl">
+            <p className="text-sm text-muted-inverse mt-2 leading-relaxed">
               Practical reference articles covering hot gas path hardware, legacy Mark IV/V &amp;
               Bently Nevada sourcing, and multi-OEM turnaround BOM strategies.
             </p>
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex min-h-10 items-center gap-2 px-5 py-2.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 shadow-sm"
           >
             <span>Speak With Engineering Desk</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
-        </div>
+        </section>
 
         <QuickAnswer label="TL;DR">
           The TurbineSpare knowledge base publishes practical procurement and component-reference guides for industrial maintenance teams. Topics include hot gas path components, turbine outage planning, legacy Speedtronic and Bently Nevada hardware, valve reliability, part-number identification, and preparing a complete spare-parts RFQ.

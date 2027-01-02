@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { queryCatalogProducts } from '@/lib/catalog/store';
+import { queryLiveCatalogProducts } from '@/lib/catalog/remote-store';
 import {
   parseBoundedInt,
   sanitizeFilterList,
@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
   const brands = sanitizeFilterList(sp.get('brands'), 20, 80);
   const typeKeywords = sanitizeFilterList(sp.get('typeKeywords'), 20, 60);
 
-  const result = queryCatalogProducts({
+  const result = await queryLiveCatalogProducts({
     q,
     categories,
     brands,

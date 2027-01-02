@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { getCatalogMeta, getCategoryBySlug, queryCatalogProducts } from '@/lib/catalog/store';
+import {
+  getLiveCatalogMeta,
+  getLiveCategoryBySlug,
+  queryLiveCatalogProducts,
+} from '@/lib/catalog/remote-store';
 import { getCategoryCrossLinks } from '@/lib/seo/internal-links';
 import { ProductCard } from '@/components/catalog/ProductCard';
 import { InternalLinksBlock } from '@/components/ui/InternalLinksBlock';
@@ -24,7 +28,7 @@ interface CategorySlugPageProps {
 export async function generateMetadata({ params, searchParams }: CategorySlugPageProps): Promise<Metadata> {
   const { slug } = await params;
   const sp = await searchParams;
-  const cat = getCategoryBySlug(slug);
+  const cat = await getLiveCategoryBySlug(slug);
   if (!cat) return { title: 'Category Not Found — TurbineSpare' };
   const page = Math.max(1, Number(sp.page || '1') || 1);
   const canonical = page > 1 ? `/categories/${encodeURIComponent(cat.slug)}?page=${page}` : `/categories/${encodeURIComponent(cat.slug)}`;
@@ -41,17 +45,19 @@ export default async function CategorySlugPage({
 }: CategorySlugPageProps) {
   const { slug } = await params;
   const sp = await searchParams;
-  const cat = getCategoryBySlug(slug);
+  const cat = await getLiveCategoryBySlug(slug);
   if (!cat) notFound();
 
   const page = Math.max(1, Number(sp.page || '1') || 1);
-  const { brands } = getCatalogMeta();
+  const [{ brands }, data] = await Promise.all([
+    getLiveCatalogMeta(),
+    queryLiveCatalogProducts({
+      categories: [cat.slug],
+      page,
+      limit: 50,
+    }),
+  ]);
   const categoryBrands = brands.filter((b) => b.categories.includes(cat.name));
-  const data = queryCatalogProducts({
-    categories: [cat.name],
-    page,
-    limit: 50,
-  });
 
   const itemList = createItemListSchema(
     `${cat.name} spare part catalogue records`,

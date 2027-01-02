@@ -5,7 +5,7 @@ import { Mail, X } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { SITE_CONFIG } from '@/config/site';
 import {
-  buildRfqRequestMailto,
+  buildRfqRequestGmailUrl,
   buildRfqWhatsAppUrl,
   validateRfqRequest,
   type RfqRequestInput,
@@ -117,9 +117,9 @@ export function RfqModal({ open, prefill, onClose }: RfqModalProps) {
     if (submittingRef.current || isPreparing || emailDraftOpened || !validate()) return;
     submittingRef.current = true;
     setIsPreparing(true);
-    const mailto = buildRfqRequestMailto(values);
-    window.location.href = mailto;
-    setNotice(`Email draft opened, please send it from your email app to ${SITE_CONFIG.salesEmail}. TurbineSpare has not received your enquiry yet.`);
+    const gmailUrl = buildRfqRequestGmailUrl(values);
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    setNotice(`Gmail compose opened in a new tab. Please send the email to ${SITE_CONFIG.salesEmail}. TurbineSpare has not received your enquiry yet.`);
     setIsPreparing(false);
     setEmailDraftOpened(true);
   }
@@ -214,7 +214,7 @@ export function RfqModal({ open, prefill, onClose }: RfqModalProps) {
 
           <div className="mt-5 flex flex-col gap-3 border-t border-border pt-4">
             <p className="text-xs leading-5 text-muted">
-              This will open your email app to send enquiry to <strong className="font-medium text-primary">{SITE_CONFIG.salesEmail}</strong>. The website does not send the email.
+              This will open Gmail in a new tab to send your enquiry to <strong className="font-medium text-primary">{SITE_CONFIG.salesEmail}</strong>. The website does not send the email.
             </p>
             <div className="flex flex-col gap-2 sm:flex-row">
               <button

@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Send } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
-import { openRfqModal } from '@/components/rfq/rfqEvents';
+import { buildDirectGmailUrl } from '@/components/rfq/rfqEmailHelpers';
 
 const TRUST_POINTS = [
   'Response within 24 hours guaranteed',
@@ -50,30 +50,8 @@ export function InstantQuoteSection() {
       'Delivery Location:',
     ].join('\n');
 
-    const mailtoHref = `mailto:${SITE_CONFIG.salesEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-    let handledByExternalApp = false;
-    const markHandled = () => {
-      handledByExternalApp = true;
-    };
-
-    window.addEventListener('blur', markHandled, { once: true });
-    document.addEventListener('visibilitychange', markHandled, { once: true });
-
-    window.location.href = mailtoHref;
-
-    window.setTimeout(() => {
-      window.removeEventListener('blur', markHandled);
-      document.removeEventListener('visibilitychange', markHandled);
-
-      if (!handledByExternalApp && !document.hidden) {
-        openRfqModal({
-          to: SITE_CONFIG.salesEmail,
-          subject,
-          body,
-        });
-      }
-    }, 600);
+    const gmailUrl = buildDirectGmailUrl(SITE_CONFIG.salesEmail, subject, body);
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
   }
 
   return (

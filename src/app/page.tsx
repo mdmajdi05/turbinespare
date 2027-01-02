@@ -1,24 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Globe,
-  BadgeCheck,
-  ClipboardCheck,
-  Clock,
-  PlaneTakeoff,
-  Network,
-  PackageCheck,
-  ShieldCheck,
-  Zap,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Globe, BadgeCheck, ClipboardCheck, Clock, PlaneTakeoff, Network, PackageCheck, ShieldCheck, Zap } from 'lucide-react';
 
-import { getCatalogMeta } from '@/lib/catalog/store';
+import { getLiveCatalogMeta } from '@/lib/catalog/remote-store';
 import type { CategoryMeta } from '@/types/catalog';
-import { FEATURED_CATEGORY_NAMES, IMAGES, getCategoryImage, getCategoryShortTag } from '@/lib/catalog/product-content';
+import { FEATURED_CATEGORY_NAMES, IMAGES, getCategoryShortTag } from '@/lib/catalog/product-content';
+import { CategoryIconPanel } from '@/components/ui/CategoryIcon';
 import { BLOG_POSTS } from '@/lib/blog/posts';
 import { CORE_INTERNAL_LINKS } from '@/lib/seo/internal-links';
 import { SITE_CONFIG } from '@/config/site';
+import { buildDirectGmailUrl } from '@/components/rfq/rfqEmailHelpers';
 import PAGE_CONTENT from '@/data/page-content.json';
 import { ResilientImage } from '@/components/ui/ResilientImage';
 import { GlobalSearchBar } from '@/components/catalog/GlobalSearchBar';
@@ -45,15 +36,27 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-export default function HomePage() {
-  const { totalProducts, categories, brands } = getCatalogMeta();
+export default async function HomePage() {
+  const { totalCategories, totalBrands, categories, brands } = await getLiveCatalogMeta();
+  const displayCategoryCount = totalCategories ?? categories.length;
+  const displayBrandCount = totalBrands ?? brands.length;
 
-  const featuredCategories = FEATURED_CATEGORY_NAMES
+  const matchedFeatured = FEATURED_CATEGORY_NAMES
     .map((name) => categories.find((c) => c.name === name))
     .filter((c): c is CategoryMeta => Boolean(c));
 
-  const skuDisplay = `${totalProducts.toLocaleString()}+ part records`;
-  const statSkuDisplay = `${totalProducts.toLocaleString()}+`;
+  // Ensure categories always appear on the homepage even when live API category names differ.
+  const featuredCategories =
+    matchedFeatured.length >= 4
+      ? matchedFeatured
+      : [
+          ...matchedFeatured,
+          ...categories.filter((c) => !matchedFeatured.some((m) => m.slug === c.slug)),
+        ].slice(0, 8);
+
+  const featuredBrands = [...brands]
+    .sort((a, b) => (b.count || 0) - (a.count || 0))
+    .slice(0, 12);
 
   return (
     <div>
@@ -116,9 +119,6 @@ export default function HomePage() {
                       OEM | OEM-Equivalent | Serviceable Support
                     </div>
                   </div>
-                  {/* <span className="font-mono text-xs font-semibold text-accent-contrast shrink-0 tabular-nums">
-                    {skuDisplay}
-                  </span> */}
                 </div>
               </div>
             </div>
@@ -152,21 +152,23 @@ export default function HomePage() {
                 For a part-specific RFQ, buyers can provide the OEM part number, drawing revision, and turbine
                 frame. These references help clarify the requirement before a quotation is prepared.
               </p>
-              <div className="grid grid-cols-3 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                 <div className="bg-background border border-border rounded-2xl p-3.5">
                   <div className="font-mono text-xs font-semibold text-primary tabular-nums">40+</div>
                   <div className="text-xs font-semibold text-foreground mt-0.5">Countries Served</div>
                 </div>
-                {/* <div className="bg-background border border-border rounded-2xl p-3.5">
+                <div className="bg-background border border-border rounded-2xl p-3.5">
                   <div className="font-mono text-xs font-semibold text-primary tabular-nums">
-                    {statSkuDisplay}
+                    {displayCategoryCount.toLocaleString()}
                   </div>
-                  <div className="text-xs font-semibold text-foreground mt-0.5">Indexed part records</div>
+                  <div className="text-xs font-semibold text-foreground mt-0.5">Product categories</div>
                 </div>
                 <div className="bg-background border border-border rounded-2xl p-3.5">
-                  <div className="font-mono text-xs font-semibold text-primary tabular-nums">{brands.length}</div>
+                  <div className="font-mono text-xs font-semibold text-primary tabular-nums">
+                    {displayBrandCount.toLocaleString()}
+                  </div>
                   <div className="text-xs font-semibold text-foreground mt-0.5">OEM brands indexed</div>
-                </div> */}
+                </div>
               </div>
             </div>
             <div className="lg:col-span-6">
@@ -205,33 +207,100 @@ export default function HomePage() {
             {featuredCategories.map((cat) => (
               <Link
                 key={cat.name}
-                href={`/categories/${cat.slug}`}
-                className="bg-surface border border-border rounded-2xl overflow-hidden card-hover flex flex-col text-left"
+                href={`/categories/${encodeURIComponent(cat.slug)}`}
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-lg text-left"
               >
-                <div className="bg-background p-3 w-full">
-                  <ResilientImage
-                    src={getCategoryImage(cat.name)}
-                    alt={cat.name}
-                    className="w-full h-40 object-cover rounded-xl"
-                  />
-                </div>
-                <div className="p-5 flex flex-col gap-2 flex-1 w-full">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-sm font-semibold text-primary">{cat.short}</h3>
-                    <span className="font-mono text-[11px] font-semibold text-accent shrink-0">
-                      {getCategoryShortTag(cat.name)}
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-accent to-cyan-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <CategoryIconPanel
+                  category={cat.name || cat.slug}
+                  badge={cat.count > 0 ? `${cat.count.toLocaleString()}` : getCategoryShortTag(cat.name)}
+                  size="sm"
+                />
+                <div className="mt-4 flex flex-1 flex-col gap-2 px-0.5 w-full">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-sm font-semibold text-primary leading-snug group-hover:text-accent transition-colors">
+                      {cat.short}
+                    </h3>
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-background text-muted transition-colors group-hover:bg-accent group-hover:text-white">
+                      <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                     </span>
                   </div>
-                  <p className="text-xs text-muted leading-relaxed flex-1">
+                  <p className="text-xs text-muted leading-relaxed flex-1 line-clamp-2">
                     {cat.description}
                   </p>
-                  <span className="text-xs font-semibold text-accent">Browse category →</span>
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-border/70">
+                    <span className="font-mono text-[10px] font-semibold text-primary">
+                      {getCategoryShortTag(cat.name)}
+                    </span>
+                    <span className="text-xs font-semibold text-accent">Browse →</span>
+                  </div>
                 </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
+
+      {/* Featured OEM Brands */}
+      {featuredBrands.length > 0 && (
+        <section className="py-10">
+          <div className="max-w-[1320px] mx-auto px-6 flex flex-col gap-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <span className="font-mono text-xs font-semibold text-accent tracking-normal">
+                  Browse By Manufacturer
+                </span>
+                <h2 className="text-2xl lg:text-3xl font-semibold text-primary mt-1">
+                  OEM Brands We Supply
+                </h2>
+              </div>
+              <Link
+                href="/brands"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface border border-border hover:border-primary text-xs font-semibold text-primary transition-colors whitespace-nowrap"
+              >
+                <span>View All Brands</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+              {featuredBrands.map((brand) => {
+                const words = brand.name.trim().split(/[\s\-&]+/).filter(Boolean);
+                const monogram = words.length >= 2 ? `${words[0][0]}${words[1][0]}`.toUpperCase() : brand.name.slice(0, 2).toUpperCase();
+                return (
+                  <Link
+                    key={brand.slug}
+                    href={`/brands/${encodeURIComponent(brand.slug)}`}
+                    className="group flex flex-col justify-between gap-3 rounded-xl border border-border bg-surface p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
+                  >
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-background font-mono text-[11px] font-semibold text-primary transition-colors duration-200 group-hover:border-primary group-hover:bg-primary group-hover:text-white">
+                          {monogram}
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="text-sm font-semibold text-primary truncate transition-colors group-hover:text-accent">
+                            {brand.name}
+                          </h3>
+                          {brand.group && (
+                            <p className="text-[11px] text-muted mt-0.5 truncate">{brand.group}</p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-border/70">
+                      <span className="text-[11px] font-medium text-muted">OEM Manufacturer</span>
+                      <span className="text-xs font-semibold text-accent inline-flex items-center gap-1">
+                        Explore <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Why Operators Choose TurbineSpare & Quality */}
       <section className="py-10">
@@ -457,25 +526,40 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {BLOG_POSTS.map((post) => (
               <Link
                 key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="bg-surface border border-border rounded-2xl p-5 flex flex-col justify-between gap-3 card-hover"
+                href={`/blog/${encodeURIComponent(post.slug)}`}
+                className="group flex flex-col justify-between gap-4 rounded-xl border border-border bg-surface p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
               >
                 <div>
-                  <div className="font-mono text-[11px] font-semibold text-accent ">
-                    {post.category} · {post.readTime}
+                  <CategoryIconPanel
+                    category={`${post.category} ${post.title}`}
+                    badge={post.readTime}
+                    size="sm"
+                  />
+                  <div className="mt-3.5 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center rounded-md bg-background px-2 py-0.5 font-mono text-[10px] font-semibold text-primary border border-border/60">
+                      {post.category}
+                    </span>
+                    <span className="font-mono text-[10px] text-muted tabular-nums">
+                      {post.publishedAt}
+                    </span>
                   </div>
-                  <h3 className="text-sm font-semibold text-primary mt-1.5 leading-[1.4]">
-                    {post.title}
+                  <h3 className="mt-2.5 text-sm font-semibold leading-snug text-primary transition-colors group-hover:text-accent">
+                    <span className="line-clamp-2">{post.title}</span>
                   </h3>
-                  <p className="text-xs text-muted mt-1.5 line-clamp-3 leading-relaxed">
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted line-clamp-3">
                     {post.excerpt}
                   </p>
                 </div>
-                <span className="text-xs font-semibold text-accent">Read guide →</span>
+                <div className="flex items-center justify-between gap-2 border-t border-border/70 pt-3">
+                  <span className="text-[11px] font-medium text-muted">Technical Guide</span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-accent">
+                    Read guide <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
@@ -528,13 +612,17 @@ export default function HomePage() {
                     <div className="font-semibold text-foreground">Email</div>
                     <div className="flex flex-col mt-0.5">
                       <a
-                        href={`mailto:${SITE_CONFIG.salesEmail}`}
+                        href={buildDirectGmailUrl(SITE_CONFIG.salesEmail)}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="font-semibold text-primary hover:underline"
                       >
                         {SITE_CONFIG.salesEmail}
                       </a>
                       <a
-                        href={`mailto:${SITE_CONFIG.contactEmail}`}
+                        href={buildDirectGmailUrl(SITE_CONFIG.contactEmail)}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="text-muted hover:text-primary"
                       >
                         {SITE_CONFIG.contactEmail}

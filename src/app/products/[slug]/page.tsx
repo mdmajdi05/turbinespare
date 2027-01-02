@@ -4,10 +4,10 @@ import { CORE_INTERNAL_LINKS } from '@/lib/seo/internal-links';
 import Link from 'next/link';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck, Layers, Globe } from 'lucide-react';
-import { getProductBySlugOrPart, getRelatedProducts } from '@/lib/catalog/store';
+import { getRelatedProducts } from '@/lib/catalog/store';
+import { getLiveProductBySlug } from '@/lib/catalog/remote-store';
 import { getPartDescription } from '@/lib/catalog/presentation';
-import { getCategoryImage } from '@/lib/catalog/product-content';
-import { ResilientImage } from '@/components/ui/ResilientImage';
+import { ProductIconPanel } from '@/components/ui/CategoryIcon';
 import { ProductCard } from '@/components/catalog/ProductCard';
 import { QuickAnswer } from '@/components/seo/QuickAnswer';
 import { FaqSection } from '@/components/seo/FaqSection';
@@ -52,7 +52,7 @@ function safeDecode(value: string): string {
 
 export async function generateMetadata({ params }: ProductDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const part = getProductBySlugOrPart(slug);
+  const part = await getLiveProductBySlug(slug);
   if (!part) {
     return {
       title: 'Part Not Found',
@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
   const siteUrl = getCanonicalSiteUrl();
   const productPageUrl = `${siteUrl}/products/${encodeURIComponent(part.slug)}`;
   const productDescription = getPartDescription(part);
-  const productImage = toAbsoluteUrl(part.img || getCategoryImage(part.cat), siteUrl);
+  const productImage = toAbsoluteUrl(part.img || undefined, siteUrl);
 
   // The root layout's title.template appends " | TurbineSpare", so it is not repeated here.
   const title = `${part.part} (${part.oem}) — ${part.title}`;
@@ -96,7 +96,7 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
 
 export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
   const { slug } = await params;
-  const part = getProductBySlugOrPart(slug);
+  const part = await getLiveProductBySlug(slug);
 
   if (!part) {
     notFound();
@@ -110,7 +110,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
   const siteUrl = getCanonicalSiteUrl();
   const related = getRelatedProducts(part, 6);
-  const imgSrc = part.img || getCategoryImage(part.cat);
+  const imgSrc = part.img || undefined;
   const productDescription = getPartDescription(part);
   const encodedSlug = encodeURIComponent(part.slug);
   const productPageUrl = `${siteUrl}/products/${encodedSlug}`;
@@ -197,14 +197,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         <div className="bg-surface border border-border rounded-xl p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start shadow-sm">
           <div className="lg:col-span-5">
             <div className="bg-background border border-border rounded-2xl p-4">
-              <ResilientImage
-                src={imgSrc}
-                alt={
-                  part.img
-                    ? `${part.title} — ${part.oem} ${part.part}`
-                    : `${part.cat} catalogue reference image`
-                }
-                className="w-full h-72 object-cover rounded-xl"
+              <ProductIconPanel
+                badge={part.oem}
+                label={part.part}
+                size="lg"
               />
             </div>
           </div>

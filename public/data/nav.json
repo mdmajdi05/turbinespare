@@ -1,35 +1,15 @@
 {
-  "total": 55973,
+  "total": 20000,
   "categories": [
     {
-      "name": "Turbine Parts",
-      "short": "Turbine Parts",
-      "slug": "turbine-parts",
-      "page": "category-turbine-parts.html",
-      "description": "Blades, combustion components, hot gas path parts and turbine assemblies.",
-      "count": 25665,
-      "id": "spare-turbine-parts",
-      "partCount": 25665
-    },
-    {
-      "name": "Compressors & Pumps",
-      "short": "Compressors & Pumps",
-      "slug": "compressor-parts",
-      "page": "category-compressor-parts.html",
-      "description": "Compressor elements, pumps, impellers, casings and overhaul kits.",
-      "count": 1275,
-      "id": "spare-compressor-parts",
-      "partCount": 1275
-    },
-    {
-      "name": "Valves & Actuators",
-      "short": "Valves & Actuators",
-      "slug": "valves-actuators",
-      "page": "category-valves-actuators.html",
-      "description": "Control valves, solenoids, positioners, actuators and flow-control devices.",
-      "count": 1534,
-      "id": "spare-valves-actuators",
-      "partCount": 1526
+      "name": "Mechanical Power Transmission",
+      "short": "Mechanical & Bearings",
+      "slug": "mechanical-transmission-bearings",
+      "page": "category-mechanical-transmission-bearings.html",
+      "description": "Bearings, couplings, gearboxes, reducers and shafts.",
+      "count": 5246,
+      "id": "spare-mechanical-transmission-bearings",
+      "partCount": 5246
     },
     {
       "name": "Automation & Controls",
@@ -37,9 +17,9 @@
       "slug": "automation-controls",
       "page": "category-automation-controls.html",
       "description": "PLCs, control cards, relays, governors, drives and monitoring systems.",
-      "count": 5363,
+      "count": 4125,
       "id": "spare-automation-controls",
-      "partCount": 5369
+      "partCount": 4125
     },
     {
       "name": "Instrumentation",
@@ -47,29 +27,19 @@
       "slug": "instrumentation",
       "page": "category-instrumentation.html",
       "description": "Probes, sensors, transmitters, analysers, gauges and detectors.",
-      "count": 6345,
+      "count": 3159,
       "id": "spare-instrumentation",
-      "partCount": 5937
+      "partCount": 3159
     },
     {
-      "name": "Electrical & Motors",
-      "short": "Electrical & Motors",
-      "slug": "electrical-motors",
-      "page": "category-electrical-motors.html",
-      "description": "Motors, breakers, contactors, transformers, batteries and power supplies.",
-      "count": 822,
-      "id": "spare-electrical-motors",
-      "partCount": 808
-    },
-    {
-      "name": "Mechanical Power Transmission",
-      "short": "Mechanical & Bearings",
-      "slug": "mechanical-transmission-bearings",
-      "page": "category-mechanical-transmission-bearings.html",
-      "description": "Bearings, couplings, gearboxes, reducers and shafts.",
-      "count": 5807,
-      "id": "spare-mechanical-transmission-bearings",
-      "partCount": 5786
+      "name": "Turbine Parts",
+      "short": "Turbine Parts",
+      "slug": "turbine-parts",
+      "page": "category-turbine-parts.html",
+      "description": "Blades, combustion components, hot gas path parts and turbine assemblies.",
+      "count": 2370,
+      "id": "spare-turbine-parts",
+      "partCount": 2370
     },
     {
       "name": "Seals, Filters & Consumables",
@@ -77,9 +47,19 @@
       "slug": "seals-filters",
       "page": "category-seals-filters.html",
       "description": "Gaskets, seals, O-rings, filters, elements, oils and service kits.",
-      "count": 4491,
+      "count": 1465,
       "id": "spare-seals-filters",
-      "partCount": 4476
+      "partCount": 1465
+    },
+    {
+      "name": "Compressors & Pumps",
+      "short": "Compressors & Pumps",
+      "slug": "compressor-parts",
+      "page": "category-compressor-parts.html",
+      "description": "Compressor elements, pumps, impellers, casings and overhaul kits.",
+      "count": 1099,
+      "id": "spare-compressor-parts",
+      "partCount": 1099
     },
     {
       "name": "Piping & Fittings",
@@ -87,26 +67,46 @@
       "slug": "piping-fittings",
       "page": "category-piping-fittings.html",
       "description": "Tube fittings, unions, adapters, nipples, ferrules and instrument piping.",
-      "count": 2472,
+      "count": 1052,
       "id": "spare-piping-fittings",
-      "partCount": 2464
+      "partCount": 1052
+    },
+    {
+      "name": "Valves & Actuators",
+      "short": "Valves & Actuators",
+      "slug": "valves-actuators",
+      "page": "category-valves-actuators.html",
+      "description": "Control valves, solenoids, positioners, actuators and flow-control devices.",
+      "count": 992,
+      "id": "spare-valves-actuators",
+      "partCount": 992
+    },
+    {
+      "name": "Electrical & Motors",
+      "short": "Electrical & Motors",
+      "slug": "electrical-motors",
+      "page": "category-electrical-motors.html",
+      "description": "Motors, breakers, contactors, transformers, batteries and power supplies.",
+      "count": 492,
+      "id": "spare-electrical-motors",
+      "partCount": 492
     }
   ],
   "brands": [
     {
       "name": "GE",
-      "count": 38006,
+      "count": 4584,
       "group": "Turbines & Power Generation",
       "categories": [
         "Turbine Parts",
-        "Seals, Filters & Consumables",
-        "Instrumentation",
-        "Piping & Fittings",
-        "Automation & Controls",
-        "Mechanical Power Transmission",
+        "Compressors & Pumps",
         "Valves & Actuators",
+        "Automation & Controls",
+        "Instrumentation",
         "Electrical & Motors",
-        "Compressors & Pumps"
+        "Seals, Filters & Consumables",
+        "Piping & Fittings",
+        "Mechanical Power Transmission"
       ]
     },
     {
@@ -118,10 +118,10 @@
         "Turbine Parts",
         "Seals, Filters & Consumables",
         "Piping & Fittings",
-        "Electrical & Motors",
-        "Compressors & Pumps",
         "Instrumentation",
-        "Automation & Controls"
+        "Compressors & Pumps",
+        "Automation & Controls",
+        "Electrical & Motors"
       ]
     },
     {
@@ -129,15 +129,15 @@
       "count": 3227,
       "group": "Turbines & Power Generation",
       "categories": [
-        "Turbine Parts",
-        "Seals, Filters & Consumables",
-        "Piping & Fittings",
-        "Valves & Actuators",
         "Instrumentation",
+        "Turbine Parts",
+        "Compressors & Pumps",
+        "Valves & Actuators",
+        "Seals, Filters & Consumables",
         "Mechanical Power Transmission",
-        "Automation & Controls",
+        "Piping & Fittings",
         "Electrical & Motors",
-        "Compressors & Pumps"
+        "Automation & Controls"
       ]
     },
     {
@@ -145,10 +145,10 @@
       "count": 1984,
       "group": "Instrumentation & Monitoring",
       "categories": [
-        "Instrumentation",
         "Automation & Controls",
-        "Valves & Actuators",
-        "Electrical & Motors"
+        "Instrumentation",
+        "Electrical & Motors",
+        "Valves & Actuators"
       ]
     },
     {
@@ -156,10 +156,10 @@
       "count": 1901,
       "group": "Automation & Controls",
       "categories": [
-        "Automation & Controls",
         "Valves & Actuators",
-        "Electrical & Motors",
+        "Automation & Controls",
         "Instrumentation",
+        "Electrical & Motors",
         "Mechanical Power Transmission",
         "Piping & Fittings",
         "Seals, Filters & Consumables"
@@ -170,22 +170,16 @@
       "count": 883,
       "group": "Automation & Controls",
       "categories": [
-        "Automation & Controls",
         "Valves & Actuators",
+        "Automation & Controls",
         "Instrumentation",
         "Electrical & Motors",
+        "Compressors & Pumps",
         "Seals, Filters & Consumables",
         "Mechanical Power Transmission",
         "Piping & Fittings",
-        "Compressors & Pumps",
         "Turbine Parts"
       ]
-    },
-    {
-      "name": "Various",
-      "count": 800,
-      "group": "Turbines & Power Generation",
-      "categories": []
     },
     {
       "name": "Allen-Bradley",
@@ -193,9 +187,9 @@
       "group": "Automation & Controls",
       "categories": [
         "Automation & Controls",
+        "Instrumentation",
         "Electrical & Motors",
         "Turbine Parts",
-        "Instrumentation",
         "Piping & Fittings"
       ]
     },
@@ -220,29 +214,14 @@
       "group": "Rotating Equipment",
       "categories": [
         "Compressors & Pumps",
+        "Valves & Actuators",
         "Mechanical Power Transmission",
-        "Valves & Actuators",
+        "Electrical & Motors",
+        "Seals, Filters & Consumables",
         "Piping & Fittings",
-        "Seals, Filters & Consumables",
-        "Turbine Parts",
-        "Electrical & Motors",
         "Automation & Controls",
+        "Turbine Parts",
         "Instrumentation"
-      ]
-    },
-    {
-      "name": "Bently Nevada",
-      "count": 429,
-      "group": "Instrumentation & Monitoring",
-      "categories": [
-        "Instrumentation",
-        "Turbine Parts",
-        "Valves & Actuators",
-        "Automation & Controls",
-        "Compressors & Pumps",
-        "Electrical & Motors",
-        "Seals, Filters & Consumables",
-        "Mechanical Power Transmission"
       ]
     },
     {
@@ -251,10 +230,25 @@
       "group": "Rotating Equipment",
       "categories": [
         "Compressors & Pumps",
-        "Seals, Filters & Consumables",
         "Valves & Actuators",
+        "Automation & Controls",
         "Instrumentation",
-        "Automation & Controls"
+        "Seals, Filters & Consumables"
+      ]
+    },
+    {
+      "name": "Bently Nevada",
+      "count": 329,
+      "group": "Instrumentation & Monitoring",
+      "categories": [
+        "Automation & Controls",
+        "Instrumentation",
+        "Electrical & Motors",
+        "Turbine Parts",
+        "Seals, Filters & Consumables",
+        "Mechanical Power Transmission",
+        "Compressors & Pumps",
+        "Valves & Actuators"
       ]
     },
     {
@@ -262,231 +256,13 @@
       "count": 293,
       "group": "Valves & Flow Control",
       "categories": [
+        "Valves & Actuators",
         "Piping & Fittings",
-        "Valves & Actuators",
         "Seals, Filters & Consumables",
-        "Instrumentation",
-        "Mechanical Power Transmission",
         "Turbine Parts",
-        "Compressors & Pumps"
-      ]
-    },
-    {
-      "name": "AI-Tek",
-      "count": 286,
-      "group": "Instrumentation & Monitoring",
-      "categories": [
-        "Automation & Controls",
         "Instrumentation",
-        "Mechanical Power Transmission",
-        "Electrical & Motors"
-      ]
-    },
-    {
-      "name": "Siemens",
-      "count": 218,
-      "group": "Turbines & Power Generation",
-      "categories": [
-        "Turbine Parts",
-        "Electrical & Motors",
-        "Automation & Controls",
-        "Valves & Actuators",
-        "Instrumentation",
-        "Mechanical Power Transmission",
-        "Compressors & Pumps",
-        "Piping & Fittings"
-      ]
-    },
-    {
-      "name": "Chint",
-      "count": 171,
-      "group": "Electrical & Motors",
-      "categories": [
-        "Electrical & Motors",
-        "Automation & Controls",
-        "Instrumentation"
-      ]
-    },
-    {
-      "name": "ITT Goulds",
-      "count": 116,
-      "group": "Rotating Equipment",
-      "categories": [
-        "Compressors & Pumps",
-        "Mechanical Power Transmission",
-        "Seals, Filters & Consumables",
-        "Electrical & Motors"
-      ]
-    },
-    {
-      "name": "Metso",
-      "count": 114,
-      "group": "Valves & Flow Control",
-      "categories": [
-        "Valves & Actuators",
-        "Instrumentation",
-        "Mechanical Power Transmission"
-      ]
-    },
-    {
-      "name": "Alstom",
-      "count": 100,
-      "group": "Turbines & Power Generation",
-      "categories": []
-    },
-    {
-      "name": "Solar Turbines",
-      "count": 100,
-      "group": "Turbines & Power Generation",
-      "categories": []
-    },
-    {
-      "name": "Ansaldo Energia",
-      "count": 99,
-      "group": "Turbines & Power Generation",
-      "categories": []
-    },
-    {
-      "name": "Allweiler",
-      "count": 87,
-      "group": "Rotating Equipment",
-      "categories": [
         "Compressors & Pumps",
         "Mechanical Power Transmission"
-      ]
-    },
-    {
-      "name": "Baldor",
-      "count": 79,
-      "group": "Electrical & Motors",
-      "categories": [
-        "Electrical & Motors",
-        "Seals, Filters & Consumables",
-        "Automation & Controls"
-      ]
-    },
-    {
-      "name": "Gutor",
-      "count": 66,
-      "group": "Automation & Controls",
-      "categories": [
-        "Electrical & Motors",
-        "Automation & Controls",
-        "Seals, Filters & Consumables",
-        "Instrumentation"
-      ]
-    },
-    {
-      "name": "GE Fanuc",
-      "count": 45,
-      "group": "Automation & Controls",
-      "categories": [
-        "Automation & Controls",
-        "Instrumentation"
-      ]
-    },
-    {
-      "name": "Qualitrol",
-      "count": 43,
-      "group": "Instrumentation & Monitoring",
-      "categories": [
-        "Instrumentation",
-        "Valves & Actuators",
-        "Automation & Controls"
-      ]
-    },
-    {
-      "name": "Rosemount",
-      "count": 39,
-      "group": "Instrumentation & Monitoring",
-      "categories": [
-        "Instrumentation",
-        "Turbine Parts",
-        "Compressors & Pumps"
-      ]
-    },
-    {
-      "name": "Fanuc",
-      "count": 30,
-      "group": "Automation & Controls",
-      "categories": [
-        "Turbine Parts",
-        "Automation & Controls"
-      ]
-    },
-    {
-      "name": "Aerodyne Controls",
-      "count": 23,
-      "group": "Valves & Flow Control",
-      "categories": [
-        "Piping & Fittings",
-        "Compressors & Pumps",
-        "Automation & Controls"
-      ]
-    },
-    {
-      "name": "Panametrics",
-      "count": 19,
-      "group": "Instrumentation & Monitoring",
-      "categories": [
-        "Instrumentation",
-        "Piping & Fittings"
-      ]
-    },
-    {
-      "name": "Leslie Controls",
-      "count": 6,
-      "group": "Valves & Flow Control",
-      "categories": [
-        "Valves & Actuators"
-      ]
-    },
-    {
-      "name": "AAF",
-      "count": 4,
-      "group": "Rotating Equipment",
-      "categories": [
-        "Seals, Filters & Consumables"
-      ]
-    },
-    {
-      "name": "Jamesbury",
-      "count": 2,
-      "group": "Valves & Flow Control",
-      "categories": [
-        "Valves & Actuators"
-      ]
-    },
-    {
-      "name": "Airpax",
-      "count": 1,
-      "group": "Instrumentation & Monitoring",
-      "categories": [
-        "Automation & Controls"
-      ]
-    },
-    {
-      "name": "Dynalco",
-      "count": 1,
-      "group": "Instrumentation & Monitoring",
-      "categories": [
-        "Instrumentation"
-      ]
-    },
-    {
-      "name": "Vicor",
-      "count": 1,
-      "group": "Automation & Controls",
-      "categories": [
-        "Automation & Controls"
-      ]
-    },
-    {
-      "name": "Zenith Pumps",
-      "count": 1,
-      "group": "Rotating Equipment",
-      "categories": [
-        "Compressors & Pumps"
       ]
     }
   ],
@@ -498,7 +274,7 @@
       "brands": [
         {
           "name": "GE",
-          "count": 38006,
+          "count": 4584,
           "group": "Turbines & Power Generation",
           "categories": [
             "Turbine Parts",
@@ -527,45 +303,6 @@
             "Electrical & Motors",
             "Compressors & Pumps"
           ]
-        },
-        {
-          "name": "Various",
-          "count": 800,
-          "group": "Turbines & Power Generation",
-          "categories": []
-        },
-        {
-          "name": "Siemens",
-          "count": 218,
-          "group": "Turbines & Power Generation",
-          "categories": [
-            "Turbine Parts",
-            "Electrical & Motors",
-            "Automation & Controls",
-            "Valves & Actuators",
-            "Instrumentation",
-            "Mechanical Power Transmission",
-            "Compressors & Pumps",
-            "Piping & Fittings"
-          ]
-        },
-        {
-          "name": "Alstom",
-          "count": 100,
-          "group": "Turbines & Power Generation",
-          "categories": []
-        },
-        {
-          "name": "Solar Turbines",
-          "count": 100,
-          "group": "Turbines & Power Generation",
-          "categories": []
-        },
-        {
-          "name": "Ansaldo Energia",
-          "count": 99,
-          "group": "Turbines & Power Generation",
-          "categories": []
         }
       ]
     },
@@ -616,42 +353,6 @@
             "Instrumentation",
             "Automation & Controls"
           ]
-        },
-        {
-          "name": "ITT Goulds",
-          "count": 116,
-          "group": "Rotating Equipment",
-          "categories": [
-            "Compressors & Pumps",
-            "Mechanical Power Transmission",
-            "Seals, Filters & Consumables",
-            "Electrical & Motors"
-          ]
-        },
-        {
-          "name": "Allweiler",
-          "count": 87,
-          "group": "Rotating Equipment",
-          "categories": [
-            "Compressors & Pumps",
-            "Mechanical Power Transmission"
-          ]
-        },
-        {
-          "name": "AAF",
-          "count": 4,
-          "group": "Rotating Equipment",
-          "categories": [
-            "Seals, Filters & Consumables"
-          ]
-        },
-        {
-          "name": "Zenith Pumps",
-          "count": 1,
-          "group": "Rotating Equipment",
-          "categories": [
-            "Compressors & Pumps"
-          ]
         }
       ]
     },
@@ -701,43 +402,6 @@
             "Instrumentation",
             "Piping & Fittings"
           ]
-        },
-        {
-          "name": "Gutor",
-          "count": 66,
-          "group": "Automation & Controls",
-          "categories": [
-            "Electrical & Motors",
-            "Automation & Controls",
-            "Seals, Filters & Consumables",
-            "Instrumentation"
-          ]
-        },
-        {
-          "name": "GE Fanuc",
-          "count": 45,
-          "group": "Automation & Controls",
-          "categories": [
-            "Automation & Controls",
-            "Instrumentation"
-          ]
-        },
-        {
-          "name": "Fanuc",
-          "count": 30,
-          "group": "Automation & Controls",
-          "categories": [
-            "Turbine Parts",
-            "Automation & Controls"
-          ]
-        },
-        {
-          "name": "Vicor",
-          "count": 1,
-          "group": "Automation & Controls",
-          "categories": [
-            "Automation & Controls"
-          ]
         }
       ]
     },
@@ -774,7 +438,7 @@
         },
         {
           "name": "Bently Nevada",
-          "count": 429,
+          "count": 329,
           "group": "Instrumentation & Monitoring",
           "categories": [
             "Instrumentation",
@@ -785,89 +449,6 @@
             "Electrical & Motors",
             "Seals, Filters & Consumables",
             "Mechanical Power Transmission"
-          ]
-        },
-        {
-          "name": "AI-Tek",
-          "count": 286,
-          "group": "Instrumentation & Monitoring",
-          "categories": [
-            "Automation & Controls",
-            "Instrumentation",
-            "Mechanical Power Transmission",
-            "Electrical & Motors"
-          ]
-        },
-        {
-          "name": "Qualitrol",
-          "count": 43,
-          "group": "Instrumentation & Monitoring",
-          "categories": [
-            "Instrumentation",
-            "Valves & Actuators",
-            "Automation & Controls"
-          ]
-        },
-        {
-          "name": "Rosemount",
-          "count": 39,
-          "group": "Instrumentation & Monitoring",
-          "categories": [
-            "Instrumentation",
-            "Turbine Parts",
-            "Compressors & Pumps"
-          ]
-        },
-        {
-          "name": "Panametrics",
-          "count": 19,
-          "group": "Instrumentation & Monitoring",
-          "categories": [
-            "Instrumentation",
-            "Piping & Fittings"
-          ]
-        },
-        {
-          "name": "Airpax",
-          "count": 1,
-          "group": "Instrumentation & Monitoring",
-          "categories": [
-            "Automation & Controls"
-          ]
-        },
-        {
-          "name": "Dynalco",
-          "count": 1,
-          "group": "Instrumentation & Monitoring",
-          "categories": [
-            "Instrumentation"
-          ]
-        }
-      ]
-    },
-    {
-      "name": "Electrical & Motors",
-      "slug": "electrical-motors",
-      "description": "Industrial motors, low-voltage switchgear and power components.",
-      "brands": [
-        {
-          "name": "Chint",
-          "count": 171,
-          "group": "Electrical & Motors",
-          "categories": [
-            "Electrical & Motors",
-            "Automation & Controls",
-            "Instrumentation"
-          ]
-        },
-        {
-          "name": "Baldor",
-          "count": 79,
-          "group": "Electrical & Motors",
-          "categories": [
-            "Electrical & Motors",
-            "Seals, Filters & Consumables",
-            "Automation & Controls"
           ]
         }
       ]
@@ -889,42 +470,6 @@
             "Mechanical Power Transmission",
             "Turbine Parts",
             "Compressors & Pumps"
-          ]
-        },
-        {
-          "name": "Metso",
-          "count": 114,
-          "group": "Valves & Flow Control",
-          "categories": [
-            "Valves & Actuators",
-            "Instrumentation",
-            "Mechanical Power Transmission"
-          ]
-        },
-        {
-          "name": "Aerodyne Controls",
-          "count": 23,
-          "group": "Valves & Flow Control",
-          "categories": [
-            "Piping & Fittings",
-            "Compressors & Pumps",
-            "Automation & Controls"
-          ]
-        },
-        {
-          "name": "Leslie Controls",
-          "count": 6,
-          "group": "Valves & Flow Control",
-          "categories": [
-            "Valves & Actuators"
-          ]
-        },
-        {
-          "name": "Jamesbury",
-          "count": 2,
-          "group": "Valves & Flow Control",
-          "categories": [
-            "Valves & Actuators"
           ]
         }
       ]

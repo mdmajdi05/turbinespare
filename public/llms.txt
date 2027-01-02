@@ -11,8 +11,8 @@
 - Sales email: sales@turbinespare.com
 - General contact: contact@turbinespare.com
 - Phone / WhatsApp: +17137660381
-- Catalogue scope: 55,977 unique catalogue records after applying the current featured, legacy, and curated source datasets; totals can change as catalogue data is maintained.
-- Directory scope: 37 manufacturer entries and 31 product categories in current source data.
+- Catalogue scope: searchable B2B reference catalogue covering gas turbine, power generation, instrumentation, control, and industrial spare parts across multi-OEM manufacturers; totals change dynamically as live catalog records are maintained.
+- Directory scope: dynamically filtered manufacturer and category directories served from the live Catalog API with local fallback resilience.
 
 ## What the site offers
 
@@ -22,7 +22,7 @@
 - Manufacturer hubs with indexed part counts and category associations.
 - Turbine and control-system platform reference pages.
 - Procurement articles covering component identification, outage planning, controls, valves, and RFQ preparation.
-- A frontend RFQ form that prepares a prefilled email draft. The visitor must send that email from their email application to deliver the enquiry.
+- A direct Gmail/RFQ quotation workflow that prepares a prefilled email draft to the sales desk. The visitor reviews and sends the email from Gmail to deliver the enquiry.
 
 ## Important catalogue limitations
 

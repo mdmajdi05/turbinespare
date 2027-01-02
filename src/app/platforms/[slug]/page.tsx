@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { PLATFORMS } from '@/lib/catalog/product-content';
-import { getCatalogMeta, queryCatalogProducts } from '@/lib/catalog/store';
+import { getLiveCatalogMeta, queryLiveCatalogProducts } from '@/lib/catalog/remote-store';
 import { ProductCard } from '@/components/catalog/ProductCard';
 import { QuickAnswer } from '@/components/seo/QuickAnswer';
 import { FaqSection } from '@/components/seo/FaqSection';
@@ -25,7 +25,12 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PlatformDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const plat = PLATFORMS.find((p) => p.slug === slug);
-  if (!plat) return { title: 'Platform Not Found — TurbineSpare' };
+  if (!plat) {
+    return {
+      title: 'Platform Not Found',
+      robots: { index: false, follow: false },
+    };
+  }
   return {
     title: `${plat.tag}: ${plat.title} Spare Parts — TurbineSpare`,
     description: plat.description,
@@ -38,13 +43,14 @@ export default async function PlatformDetailPage({ params }: PlatformDetailPageP
   const plat = PLATFORMS.find((p) => p.slug === slug);
   if (!plat) notFound();
 
-  const { categories } = getCatalogMeta();
+  const [{ categories }, related] = await Promise.all([
+    getLiveCatalogMeta(),
+    queryLiveCatalogProducts({
+      categories: plat.supportedCategories,
+      limit: 12,
+    }),
+  ]);
   const categorySlugByName = new Map(categories.map((c) => [c.name.toLowerCase(), c.slug]));
-
-  const related = queryCatalogProducts({
-    categories: plat.supportedCategories,
-    limit: 12,
-  });
 
   const itemList = createItemListSchema(
     `${plat.tag} (${plat.title}) spare part references`,

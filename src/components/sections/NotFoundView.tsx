@@ -1,10 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { GlobalSearchBar } from '@/components/catalog/GlobalSearchBar';
-import { getCatalogMeta } from '@/lib/catalog/store';
 
 export function NotFoundView({ requestedPath }: { requestedPath?: string }) {
-  const { totalProducts } = getCatalogMeta();
 
   return (
     <div className="py-12 pb-16">
@@ -18,7 +16,7 @@ export function NotFoundView({ requestedPath }: { requestedPath?: string }) {
           </h1>
           <p className="text-sm text-muted max-w-lg leading-relaxed">
             {requestedPath
-              ? `The reference path "${requestedPath}" has moved or is unavailable. Search all ${totalProducts.toLocaleString()}+ indexed OEM parts below or submit an RFQ.`
+              ? `The reference path "${requestedPath}" has moved or is unavailable. Search indexed OEM parts below or submit an RFQ.`
               : 'Search our complete multi-OEM catalog below or jump to a core directory.'}
           </p>
 

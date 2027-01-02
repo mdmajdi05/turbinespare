@@ -11,6 +11,8 @@ export default function robots(): MetadataRoute.Robots {
     'PerplexityBot',
     'Google-Extended',
     'ClaudeBot',
+    'Applebot-Extended',
+    'CCBot',
     'Bingbot',
   ];
 

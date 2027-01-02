@@ -4,8 +4,8 @@
     "title": "Hot Gas Path Components Guide: Blades, Nozzles, Liners & Transition Pieces",
     "category": "Component Guide",
     "publishedAt": "2026-09-14",
-    "updatedAt": "2026-12-08",
-    "readTime": "6 min read",
+    "updatedAt": "2027-01-02",
+    "readTime": "8 min read",
     "excerpt": "A practical breakdown of thermal fatigue, coating degradation, and revision verification when sourcing Frame 6B, 7EA, 9E, and SGT hot gas path hardware.",
     "directAnswer": "Hot gas path procurement involves matching turbine blades, stationary nozzles, combustion liners, and transition pieces to the correct equipment frame and drawing revision. This guide outlines the component groups, common specification checks, and documentation points that maintenance teams can include in a sourcing enquiry.",
     "image": "/images/categories/turbine-parts.jpg",
@@ -32,6 +32,31 @@
         "paragraphs": [
           "For critical Frame 5/6/7/9 and SGT-series units, operators combine factory-new OEM spares for first-stage wear surfaces with inspected serviceable surplus or qualified OEM-equivalent hardware for secondary stationary components.",
           "Include serial traceability, non-destructive testing (NDT) status, and physical-condition records in the RFQ requirements. Confirm what is available for each quoted component before committing to an outage plan."
+        ]
+      },
+      {
+        "heading": "3. Inspection Triggers & Replacement Thresholds",
+        "paragraphs": [
+          "During Combustion Inspections (CI) and Hot Gas Path Inspections (HGPI), maintenance teams evaluate thermal barrier coating (TBC) spallation, trailing-edge cracking, tip-shroud rub, and cooling-hole blockage. Catching these indicators early lets procurement secure repair slots or exchange assemblies before forced outages occur.",
+          "Always cross-reference the current borescope or disassembly report against the OEM drawing revision and rotor serial history, because mid-life upgrades often change alloy grades, film-cooling hole patterns, and coating specifications."
+        ],
+        "checklist": [
+          "TBC spallation area and base-metal oxidation depth",
+          "Trailing-edge and platform crack length vs. repair limits",
+          "Leading-edge erosion and foreign-object damage (FOD)",
+          "Cooling-passage airflow test results and tip-clearance measurements"
+        ]
+      },
+      {
+        "heading": "4. RFQ Documentation for Hot Gas Path Hardware",
+        "paragraphs": [
+          "Quoting hot gas path assemblies requires more than a single base part number. Providing the turbine frame designation, firing temperature class, stage number, and desired supply condition (new OEM, refurbished, or repair-exchange) prevents mismatched quotes and speeds up engineering review."
+        ],
+        "checklist": [
+          "Turbine frame & serial number (e.g. Frame 6B, 7EA, 9E, LM2500)",
+          "Stage number and exact OEM drawing revision",
+          "Required condition: New OEM, OEM-equivalent, or serviceable/refurbished",
+          "Required QA pack: Certificate of Conformance (CoC), NDT, and material certs"
         ]
       }
     ],
@@ -69,11 +94,11 @@
   },
   {
     "slug": "outage-procurement-planning-checklist",
-    "title": "Gas Turbine Outage Procurement Checklist: Cutting Lead-Time Risk Across 33+ OEMs",
+    "title": "Gas Turbine Outage Procurement Checklist: Cutting Lead-Time Risk Across Multi-OEM Supply",
     "category": "Procurement Strategy",
     "publishedAt": "2026-10-03",
-    "updatedAt": "2026-12-08",
-    "readTime": "5 min read",
+    "updatedAt": "2027-01-02",
+    "readTime": "7 min read",
     "excerpt": "How plant maintenance and procurement teams structure multi-OEM bills of materials to eliminate customs delays and last-minute AOG air freight costs.",
     "directAnswer": "A turbine outage procurement plan groups critical long-lead components, consumable kits, and contingency spares into a structured bill of materials. This guide explains how teams can collect part references, equipment details, destination information, and export requirements before requesting quotations from multiple OEM sources.",
     "image": "/images/categories/valves-actuators.jpg",
@@ -94,12 +119,37 @@
           "Attach nameplate photos or rack configurations for instrumentation SKUs",
           "Confirm destination port, Incoterms, and CoC paperwork requirements at RFQ stage"
         ]
+      },
+      {
+        "heading": "2. Phased Outage Timeline: T-180 to T-14 Days",
+        "paragraphs": [
+          "Dividing a multi-OEM outage bill of materials (BOM) into three lead-time tiers prevents long-lead castings, valves, and control cards from stalling the entire critical path.",
+          "Tier 1 covers long-lead rotating, combustion, and obsolete electronics (lock orders 120–180 days before outage). Tier 2 covers actuated valves, pumps, couplings, and calibrated sensors (60–90 days). Tier 3 covers gaskets, filters, seals, and fasteners (30–45 days)."
+        ],
+        "checklist": [
+          "T-180 to T-120 days: Freeze BOM revisions & place Tier 1 long-lead orders",
+          "T-90 to T-60 days: Confirm Tier 2 valves, actuators & instrumentation delivery",
+          "T-45 to T-30 days: Finalize Tier 3 consumables, seals, O-rings & kitting",
+          "T-14 days: Complete receiving inspection, export clearance & staging check"
+        ]
+      },
+      {
+        "heading": "3. Consolidating Freight & Export Compliance",
+        "paragraphs": [
+          "Splitting a single outage BOM across a dozen small couriers multiplies customs brokerage fees and creates partial-shipment headaches. Grouping orders through a single export hub with consolidated HS classification, harmonized packing lists, and pre-cleared certificates of origin significantly cuts arrival delays."
+        ],
+        "checklist": [
+          "Verify HS codes and export-control classification before dispatch",
+          "Request consolidated commercial invoices and itemized packing lists",
+          "Separate hazardous or calibrated items requiring special crating",
+          "Include spare contingency gaskets and mounting hardware in every crate"
+        ]
       }
     ],
     "relatedCategorySlugs": [
       "valves-actuators",
       "piping-fittings",
-      "compressors-pumps"
+      "compressor-parts"
     ],
     "relatedBrandSlugs": [
       "woodward",
@@ -134,8 +184,8 @@
     "title": "Sourcing Obsolete Speedtronic Mark IV/V & Bently Nevada 3300/3500 Legacy Hardware",
     "category": "Obsolescence Case Study",
     "publishedAt": "2026-11-11",
-    "updatedAt": "2026-12-08",
-    "readTime": "4 min read",
+    "updatedAt": "2027-01-02",
+    "readTime": "7 min read",
     "excerpt": "Extending reliable turbine availability on legacy control cores and vibration racks without costly unplanned migration shutdowns.",
     "directAnswer": "Legacy turbine control and machinery-protection spare parts should be identified by exact board or monitor number, revision, rack position, and equipment configuration. This guide highlights reference checks for GE Speedtronic Mark IV/V hardware and Bently Nevada 3300/3500 systems before an RFQ is prepared.",
     "image": "/images/categories/instrumentation.jpg",
@@ -155,6 +205,31 @@
           "Match exact rack slot configuration and I/O termination board suffixes",
           "Check hazardous-area agency approvals where applicable",
           "Verify coaxial cable length & ClickLoc terminations on proximity probes"
+        ]
+      },
+      {
+        "heading": "2. Common Failure Modes on Legacy Control & Monitoring Racks",
+        "paragraphs": [
+          "On aging Speedtronic Mark IV/V and Bently Nevada 3300/3500 installations, electrolytic capacitor aging, power-supply drift, cracked solder joints on edge connectors, and heat-stressed relay outputs account for the vast majority of unplanned rack faults.",
+          "Keeping verified hot-spare boards stored in ESD-safe, humidity-controlled packaging lets I&C technicians restore unit availability in hours rather than waiting weeks for emergency board-level repair."
+        ],
+        "checklist": [
+          "Power supply modules & DC/DC converter cards",
+          "Analog/digital I/O terminal boards and relay output cards",
+          "Proximitor drivers, extension cables, and eddy-current probes",
+          "Backplane connectors, rack fans, and communication interface modules"
+        ]
+      },
+      {
+        "heading": "3. Verification Steps Before Installing Surplus Electronics",
+        "paragraphs": [
+          "When sourcing obsolete or refurbished cards, never treat an unverified part number as drop-in compatible. Always confirm firmware revision, jumper configuration, hardware revision letter, and bench-test history against the installed rack slot."
+        ],
+        "checklist": [
+          "Match full part number including suffix and hardware revision letter",
+          "Compare DIP switch and jumper settings against existing spares",
+          "Request functional bench-test or burn-in report before shipment",
+          "Confirm ESD packaging, warranty terms, and return-exchange options"
         ]
       }
     ],
@@ -196,8 +271,8 @@
     "title": "Control Valves, Actuators & Fuel Manifold Reliability in Industrial Turbines",
     "category": "Reliability & MRO",
     "publishedAt": "2026-11-28",
-    "updatedAt": "2026-12-08",
-    "readTime": "5 min read",
+    "updatedAt": "2027-01-02",
+    "readTime": "7 min read",
     "excerpt": "Preventing nuisance start-up trips by keeping servo actuators, non-return check valves, and compression tube fittings within tight leakage limits.",
     "directAnswer": "Fuel-system reliability depends on correctly specified control valves, actuators, check valves, and instrument fittings. This guide reviews the component groups discussed in the TurbineSpare catalogue content and explains why maintenance teams should identify the exact model, trim, connection, and rebuild-kit requirement before procurement.",
     "image": "/images/categories/compressors-pumps.jpg",
@@ -212,6 +287,31 @@
         "paragraphs": [
           "Gas turbine start reliability hinges on crisp response from electro-hydraulic servo valves, pneumatic positioners, and tight shutoff across fuel check valves. Even minor internal bypass leakage causes erratic light-off temperatures and nuisance trips.",
           "Maintaining factory-matched rebuild kits, Metso/Leslie Controls trim components, and verified Swagelok compression fittings preserves safe pressure containment across skid boundaries."
+        ]
+      },
+      {
+        "heading": "2. Preventive Maintenance for Gas & Liquid Fuel Valves",
+        "paragraphs": [
+          "Servo actuators, LVDT position transducers, and trim seats endure continuous thermal cycling and micro-vibration during normal load-following operation. Small increases in hysteresis or stiction often show up as subtle exhaust-temperature spread or slow load response weeks before a trip.",
+          "Scheduling routine actuator stroke tests, seal-kit replacements, and LVDT calibration checks during minor outages protects both start-up reliability and emissions compliance."
+        ],
+        "checklist": [
+          "Check actuator deadband, hysteresis, and step-response time",
+          "Inspect soft-seat elastomers, stem packing, and bellows for weepage",
+          "Verify LVDT zero/span calibration and shielded cable integrity",
+          "Flush and replace fine-micron hydraulic servo filter elements"
+        ]
+      },
+      {
+        "heading": "3. Critical Spares to Hold On-Site",
+        "paragraphs": [
+          "For plants operating in remote locations or on tight peaking schedules, holding a small targeted kit of high-wear valve and manifold spares eliminates multi-week lead-time exposure during unexpected trips."
+        ],
+        "checklist": [
+          "Complete actuator seal & packing rebuild kits for each valve frame",
+          "One calibrated spare servo valve and compatible hydraulic filter set",
+          "Matched LVDT position feedback transducer and connector kit",
+          "High-temperature manifold flange gaskets and coated stud-bolt sets"
         ]
       }
     ],

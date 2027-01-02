@@ -46,9 +46,16 @@ export function buildMailtoHref(prefill?: RfqPrefill): string {
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+export function buildDirectGmailUrl(to: string, subject?: string, body?: string): string {
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to });
+  if (subject) params.set('su', subject);
+  if (body) params.set('body', body);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
 export function buildGmailComposeUrl(prefill?: RfqPrefill): string {
   const { to, subject, body } = buildQuoteEmailDraft(prefill);
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return buildDirectGmailUrl(to, subject, body);
 }
 
 export function buildOutlookComposeUrl(prefill?: RfqPrefill): string {

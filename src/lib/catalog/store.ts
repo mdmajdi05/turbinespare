@@ -12,6 +12,13 @@ import type {
 import { CATEGORY_SUBTYPES, CURATED_PARTS_SEED } from '@/lib/catalog/product-content';
 import { BRAND_SECTOR_DESCRIPTIONS } from '@/lib/catalog/brand-content';
 import { buildProductSlug, toSlug } from './slugs';
+import {
+  getAllowedBrands,
+  getAllowedCategories,
+  isBrandAllowed,
+  isCategoryAllowed,
+  isProductAllowed,
+} from './allowlist';
 
 interface RawProduct {
   name?: string;
@@ -19,6 +26,8 @@ interface RawProduct {
   part: string;
   brand: string;
   category: string;
+  categorySlug?: string;
+  tags?: string[];
   url?: string;
   keywords?: string;
   description?: string;
@@ -38,6 +47,7 @@ interface IndexedProduct extends PartItem {
   oemLower: string;
   catLower: string;
   slugLower: string;
+  tagSet: Set<string>;
 }
 
 interface UnifiedCatalogStore {
@@ -104,6 +114,8 @@ function getStore(): UnifiedCatalogStore {
     title: string;
     oem: string;
     cat: string;
+    catSlug?: string;
+    tags?: string[];
     description: string;
     keywords?: string;
     legacyUrl?: string;
@@ -114,7 +126,7 @@ function getStore(): UnifiedCatalogStore {
     seenKeys.add(key);
 
     const brandSlug = toSlug(item.oem);
-    const catSlug = catSlugByName.get(item.cat.toLowerCase()) || toSlug(item.cat);
+    const catSlug = (item.catSlug || catSlugByName.get(item.cat.toLowerCase()) || toSlug(item.cat)).toLowerCase();
 
     let candidateSlug = buildProductSlug(item.oem, item.part, item.legacyUrl);
     if (bySlug.has(candidateSlug.toLowerCase())) {
@@ -125,9 +137,23 @@ function getStore(): UnifiedCatalogStore {
     const cleanDescription = item.description.replace(/AGO Aviation/gi, 'TurbineSpare');
     const cleanKeywords = (item.keywords || '').replace(/AGO Aviation/gi, 'TurbineSpare');
 
+    const tags = Array.isArray(item.tags)
+      ? item.tags.map((t) => String(t).trim().toLowerCase()).filter(Boolean)
+      : [];
+    const tagSet = new Set<string>(tags);
+    if (catSlug) tagSet.add(catSlug);
+    // Also map slugified tokens from keywords so products without explicit tags still map cleanly.
+    if (cleanKeywords) {
+      for (const token of cleanKeywords.toLowerCase().split(/[\s,;]+/)) {
+        if (token.length >= 2 && /^[a-z0-9-]+$/.test(token)) {
+          tagSet.add(token);
+        }
+      }
+    }
+
     const id = `${item.oem}-${item.part}-${products.length}`;
     const searchLower =
-      `${item.part} ${cleanTitle} ${item.oem} ${item.cat} ${cleanDescription} ${cleanKeywords}`.toLowerCase();
+      `${item.part} ${cleanTitle} ${item.oem} ${item.cat} ${cleanDescription} ${cleanKeywords} ${tags.join(' ')}`.toLowerCase();
 
     const indexed: IndexedProduct = {
       id,
@@ -141,12 +167,15 @@ function getStore(): UnifiedCatalogStore {
       catSlug,
       description: cleanDescription,
       keywords: cleanKeywords,
+      tags,
+      categorySlugs: Array.from(tagSet),
       source: item.source,
       searchLower,
       partLower: item.part.toLowerCase(),
       oemLower: item.oem.toLowerCase(),
       catLower: item.cat.toLowerCase(),
       slugLower: candidateSlug.toLowerCase(),
+      tagSet,
     };
 
     products.push(indexed);
@@ -175,6 +204,8 @@ function getStore(): UnifiedCatalogStore {
       title: p.title || p.name || p.part || 'Industrial Spare Part',
       oem: p.brand || 'OEM',
       cat: p.category || 'Turbine Parts',
+      catSlug: p.categorySlug,
+      tags: p.tags,
       description:
         p.description ||
         `${p.title || p.part} supplied by TurbineSpare for ${p.brand} (${p.category}) industrial and turbine applications.`,
@@ -190,6 +221,8 @@ function getStore(): UnifiedCatalogStore {
       title: p.title || p.name || p.part || 'Industrial Spare Part',
       oem: p.brand || 'OEM',
       cat: p.category || 'Turbine Parts',
+      catSlug: p.categorySlug,
+      tags: p.tags,
       description:
         p.description ||
         `${p.title || p.part} — ${p.brand} ${p.category} component indexed by part number for quotation enquiry.`,
@@ -364,18 +397,34 @@ function toPublicPart(p: IndexedProduct): PartItem {
     catSlug: p.catSlug,
     description: p.description,
     keywords: p.keywords,
+    tags: p.tags,
+    categorySlugs: p.categorySlugs,
     source: p.source,
   };
 }
 
 export function getCatalogMeta(): CatalogMetaResponse {
   const store = getStore();
+  const catAllow = getAllowedCategories();
+  const brandAllow = getAllowedBrands();
+
+  const categories = store.categories.filter((c) => isCategoryAllowed(c.slug, c.name, catAllow));
+  const brands = store.brands.filter((b) => isBrandAllowed(b.slug, b.name, brandAllow));
+  const allowedBrandSlugs = new Set(brands.map((b) => b.slug.toLowerCase()));
+
+  const groups = store.groups
+    .map((g) => ({
+      ...g,
+      brands: g.brands.filter((b) => allowedBrandSlugs.has(b.slug.toLowerCase())),
+    }))
+    .filter((g) => g.brands.length > 0);
+
   return {
     totalProducts: store.totalProducts,
     featuredTotal: store.featuredTotal,
-    categories: store.categories,
-    brands: store.brands,
-    groups: store.groups,
+    categories,
+    brands,
+    groups,
   };
 }
 
@@ -481,10 +530,28 @@ export function queryCatalogProducts(options: {
   const catSet = catsRaw.length > 0 ? new Set(catsRaw) : null;
   const brandSet = brandsRaw.length > 0 ? new Set(brandsRaw) : null;
 
+  const catAllow = getAllowedCategories();
+  const brandAllow = getAllowedBrands();
+
   const matched: IndexedProduct[] = [];
   for (let i = 0; i < store.products.length; i++) {
     const item = store.products[i];
-    if (catSet && !catSet.has(item.catLower) && !catSet.has(item.catSlug)) continue;
+    // Dynamically respect src/data/categories.js and src/data/brands.js allowlists.
+    if (!isProductAllowed(item, catAllow, brandAllow)) continue;
+
+    if (catSet) {
+      let catHit = catSet.has(item.catLower) || catSet.has(item.catSlug);
+      if (!catHit) {
+        // Fallback: map product to category using its tags/slugs.
+        for (const c of catSet) {
+          if (item.tagSet.has(c) || item.tagSet.has(toSlug(c))) {
+            catHit = true;
+            break;
+          }
+        }
+      }
+      if (!catHit) continue;
+    }
     if (brandSet && !brandSet.has(item.oemLower) && !brandSet.has(item.brandSlug)) continue;
 
     if (startsRaw) {

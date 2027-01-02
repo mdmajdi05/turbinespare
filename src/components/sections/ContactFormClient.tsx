@@ -4,8 +4,8 @@ import { useState, type FormEvent } from 'react';
 import { Mail, Phone } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
-import { openRfqModal } from '@/components/rfq/rfqEvents';
-import { buildGeneralContactMailto, validateGeneralContact } from '@/services/rfqService';
+import { buildDirectGmailUrl } from '@/components/rfq/rfqEmailHelpers';
+import { buildGeneralContactGmailUrl, validateGeneralContact } from '@/services/rfqService';
 
 interface ContactFormClientProps {
   initialPart?: string;
@@ -24,25 +24,6 @@ export function ContactFormClient({ initialPart, initialOem }: ContactFormClient
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
-  function buildContactDraft() {
-    const cleanSubject = subject.trim();
-    const cleanBody = [
-      'Hello TurbineSpare,',
-      '',
-      `Name: ${name.trim()}`,
-      `Email: ${email.trim().toLowerCase()}`,
-      `Phone: ${phone.trim() || 'Not provided'}`,
-      `Subject: ${cleanSubject}`,
-      `Message: ${message.trim()}`,
-    ].join('\n');
-
-    return {
-      to: SITE_CONFIG.contactEmail,
-      subject: `General Enquiry - ${cleanSubject}`,
-      body: cleanBody,
-    };
-  }
-
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const result = validateGeneralContact({ name, email, phone, subject, message });
@@ -53,26 +34,9 @@ export function ContactFormClient({ initialPart, initialOem }: ContactFormClient
     }
     setError(null);
 
-    const draft = buildContactDraft();
-    let handledByExternalApp = false;
-    const markHandled = () => {
-      handledByExternalApp = true;
-    };
-
-    window.addEventListener('blur', markHandled, { once: true });
-    document.addEventListener('visibilitychange', markHandled, { once: true });
-
-    window.location.href = buildGeneralContactMailto({ name, email, phone, subject, message });
-    setNotice(`Opening email draft to ${SITE_CONFIG.contactEmail}...`);
-
-    window.setTimeout(() => {
-      window.removeEventListener('blur', markHandled);
-      document.removeEventListener('visibilitychange', markHandled);
-
-      if (!handledByExternalApp && !document.hidden) {
-        openRfqModal(draft);
-      }
-    }, 600);
+    const gmailUrl = buildGeneralContactGmailUrl({ name, email, phone, subject, message });
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    setNotice(`Opening Gmail compose to ${SITE_CONFIG.contactEmail} in a new tab...`);
   }
 
   return (
@@ -118,10 +82,10 @@ export function ContactFormClient({ initialPart, initialOem }: ContactFormClient
             {error && <p className="rounded-lg border border-danger-border bg-danger-background px-3 py-2 text-sm text-danger" role="alert">{error}</p>}
             {notice && <p className="rounded-lg border border-border bg-background px-3 py-2 text-sm leading-6 text-primary" role="status">{notice}</p>}
             <p className="text-xs leading-5 text-muted">
-              This form opens your email application with a prefilled draft to {SITE_CONFIG.contactEmail}. It does not send the message from the website.
+              This form opens Gmail compose in a new tab with a prefilled draft to {SITE_CONFIG.contactEmail}. It does not send the message from the website.
             </p>
             <button type="submit" className="inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent-hover">
-              <Mail size={16} aria-hidden="true" /> Send enquiry via email
+              <Mail size={16} aria-hidden="true" /> Send enquiry via Gmail
             </button>
           </form>
         </div>
@@ -133,11 +97,11 @@ export function ContactFormClient({ initialPart, initialOem }: ContactFormClient
           <div className="mt-5 flex flex-col gap-4 text-sm">
             <div>
               <p className="text-xs text-muted">Sales / RFQ</p>
-              <a href={`mailto:${SITE_CONFIG.salesEmail}`} className="mt-1 inline-block break-all font-medium text-primary hover:text-accent">{SITE_CONFIG.salesEmail}</a>
+              <a href={buildDirectGmailUrl(SITE_CONFIG.salesEmail)} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block break-all font-medium text-primary hover:text-accent">{SITE_CONFIG.salesEmail}</a>
             </div>
             <div>
               <p className="text-xs text-muted">General Contact</p>
-              <a href={`mailto:${SITE_CONFIG.contactEmail}`} className="mt-1 inline-block break-all font-medium text-primary hover:text-accent">{SITE_CONFIG.contactEmail}</a>
+              <a href={buildDirectGmailUrl(SITE_CONFIG.contactEmail)} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block break-all font-medium text-primary hover:text-accent">{SITE_CONFIG.contactEmail}</a>
             </div>
             <div className="border-t border-border pt-4">
               <p className="text-xs text-muted">Phone</p>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
+import { buildDirectGmailUrl } from '@/components/rfq/rfqEmailHelpers';
 import { sanitizeSearchText } from '@/lib/security/sanitize';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { createBreadcrumbSchema } from '@/lib/seo/schema';
@@ -98,7 +99,9 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
           <p className="text-xs leading-relaxed text-muted">
             Didn’t see an email draft open?{' '}
             <a
-              href={`mailto:${SITE_CONFIG.salesEmail}?subject=${encodeURIComponent(`RFQ ${refId} — ${subject}`)}`}
+              href={buildDirectGmailUrl(SITE_CONFIG.salesEmail, `RFQ ${refId} — ${subject}`)}
+              target="_blank"
+              rel="noopener noreferrer"
               className="font-semibold text-accent underline underline-offset-2"
             >
               Email the sales desk

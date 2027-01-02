@@ -4,7 +4,11 @@ import { CORE_INTERNAL_LINKS } from '@/lib/seo/internal-links';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { getBrandBySlug, getCatalogMeta, queryCatalogProducts } from '@/lib/catalog/store';
+import {
+  getLiveBrandBySlug,
+  getLiveCatalogMeta,
+  queryLiveCatalogProducts,
+} from '@/lib/catalog/remote-store';
 import { BRAND_HIGHLIGHTS } from '@/lib/catalog/brand-content';
 import { ProductCard } from '@/components/catalog/ProductCard';
 import { QuickAnswer } from '@/components/seo/QuickAnswer';
@@ -25,7 +29,7 @@ interface BrandDetailPageProps {
 export async function generateMetadata({ params, searchParams }: BrandDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const sp = await searchParams;
-  const brand = getBrandBySlug(slug);
+  const brand = await getLiveBrandBySlug(slug);
   if (!brand) return { title: 'OEM Brand Not Found — TurbineSpare' };
   const page = Math.max(1, Number(sp.page || '1') || 1);
   const canonical = page > 1 ? `/brands/${encodeURIComponent(brand.slug)}?page=${page}` : `/brands/${encodeURIComponent(brand.slug)}`;
@@ -39,18 +43,20 @@ export async function generateMetadata({ params, searchParams }: BrandDetailPage
 export default async function BrandDetailPage({ params, searchParams }: BrandDetailPageProps) {
   const { slug } = await params;
   const sp = await searchParams;
-  const brand = getBrandBySlug(slug);
+  const brand = await getLiveBrandBySlug(slug);
   if (!brand) notFound();
 
   const page = Math.max(1, Number(sp.page || '1') || 1);
-  const data = queryCatalogProducts({
-    brands: [brand.name],
-    page,
-    limit: 50,
-  });
+  const [data, { categories }] = await Promise.all([
+    queryLiveCatalogProducts({
+      brands: [brand.slug],
+      page,
+      limit: 50,
+    }),
+    getLiveCatalogMeta(),
+  ]);
 
   const highlight = BRAND_HIGHLIGHTS[brand.name];
-  const { categories } = getCatalogMeta();
 
   const itemList = createItemListSchema(
     `${brand.name} spare part catalogue records`,

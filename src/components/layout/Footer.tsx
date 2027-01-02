@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowUp, Globe, Mail, MapPin, Phone } from 'lucide-react';
 import { FOOTER_LEGAL_LINKS, SITE_CONFIG } from '@/config/site';
 import { RfqTrigger } from '@/components/rfq/RfqTrigger';
+import { buildDirectGmailUrl } from '@/components/rfq/rfqEmailHelpers';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
 const COMPANY_LINKS = [
@@ -99,7 +100,9 @@ export function Footer() {
             <div>
               <p className="text-[11px] text-muted">Sales / RFQ</p>
               <a
-                href={`mailto:${SITE_CONFIG.salesEmail}`}
+                href={buildDirectGmailUrl(SITE_CONFIG.salesEmail)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 break-all font-medium text-foreground transition-colors hover:text-accent"
               >
                 <Mail size={13} className="shrink-0 text-accent" aria-hidden="true" />
@@ -109,7 +112,9 @@ export function Footer() {
             <div>
               <p className="text-[11px] text-muted">General Contact</p>
               <a
-                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                href={buildDirectGmailUrl(SITE_CONFIG.contactEmail)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 break-all font-medium text-foreground transition-colors hover:text-accent"
               >
                 <Mail size={13} className="shrink-0 text-accent" aria-hidden="true" />

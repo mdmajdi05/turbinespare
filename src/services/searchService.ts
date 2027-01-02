@@ -1,5 +1,10 @@
 import type { SearchResponse } from '@/types/catalog';
 import { getCatalogMeta, queryCatalogProducts } from '@/lib/catalog/store';
+import {
+  getLiveCatalogMeta,
+  queryLiveBrands,
+  queryLiveCatalogProducts,
+} from '@/lib/catalog/remote-store';
 
 export function executeInstantSearch(rawQuery: string, limit = 8): SearchResponse {
   const query = rawQuery.trim();
@@ -39,6 +44,48 @@ export function executeInstantSearch(rawQuery: string, limit = 8): SearchRespons
     query,
     products: productRes.items,
     brands: matchedBrands,
+    categories: matchedCategories,
+    totalMatched: productRes.total,
+  };
+}
+
+/** Dynamic instant search backed by the live Catalog API with local 20k fallback. */
+export async function executeLiveInstantSearch(rawQuery: string, limit = 8): Promise<SearchResponse> {
+  const query = rawQuery.trim();
+  if (!query) {
+    return {
+      query: '',
+      products: [],
+      brands: [],
+      categories: [],
+      totalMatched: 0,
+    };
+  }
+
+  const qLower = query.toLowerCase();
+  const [meta, brandsRes, productRes] = await Promise.all([
+    getLiveCatalogMeta(),
+    queryLiveBrands({ page: 1, limit: 4, q: query }),
+    queryLiveCatalogProducts({
+      q: query,
+      page: 1,
+      limit: Math.min(12, Math.max(1, limit)),
+    }),
+  ]);
+
+  const matchedCategories = meta.categories
+    .filter(
+      (c) =>
+        c.name.toLowerCase().includes(qLower) ||
+        c.short.toLowerCase().includes(qLower) ||
+        c.description.toLowerCase().includes(qLower)
+    )
+    .slice(0, 3);
+
+  return {
+    query,
+    products: productRes.items,
+    brands: brandsRes.items,
     categories: matchedCategories,
     totalMatched: productRes.total,
   };

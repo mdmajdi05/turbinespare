@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SITE_CONFIG } from '@/config/site';
+import { buildDirectGmailUrl } from '@/components/rfq/rfqEmailHelpers';
 import { StructuredData } from '@/components/seo/StructuredData';
 import { createBreadcrumbSchema } from '@/lib/seo/schema';
 
@@ -51,7 +52,9 @@ export default function PrivacyPage() {
             <p>
               To request deletion or update of enquiry records, contact our support team at{' '}
               <a
-                href={`mailto:${SITE_CONFIG.contactEmail}`}
+                href={buildDirectGmailUrl(SITE_CONFIG.contactEmail)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="font-semibold text-accent hover:underline"
               >
                 {SITE_CONFIG.contactEmail}

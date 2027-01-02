@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SITE_CONFIG } from '@/config/site';
 import {
+  buildGeneralContactGmailUrl,
   buildGeneralContactMailto,
+  buildRfqRequestGmailUrl,
   buildRfqRequestMailto,
   buildRfqWhatsAppUrl,
   validateGeneralContact,
@@ -65,4 +67,29 @@ test('WhatsApp RFQ URL encodes the shared RFQ text', () => {
   assert.ok(href.startsWith(`${SITE_CONFIG.whatsappHref}?text=`));
   const url = new URL(href);
   assert.match(url.searchParams.get('text') || '', /Message: A&B \+ C/);
+});
+
+test('Gmail compose URLs encode recipient, subject and body for RFQ and general contact', () => {
+  const rfqGmail = new URL(buildRfqRequestGmailUrl({
+    name: 'Alex',
+    email: 'buyer@example.com',
+    partNumber: 'PN-100',
+    quantity: '3',
+  }));
+  assert.equal(rfqGmail.origin + rfqGmail.pathname, 'https://mail.google.com/mail/');
+  assert.equal(rfqGmail.searchParams.get('view'), 'cm');
+  assert.equal(rfqGmail.searchParams.get('fs'), '1');
+  assert.equal(rfqGmail.searchParams.get('to'), SITE_CONFIG.salesEmail);
+  assert.match(rfqGmail.searchParams.get('su') || '', /PN-100/);
+  assert.match(rfqGmail.searchParams.get('body') || '', /Quantity: 3/);
+
+  const contactGmail = new URL(buildGeneralContactGmailUrl({
+    name: 'Sam',
+    email: 'sam@example.com',
+    subject: 'Support inquiry',
+    message: 'Need help with a quote reference.',
+  }));
+  assert.equal(contactGmail.searchParams.get('to'), SITE_CONFIG.contactEmail);
+  assert.equal(contactGmail.searchParams.get('su'), 'General Enquiry - Support inquiry');
+  assert.match(contactGmail.searchParams.get('body') || '', /Need help with a quote reference\./);
 });
